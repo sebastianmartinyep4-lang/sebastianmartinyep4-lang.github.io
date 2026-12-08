@@ -550,3 +550,31 @@ html.ficha-abierta .asis__boton { display: none; }
 .ficha__pilares li::before { background: var(--salvia); }
 .portada__cabecera { word-spacing: .14em; }
 .contacto__titulo span:nth-child(2) { color: var(--sinopia); text-shadow: 5px 5px 0 var(--caribe); }
+
+/* =========================================================
+   PALETA VERDE (principal desde 2026-12-08; la clase .verde la pone index.html) · bosque / musgo / amarillo / óxido / crema
+   Mismas reglas que la Office: solo cambian los tonos vino por verdes.
+   ========================================================= */
+html.verde {
+  --caribe: #1E4D35;       /* verde bosque (paneles oscuros) */
+  --caribe-osc: #11301F;
+  --salvia: #5E6E2E;       /* musgo (panel de Servicios) */
+  --tinta: #10261A;
+  --negro: #10261A;
+  --cian: #5E6E2E;
+}
+html.verde .hero { --turquesa: #1E4D35; --turquesa-osc: #11301F; --cian: #5E6E2E; }
+html.verde .portada__panel { background: radial-gradient(ellipse at 50% 40%, #2E6B4A 0%, var(--caribe) 55%, var(--caribe-osc) 100%); }
+html.verde .portada__sello { border-color: rgba(30,77,53,.55); }
+html.verde .trabajo::after { background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(17,48,31,.55) 100%); }
+html.verde .autoridad__fondo::after { background: linear-gradient(180deg, var(--caribe-osc) 0%, rgba(17,48,31,.6) 35%, rgba(17,48,31,.6) 65%, var(--caribe-osc) 100%); }
+html.verde .menu { background: rgba(251,246,211,.92); }
+
+/* Trabajo: fotos más grandes y con aire (2026-12-08). La foto grande (1600 px) se carga en pantallas nítidas. */
+.carrusel__pista { gap: 30px; }
+.ig__media { height: min(64svh, 640px); }
+.ig__media img { image-rendering: auto; }
+@media (max-width: 640px) {
+  .carrusel__pista { gap: 20px; }
+  .ig__media { height: min(58svh, 122vw); }
+}

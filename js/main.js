@@ -4,7 +4,9 @@
 const reducir = location.search.includes('quieto');
 const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colores = ['var(--lima)', 'var(--rosa)', 'var(--amarillo)', 'var(--cian)'];
-const coloresHex = ['#FEC601', '#AA390D', '#5C6E54', '#FFFCE8', '#7A1A1C'];
+const coloresHex = document.documentElement.classList.contains('verde')
+  ? ['#FEC601', '#AA390D', '#8FA36B', '#FFFCE8', '#2E6B4A']
+  : ['#FEC601', '#AA390D', '#5C6E54', '#FFFCE8', '#7A1A1C'];
 const hayGsap = typeof gsap !== 'undefined';
 if (hayGsap) gsap.registerPlugin(ScrollTrigger);
 
@@ -191,7 +193,7 @@ const ICONOS = {
           <span class="ig__mas" aria-hidden="true">•••</span>
         </header>
         <div class="ig__media">
-          <img src="${f.mini}" loading="lazy" alt="Foto de ${cat} por EL AMON" width="${f.ancho}" height="${f.alto}" draggable="false">
+          <img src="${f.mini}" srcset="${f.mini} ${Math.round(f.ancho * 600 / Math.max(f.ancho, f.alto))}w, ${f.src} ${f.ancho}w" sizes="${Math.round(640 * f.ancho / f.alto)}px" loading="lazy" alt="Foto de ${cat} por EL AMON" width="${f.ancho}" height="${f.alto}" draggable="false">
           <span class="ig__corazon" aria-hidden="true">${ICONOS.corazon}</span>
         </div>
         <div class="ig__acciones">

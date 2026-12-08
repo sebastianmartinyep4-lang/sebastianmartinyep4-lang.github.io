@@ -23,7 +23,9 @@
   }
 
   // ---- Puntos con brillo (sprites) en lima y cian ----
-  const colores = [[92, 13, 16], [170, 57, 13]]; // vino y óxido (paleta Office)
+  const colores = document.documentElement.classList.contains('verde')
+    ? [[30, 77, 53], [170, 57, 13]]   // bosque y óxido (paleta verde)
+    : [[92, 13, 16], [170, 57, 13]];  // vino y óxido (paleta Office)
   const NIV = 12, TAM = 32;
   const sprites = colores.map(([r, g, b]) => Array.from({ length: NIV }, (_, n) => {
     const c = document.createElement('canvas'); c.width = c.height = TAM;
