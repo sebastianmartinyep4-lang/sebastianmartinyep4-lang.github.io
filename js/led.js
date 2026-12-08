@@ -1,5 +1,5 @@
 // Textura LED del inicio: cuadrícula de puntos que se encienden con manchas de luz en movimiento.
-// Referencia: "11_3.mp4" (Branding AMON) y pantalla de puntos neón. Colores de la web: lima y cian.
+// Referencia: "11_3.mp4" (Branding AMON) y pantalla de puntos neón. Colores de la línea revista: Caribbean y Sinopia sobre Vanilla.
 (function () {
   const lienzo = document.getElementById('ledFondo');
   if (!lienzo) return;
@@ -23,13 +23,13 @@
   }
 
   // ---- Puntos con brillo (sprites) en lima y cian ----
-  const colores = [[198, 244, 50], [62, 198, 224]];
+  const colores = [[51, 100, 103], [215, 52, 11]];
   const NIV = 12, TAM = 32;
   const sprites = colores.map(([r, g, b]) => Array.from({ length: NIV }, (_, n) => {
     const c = document.createElement('canvas'); c.width = c.height = TAM;
     const x = c.getContext('2d'), k = (n + 1) / NIV, h = TAM / 2;
     const gr = x.createRadialGradient(h, h, 0, h, h, h);
-    gr.addColorStop(0, `rgba(${Math.min(255, r + 120 * k)},${Math.min(255, g + 60 * k)},${Math.min(255, b + 120 * k)},1)`);
+    gr.addColorStop(0, `rgba(${r},${g},${b},1)`);
     gr.addColorStop(0.42 + 0.1 * k, `rgba(${r},${g},${b},${0.85 * k + 0.15})`);
     gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
     x.fillStyle = gr; x.beginPath(); x.arc(h, h, h, 0, Math.PI * 2); x.fill();

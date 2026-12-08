@@ -40,27 +40,51 @@
     "id": "retratos",
     "fotos": [
       {
-        "src": "./assets/img/retratos/02-dsc7508.webp",
-        "mini": "./assets/img/retratos/02-dsc7508-mini.webp",
-        "ancho": 1067,
+        "src": "./assets/img/retratos/01-img-0385sh04.webp",
+        "mini": "./assets/img/retratos/01-img-0385sh04-mini.webp",
+        "ancho": 1129,
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/03-dsc00084.webp",
-        "mini": "./assets/img/retratos/03-dsc00084-mini.webp",
-        "ancho": 993,
+        "src": "./assets/img/retratos/02-dsc1091.webp",
+        "mini": "./assets/img/retratos/02-dsc1091-mini.webp",
+        "ancho": 1210,
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/dsc1083.webp",
-        "mini": "./assets/img/retratos/dsc1083-mini.webp",
+        "src": "./assets/img/retratos/03-dsc1083.webp",
+        "mini": "./assets/img/retratos/03-dsc1083-mini.webp",
         "ancho": 1137,
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/dsc1091.webp",
-        "mini": "./assets/img/retratos/dsc1091-mini.webp",
-        "ancho": 1210,
+        "src": "./assets/img/retratos/04-dsc09709.webp",
+        "mini": "./assets/img/retratos/04-dsc09709-mini.webp",
+        "ancho": 1148,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/05-dsc09690.webp",
+        "mini": "./assets/img/retratos/05-dsc09690-mini.webp",
+        "ancho": 1050,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/06-dsc09733.webp",
+        "mini": "./assets/img/retratos/06-dsc09733-mini.webp",
+        "ancho": 1198,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/07-dsc7508.webp",
+        "mini": "./assets/img/retratos/07-dsc7508-mini.webp",
+        "ancho": 1067,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/08-dsc00084.webp",
+        "mini": "./assets/img/retratos/08-dsc00084-mini.webp",
+        "ancho": 993,
         "alto": 1600
       },
       {
@@ -100,24 +124,6 @@
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/dsc09690.webp",
-        "mini": "./assets/img/retratos/dsc09690-mini.webp",
-        "ancho": 1050,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc09709.webp",
-        "mini": "./assets/img/retratos/dsc09709-mini.webp",
-        "ancho": 1148,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc09733.webp",
-        "mini": "./assets/img/retratos/dsc09733-mini.webp",
-        "ancho": 1198,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/retratos/dsc09741.webp",
         "mini": "./assets/img/retratos/dsc09741-mini.webp",
         "ancho": 1600,
@@ -140,12 +146,6 @@
         "mini": "./assets/img/retratos/dsc09830-mini.webp",
         "ancho": 1600,
         "alto": 1238
-      },
-      {
-        "src": "./assets/img/retratos/img-0385sh04.webp",
-        "mini": "./assets/img/retratos/img-0385sh04-mini.webp",
-        "ancho": 1129,
-        "alto": 1600
       }
     ]
   },

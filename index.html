@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EL AMON · Fotógrafo y creador de contenido en Riobamba</title>
   <meta name="description" content="EL AMON: fotógrafo, creador de contenido y referente en Riobamba, Ecuador. Retratos, alimentos, deporte, artistas y certámenes.">
-  <link rel="icon" href="./assets/marca/logo-amon-show.png">
+  <link rel="icon" href="./assets/marca/logo-revista.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/estilo.css">
 </head>
 <body>
   <canvas class="led" id="ledFondo" aria-hidden="true"></canvas>
   <header class="menu">
-    <a href="#inicio" class="menu__logo"><img src="./assets/marca/logo-amon-show.png" alt="AMON SHOW"></a>
+    <a href="#inicio" class="menu__logo" aria-label="AMON SHOW, ir al inicio"><span class="hero__logo" id="heroLogo"><img src="./assets/marca/logo-revista.png" alt="AMON SHOW"><img class="hero__logo-ojo" src="./assets/marca/logo-revista-ojo.png" alt=""></span></a>
     <nav>
       <a href="#trabajo">Trabajo</a>
       <a href="#sobre-mi">Sobre mí</a>
@@ -29,23 +29,22 @@
     <!-- INICIO: espiral 3D de fotos -->
     <section id="inicio" class="hero">
      <div class="hero__fijo">
-      <div class="hero__luz"></div>
-      <div class="espiral" aria-hidden="true"><div class="espiral__giro" id="espiral"></div></div>
-      <div class="hero__persona" id="heroPersona">
-        <img class="hero__yo" src="./assets/img/inicio/amon-autoridad.webp" alt="EL AMON, fotógrafo y creador de contenido" fetchpriority="high">
+      <p class="portada__cabecera" aria-hidden="true">AMON SHOW</p>
+      <div class="portada__panel">
+        <div class="hero__luz"></div>
+        <div class="espiral" aria-hidden="true"><div class="espiral__giro" id="espiral"></div></div>
+        <div class="hero__persona" id="heroPersona">
+          <img class="hero__yo" src="./assets/img/inicio/amon-autoridad.webp" alt="EL AMON, fotógrafo y creador de contenido" fetchpriority="high">
+        </div>
+        <div class="portada__arriba"><span>Riobamba, Ecuador</span><span>Edición 2026</span></div>
+        <p class="portada__sello" aria-label="Más de 500 personas fotografiadas"><strong>+500</strong><span>personas fotografiadas</span></p>
+        <div class="hero__texto">
+          <h1 class="hero__titulo">EL AMON<span class="oculto"> · AMON SHOW</span></h1>
+          <p class="hero__pre"><em>fotógrafo, creador y autoridad</em></p>
+          <p class="hero__activa"><span class="punto" id="puntoActivo"></span>En esta edición: <span id="categoriaActiva">Retratos</span></p>
+        </div>
+        <div class="hero__scroll">Desliza</div>
       </div>
-      <div class="hero__texto">
-        <p class="hero__pre">Fotógrafo · Creador · Riobamba</p>
-        <h1 class="hero__titulo">
-          <span class="oculto">EL AMON · AMON SHOW</span>
-          <span class="hero__logo" id="heroLogo" aria-hidden="true">
-            <img src="./assets/marca/logo-amon-show.png" alt="">
-            <img class="hero__logo-ojo" src="./assets/marca/logo-amon-show-ojo.png" alt="">
-          </span>
-        </h1>
-        <p class="hero__activa"><span class="punto" id="puntoActivo"></span><span id="categoriaActiva">Retratos</span></p>
-      </div>
-      <div class="hero__scroll">Desliza</div>
      </div>
     </section>
 
@@ -75,14 +74,14 @@
     <section id="sobre-mi" class="sobre">
       <div class="sobre__fotos">
         <img class="sobre__foto sobre__foto--1" src="./assets/img/sobre-mi/amon-bn.jpg" alt="AMON en blanco y negro" loading="lazy" style="--c: var(--rosa)">
-        <img class="sobre__foto sobre__foto--2" src="./assets/img/sobre-mi/amon-frente.jpg" alt="AMON de frente" loading="lazy" style="--c: var(--cian)">
-        <img class="sobre__foto sobre__foto--3" src="./assets/img/sobre-mi/amon-camara.jpg" alt="AMON con su cámara" loading="lazy" style="--c: var(--lima)">
+        <img class="sobre__foto sobre__foto--2" src="./assets/img/sobre-mi/amon-camara.jpg" alt="AMON con su cámara" loading="lazy" style="--c: var(--cian)">
+        <img class="sobre__foto sobre__foto--3" src="./assets/img/sobre-mi/amon-roja.jpg" alt="AMON con camiseta roja" loading="lazy" style="--c: var(--lima)">
       </div>
       <div class="sobre__texto">
         <h2 class="gigante">SOBRE MÍ</h2>
         <p class="sobre__intro">Soy <strong>Sebastián Yépez</strong>, pero en redes me conocen como <em>AMON</em>.</p>
-        <p>Soy fotógrafo y creador de contenido en Riobamba. Salgo a la calle a fotografiar a desconocidos y ya van más de 500 personas, cada una con su historia.</p>
-        <p>Trabajo con marcas, instituciones y certámenes, y en mis talleres enseño a perderle el miedo a la cámara.</p>
+        <p>Soy fotógrafo y creador de contenido en Riobamba. Salgo a la calle a fotografiar a desconocidos y ya van más de 500 personas. Pero la foto es solo el vehículo.</p>
+        <p>Lo que de verdad hago es ayudar a la gente a <strong>perder el miedo</strong>, <strong>tener presencia</strong> y <strong>saber comunicar</strong>. Eso enseño en mis talleres y eso llevo a cada marca con la que trabajo.</p>
         <p class="sobre__frase">Atrévete a ser tú mismo frente a la cámara.</p>
       </div>
     </section>
@@ -132,18 +131,167 @@
     <section id="servicios" class="servicios">
       <h2 class="gigante gigante--oscuro">SERVICIOS</h2>
       <div class="servicios__lista">
-        <article class="servicio" style="--c: var(--lima)"><span class="servicio__n">01</span><h3>Videos para marcas</h3><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
-        <article class="servicio" style="--c: var(--rosa)"><span class="servicio__n">02</span><h3>Fotografía</h3><p>Producto, alimentos, retratos, eventos deportivos y certámenes.</p></article>
-        <article class="servicio" style="--c: var(--amarillo)"><span class="servicio__n">03</span><h3>Sesiones de fotos</h3><p>Sesiones personales, en pareja o para tu marca personal.</p></article>
-        <article class="servicio" style="--c: var(--cian)"><span class="servicio__n">04</span><h3>Talleres</h3><p>Presencia frente a cámara y creación de contenido: atrévete a ser tú mismo.</p></article>
+        <article class="servicio" data-ficha="videos" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--lima)"><span class="servicio__n">01</span><h3>Videos para marcas</h3><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
+        <article class="servicio" data-ficha="fotografia" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--rosa)"><span class="servicio__n">02</span><h3>Fotografía</h3><p>Producto, alimentos, retratos, eventos deportivos y certámenes.</p></article>
+        <article class="servicio" data-ficha="sesiones" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--amarillo)"><span class="servicio__n">03</span><h3>Sesiones de fotos</h3><p>Sesiones personales, en pareja o para tu marca personal.</p></article>
+        <article class="servicio" data-ficha="talleres" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--cian)"><span class="servicio__n">04</span><span class="servicio__pronto">Próximamente</span><h3>Talleres</h3><p>Presencia, confianza y cómo comunicar frente a la cámara.</p></article>
       </div>
-      <p class="servicios__nota">Precios y paquetes por mensaje.</p>
+      <p class="servicios__nota">Toca un servicio para ver precios y qué incluye, o <a href="#asistente" data-asistente>cotiza con mi asistente</a>.</p>
     </section>
+
+    <!-- FICHA DE SERVICIO (se abre al tocar una tarjeta de Servicios) -->
+    <dialog class="ficha" id="ficha" aria-labelledby="fichaTitulo">
+      <button class="ficha__cerrar" type="button" aria-label="Cerrar">×</button>
+
+      <div class="ficha__hoja" data-ficha="videos" hidden>
+        <p class="ficha__seccion">Servicio 01</p>
+        <h3 class="ficha__titulo">Videos para marcas</h3>
+        <p class="ficha__lead">Hago publicidad para tu negocio como AMON: el video sale en mi TikTok e Instagram, frente a mi comunidad.</p>
+        <div class="ficha__planes">
+          <article class="plan">
+            <h4 class="plan__nombre">Video suelto</h4>
+            <p class="plan__precio">$95 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>1 video publicitario</li>
+              <li>Publicado en mi TikTok e Instagram</li>
+              <li>Mención a las redes de tu negocio en la descripción</li>
+              <li>Carrusel de fotos con personas usando tu producto</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20video%20suelto%20para%20mi%20negocio" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Pack 3 videos</h4>
+            <p class="plan__precio">$260 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>3 videos publicitarios</li>
+              <li>Publicados en mi TikTok e Instagram</li>
+              <li>Mención a las redes de tu negocio</li>
+              <li>Carrusel de fotos con personas usando tu producto</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20pack%20de%203%20videos" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Embajador</h4>
+            <p class="plan__precio">$475 <small>al mes + IVA</small></p>
+            <ul class="plan__lista">
+              <li>5 videos al mes</li>
+              <li>Publicados en mi TikTok e Instagram</li>
+              <li>Mención en mis historias de Instagram</li>
+              <li>1 video en colaboración con tu marca</li>
+              <li>Carrusel de fotos con personas usando tu producto o un carrusel dinámico hecho por mí</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20plan%20Embajador" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+        </div>
+        <p class="ficha__nota">Precios sin IVA. Fuera de Riobamba, el transporte y los viáticos (alimentación y hospedaje si hace falta) se cubren aparte.</p>
+      </div>
+
+      <div class="ficha__hoja" data-ficha="fotografia" hidden>
+        <p class="ficha__seccion">Servicio 02</p>
+        <h3 class="ficha__titulo">Fotografía</h3>
+        <p class="ficha__lead">Fotos para tu negocio o tu evento, con el mismo ojo con el que he retratado a más de 500 personas.</p>
+        <div class="ficha__planes">
+          <article class="plan">
+            <h4 class="plan__nombre">Alimentos</h4>
+            <p class="plan__precio">$100 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>Menú de hasta 12 platos (si son menos, el precio es el mismo)</li>
+              <li><strong>Menú amplio</strong> (más de 12 platos): $9 por cada plato + IVA</li>
+              <li>Fotos editadas listas para tu menú y tus redes</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20fotos%20de%20mi%20men%C3%BA" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Producto</h4>
+            <p class="plan__precio plan__precio--texto">Cotiza tu proyecto</p>
+            <ul class="plan__lista">
+              <li>De 1 a 3 horas de cobertura</li>
+              <li>Fotos editadas de tus productos</li>
+              <li>Entrega en 5 a 7 días laborables</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20fotos%20de%20producto" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Eventos</h4>
+            <p class="plan__precio plan__precio--texto">Cotiza tu evento</p>
+            <ul class="plan__lista">
+              <li>Retratos</li>
+              <li>Eventos deportivos</li>
+              <li>Certámenes</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20fotos%20para%20un%20evento" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+        </div>
+        <p class="ficha__nota">Precios sin IVA. Fuera de Riobamba, el transporte y los viáticos (alimentación y hospedaje si hace falta) se cubren aparte.</p>
+      </div>
+
+      <div class="ficha__hoja" data-ficha="sesiones" hidden>
+        <p class="ficha__seccion">Servicio 03</p>
+        <h3 class="ficha__titulo">Sesiones de fotos</h3>
+        <p class="ficha__lead">Personal, en pareja o de marca personal. En exterior, en interior o en estudio, con cambio de ropa incluido. Te guío en las poses todo el tiempo.</p>
+        <div class="ficha__planes">
+          <article class="plan">
+            <h4 class="plan__nombre">Básica</h4>
+            <p class="plan__precio">$80 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>12 fotos editadas</li>
+              <li>Entrega en galería digital</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20B%C3%A1sica" target="_blank" rel="noopener">La quiero</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Estándar</h4>
+            <p class="plan__precio">$115 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>20 fotos editadas</li>
+              <li>Entrega en galería digital</li>
+              <li>1 foto ampliada en A4 con bastidor</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20Est%C3%A1ndar" target="_blank" rel="noopener">La quiero</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Plus</h4>
+            <p class="plan__precio">$160 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>40 fotos editadas</li>
+              <li>Entrega en galería digital</li>
+              <li>1 foto ampliada en A4 con bastidor</li>
+              <li>Cajita personalizada con 20 fotos impresas</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20Plus" target="_blank" rel="noopener">La quiero</a>
+          </article>
+        </div>
+        <p class="ficha__nota">Grupos de más de 4 personas: $10 extra por persona. Precios sin IVA. Fuera de Riobamba, el transporte y los viáticos (alimentación y hospedaje si hace falta) se cubren aparte.</p>
+      </div>
+
+      <div class="ficha__hoja" data-ficha="talleres" hidden>
+        <p class="ficha__seccion">Servicio 04 · <span class="ficha__pronto">Próximamente</span></p>
+        <h3 class="ficha__titulo">Talleres</h3>
+        <blockquote class="ficha__frase">No necesitas ser otra persona para que te escuchen. Necesitas atreverte a ser tú, en voz alta.</blockquote>
+        <p class="ficha__lead">Fotografiar a desconocidos me enseñó algo que ahora te quiero enseñar a ti. En el taller vas a aprender a:</p>
+        <ol class="ficha__pilares">
+          <li><strong>Tener presencia</strong><span>para que te miren y te recuerden.</span></li>
+          <li><strong>Ganar confianza</strong><span>frente a la cámara y frente a la gente.</span></li>
+          <li><strong>Saber comunicar</strong><span>lo que piensas, a una persona o a miles.</span></li>
+        </ol>
+        <form class="registro" id="registroTalleres" novalidate>
+          <label class="registro__etiqueta" for="registroCorreo">Déjame tu correo y te aviso primero cuando abra la próxima fecha.</label>
+          <div class="registro__fila">
+            <input class="registro__campo" id="registroCorreo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@gmail.com" required>
+            <button class="ficha__cta" type="submit">Avísame</button>
+          </div>
+          <input class="registro__trampa" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="registro__estado" id="registroEstado" role="status" aria-live="polite"></p>
+          <p class="registro__nota">Solo te escribo sobre talleres. Nada de spam.</p>
+        </form>
+      </div>
+    </dialog>
 
     <!-- CONTACTO -->
     <section id="contacto" class="contacto">
       <h2 class="contacto__titulo"><span>¿Hacemos</span><span>algo</span><span>juntos?</span></h2>
       <a class="boton" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20info%20de%20" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <a class="boton boton--asis" href="#asistente" data-asistente>Cotiza con mi asistente</a>
       <div class="pagos">
         <p class="pagos__titulo">Métodos de pago</p>
         <figure class="pagos__qr">
@@ -176,5 +324,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="./js/main.js"></script>
   <script src="./js/led.js"></script>
+  <script src="./js/ficha.js"></script>
+  <script src="./js/asistente.js"></script>
 </body>
 </html>

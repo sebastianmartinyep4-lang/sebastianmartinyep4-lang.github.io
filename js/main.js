@@ -4,7 +4,7 @@
 const reducir = location.search.includes('quieto');
 const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colores = ['var(--lima)', 'var(--rosa)', 'var(--amarillo)', 'var(--cian)'];
-const coloresHex = ['#C6F432', '#FF3D8B', '#FFD23F', '#3EC6E0', '#E2A23B'];
+const coloresHex = ['#D7340B', '#E0DDAE', '#E8643C', '#7FA9AA', '#F1EFD0'];
 const hayGsap = typeof gsap !== 'undefined';
 if (hayGsap) gsap.registerPlugin(ScrollTrigger);
 
@@ -116,16 +116,29 @@ function armarGuino() {
   setTimeout(guinar, 1600); // un guiño de bienvenida
 }
 
-/* ---------- Trabajo: carrusel deslizable con vidrio líquido ---------- */
-function armarGaleria(categorias) {
+const ICONOS = {
+  corazon: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  comentario: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M20.7 16.6A9 9 0 1 0 17 20.3L21.5 21.5z"/></svg>',
+  enviar: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M22 3 9.2 10.1M22 3l-6.6 18-4.2-8.5L2.6 8.3z"/></svg>',
+  guardar: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 21 12 16 5 21V3h14z"/></svg>'
+};
+
+/* ---------- Trabajo: carrusel deslizable con vidrio líquido ---------- */function armarGaleria(categorias) {
   const filtros = document.getElementById('filtros');
   const pista = document.getElementById('galeria');
   const carrusel = document.getElementById('carrusel');
   const ambiente = document.getElementById('trabajoAmbiente');
   const cuenta = document.getElementById('carruselCuenta');
   const progreso = document.getElementById('carruselProgreso');
-  const todo = { categoria: 'Todo', id: 'todo', color: '#C6F432', fotos: [] };
-  categorias.forEach(c => c.fotos.slice(0, 2).forEach(f => todo.fotos.push({ ...f, color: c.color, cat: c.categoria })));
+  const todo = { categoria: 'Todo', id: 'todo', color: '#D7340B', fotos: [] };
+  // "Todo": primero los famosos (Retratos 01-03), luego 2 fotos por categoría.
+  // En Retratos esas 2 son las de la chica de vestido blanco (04 y 05).
+  const enTodo = c => c.id === 'retratos'
+    ? { famosos: c.fotos.slice(0, 3), resto: c.fotos.slice(3, 5) }
+    : { famosos: [], resto: c.fotos.slice(0, 2) };
+  const sumar = (c, f) => todo.fotos.push({ ...f, color: c.color, cat: c.categoria });
+  categorias.forEach(c => enTodo(c).famosos.forEach(f => sumar(c, f)));
+  categorias.forEach(c => enTodo(c).resto.forEach(f => sumar(c, f)));
   const lista = [todo, ...categorias];
   let actual = 0, fotos = [];
 
@@ -160,20 +173,40 @@ function armarGaleria(categorias) {
 
   function mostrar(c) {
     pista.innerHTML = '';
-    c.fotos.forEach(f => {
+    c.fotos.forEach((f, i) => {
       const fig = document.createElement('figure');
       fig.className = 'foto';
       const color = f.color || c.color;
       fig.style.setProperty('--c', color);
       fig.dataset.mini = f.mini; fig.dataset.color = color;
-      const img = document.createElement('img');
-      img.src = f.mini; img.loading = 'lazy'; img.alt = `Foto de ${f.cat || c.categoria} por EL AMON`;
-      img.width = f.ancho; img.height = f.alto; img.draggable = false;
-      const chip = document.createElement('figcaption');
-      chip.className = 'foto__chip vidrio-liquido';
-      chip.innerHTML = `<i></i>${f.cat || c.categoria}`;
-      fig.append(img, chip);
-      fig.addEventListener('click', () => {
+      const cat = f.cat || c.categoria;
+      const etiqueta = cat.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '');
+      fig.classList.add('vidrio-liquido');
+      fig.innerHTML = `
+        <header class="ig__cabecera">
+          <span class="ig__avatar"><img src="./assets/img/perfil/amon-${(i % 5) + 1}.jpg" alt=""></span>
+          <span class="ig__quien"><strong>amoon.ec</strong><small>Riobamba, Ecuador</small></span>
+          <span class="ig__mas" aria-hidden="true">•••</span>
+        </header>
+        <div class="ig__media">
+          <img src="${f.mini}" loading="lazy" alt="Foto de ${cat} por EL AMON" width="${f.ancho}" height="${f.alto}" draggable="false">
+          <span class="ig__corazon" aria-hidden="true">${ICONOS.corazon}</span>
+        </div>
+        <div class="ig__acciones">
+          <button class="ig__boton ig__like" aria-label="Me gusta">${ICONOS.corazon}</button>
+          <span class="ig__icono" aria-hidden="true">${ICONOS.comentario}</span>
+          <span class="ig__icono" aria-hidden="true">${ICONOS.enviar}</span>
+          <span class="ig__icono ig__guardar" aria-hidden="true">${ICONOS.guardar}</span>
+        </div>
+        <figcaption class="ig__texto"><strong>amoon.ec</strong> ${cat} por EL AMON 📸 <span class="ig__tags">#${etiqueta} #Riobamba #ElAmon</span></figcaption>`;
+      const darLike = () => {
+        fig.classList.add('ig--like');
+        const cor = fig.querySelector('.ig__corazon');
+        cor.classList.remove('late'); void cor.offsetWidth; cor.classList.add('late');
+      };
+      fig.querySelector('.ig__like').addEventListener('click', e => { e.stopPropagation(); fig.classList.toggle('ig--like'); });
+      fig.querySelector('.ig__media').addEventListener('dblclick', e => { e.stopPropagation(); darLike(); });
+      fig.querySelector('.ig__media').addEventListener('click', () => {
         if (movido) return;
         if (fig.classList.contains('activa')) abrirVisor(f.src); else irA(fotos.indexOf(fig));
       });
