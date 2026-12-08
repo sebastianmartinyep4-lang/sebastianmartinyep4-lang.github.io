@@ -593,3 +593,35 @@ html.verde .menu { background: rgba(251,246,211,.92); }
   .premio { margin: 0 16px 32px; padding: 20px 18px; transform: none; box-shadow: 6px 6px 0 var(--sinopia); }
   .premio__categoria { font-size: 13px; border-radius: 12px; }
 }
+
+/* Entrega y reserva en cada ficha */
+.ficha__entrega { margin: 18px 0 0; padding: 10px 14px; background: var(--papel); border: 2px dashed var(--caribe); border-radius: 8px; font: 500 14px/1.4 var(--texto); color: var(--tinta); }
+.ficha__entrega strong { color: var(--caribe); }
+
+/* Arreglos de la auditoría v2 (2026-12-08) */
+.ficha { margin: auto; }                                   /* centrada (el reset * {margin:0} la pegaba arriba) */
+.servicios__nota { position: relative; z-index: 2; margin-top: 44px; }
+a.sobre__frase { display: inline-block; text-decoration: none; cursor: pointer; transition: transform .2s; }
+a.sobre__frase:hover { transform: translate(-2px, -2px); }
+.asis__msj .asis__total { margin: 6px 0 8px; }
+@media (max-width: 640px) {                                /* Cotiza solo con el ícono para no tapar la flecha del feed */
+  .asis__boton { padding: 0; width: 56px; height: 56px; justify-content: center; }
+  .asis__boton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Preguntas frecuentes */
+.preguntas { padding: 8vh 20px; }
+.preguntas__lista { max-width: 760px; margin: 28px auto 0; display: grid; gap: 12px; }
+.pregunta { background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: 6px; box-shadow: 5px 5px 0 var(--salvia); }
+.pregunta summary { padding: 16px 18px; font: 800 18px/1.25 var(--cabecera); font-variation-settings: "SOFT" 100; color: var(--caribe); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::after { content: '+'; color: var(--sinopia); font-size: 22px; line-height: 1; transition: transform .2s; }
+.pregunta[open] summary::after { transform: rotate(45deg); }
+.pregunta p { margin: 0; padding: 0 18px 16px; font: 500 15px/1.5 var(--texto); color: var(--tinta); }
+.pregunta p strong { color: var(--caribe); }
+
+/* Logo del pie con guiño */
+.pie__marca { display: block; width: fit-content; margin: 36px auto 8px; }
+.pie__gato { position: relative; display: block; width: clamp(120px, 14vw, 180px); filter: drop-shadow(4px 4px 0 var(--caribe)); }
+.pie__gato img { width: 100%; display: block; }
+.pie__firma { margin: 4px auto 6px; max-width: 30ch; text-align: center; font: italic 800 clamp(18px, 2.2vw, 24px)/1.25 var(--cabecera); font-variation-settings: "SOFT" 100, "opsz" 48; color: var(--caribe); }

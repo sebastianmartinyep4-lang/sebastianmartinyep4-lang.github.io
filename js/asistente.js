@@ -105,8 +105,8 @@
       opciones([
         ['🎬 Videos para mi marca', videos],
         ['📸 Sesión de fotos', sesion],
-        ['🍽️ Fotos de mi menú', alimentos],
-        ['📦 Fotos de producto o evento', otros],
+        ['🍽️ Fotos de mi menú o productos', alimentos],
+        ['🎉 Fotos de un evento', otros],
         ['🎤 Talleres', talleres]
       ]);
     }, 350);
@@ -136,7 +136,11 @@
   }
   function negocio() {
     bot('¿Cómo se llama tu negocio?');
-    pedir('Nombre del negocio', 'text', v => { datos.negocio = v; lugar(); });
+    pedir('Nombre del negocio', 'text', v => { datos.negocio = v; datos.tipo === 'videos' ? fecha() : lugar(); });
+  }
+  function fecha() {
+    bot('¿Para qué fecha más o menos? (puedes saltarlo)');
+    pedir('Ej: sábado 14 de marzo', 'text', v => { datos.fecha = v; lugar(); }, true);
   }
 
   function sesion() {
@@ -167,43 +171,77 @@
   function locacion() {
     bot('¿Dónde te gustaría la sesión?');
     opciones([
-      ['Exterior', () => { datos.locacion = 'Exterior'; lugar(); }],
-      ['Interior', () => { datos.locacion = 'Interior'; lugar(); }],
-      ['Estudio', () => { datos.locacion = 'Estudio'; lugar(); }],
-      ['Aún no sé', () => { datos.locacion = 'Por definir'; lugar(); }]
+      ['Exterior', () => { datos.locacion = 'Exterior'; fecha(); }],
+      ['Interior', () => { datos.locacion = 'Interior'; fecha(); }],
+      ['Estudio', () => { datos.locacion = 'Estudio'; fecha(); }],
+      ['Aún no sé', () => { datos.locacion = 'Por definir'; fecha(); }]
     ]);
   }
 
   function alimentos() {
-    datos.servicio = 'Fotografía de alimentos'; datos.tipo = 'alimentos';
-    bot('¿Cuántos platos tiene tu menú?');
-    pedir('Número de platos', 'number', v => {
+    datos.tipo = 'alimentos';
+    bot('¿Qué vamos a fotografiar?');
+    opciones([
+      ['Platos de mi menú', () => contar('Fotografía de alimentos', 'platos', 'plato')],
+      ['Mis productos', () => contar('Fotografía de producto', 'productos', 'producto')]
+    ]);
+  }
+  function contar(servicio, plural, singular) {
+    datos.servicio = servicio;
+    bot(`¿Cuántos ${plural} son?`);
+    pedir(`Número de ${plural}`, 'number', v => {
       const n = +v;
-      datos.platos = n;
-      datos.plan = `${n} ${n === 1 ? 'plato' : 'platos'}`;
+      datos.platos = n; datos.unidad = plural;
+      datos.plan = `${n} ${n === 1 ? singular : plural}`;
       datos.precio = precioMenu(n);
-      bot(n <= 6 ? 'Para un menú corto (hasta 6 platos) el precio es <strong>$110</strong>. La preparación, la luz y la edición llevan casi el mismo tiempo con pocos platos, por eso no baja más.'
-        : n <= 12 ? 'De 7 a 12 platos el precio es fijo: <strong>$170</strong>.'
-        : `Hasta 12 platos son $170, y cada plato extra $12: ${n - 12} × $12.`);
+      bot(n <= 6 ? `Hasta 6 ${plural} el precio es <strong>$110</strong>. La preparación, la luz y la edición llevan casi el mismo tiempo aunque sean pocos, por eso no baja más.`
+        : n <= 12 ? `De 7 a 12 ${plural} el precio es fijo: <strong>$170</strong>.`
+        : `Hasta 12 ${plural} son $170, y cada uno extra $12: ${n - 12} × $12.`);
       negocio();
     });
   }
 
   function otros() {
-    datos.servicio = 'Fotografía';
-    bot('¿Qué necesitas fotografiar?');
-    const sig = (t, nota) => () => { datos.plan = t; if (nota) bot(nota); detalle(); };
-    const evento = 'Desde <strong>$100</strong> por 2 horas de cobertura; cada hora extra $45 (+ IVA).';
+    datos.servicio = 'Fotografía de eventos';
+    bot('¿Qué tipo de evento es?');
+    const social = t => () => {
+      datos.plan = `${t} (paquete básico)`; datos.precio = 280; datos.desde = true; datos.tipo = 'evento';
+      bot('Los eventos sociales empiezan <strong>desde $280</strong> (+ IVA): hasta 6 horas de cobertura y las fotos editadas en galería digital. Cada hora extra suma $45. Entrega en 3 a 6 días.');
+      setTimeout(extras, 350);
+    };
+    const corto = t => () => {
+      datos.plan = `${t} (2 horas)`; datos.precio = 100; datos.desde = true; datos.tipo = 'evento';
+      bot('Las coberturas cortas son <strong>desde $100</strong> por 2 horas; cada hora extra $45 (+ IVA).');
+      detalle();
+    };
     opciones([
-      ['Producto', sig('Producto', 'Desde <strong>$120</strong> (+ IVA) por hasta 10 productos, 2 fotos de cada uno.')],
-      ['Evento deportivo', sig('Evento deportivo', evento)],
-      ['Certamen', sig('Certamen', evento)],
-      ['Retratos', sig('Retratos')]
+      ['Boda', social('Boda')],
+      ['XV años', social('XV años')],
+      ['Baby shower u otra celebración', social('Celebración')],
+      ['Deporte, certamen o empresa', corto('Cobertura corta')]
     ]);
+  }
+  function extras() {
+    bot('¿Quieres sumar algo?');
+    datos.extras = [];
+    const EXTRAS = [['Ampliación A4 con bastidor', 45], ['Cajita con 20 fotos impresas', 30], ['Video del evento', null]];
+    const sumar = ([t, v]) => () => {
+      datos.extras.push(v ? `${t} (+$${v})` : `${t} (se cotiza aparte)`);
+      if (v) datos.extra = (datos.extra || 0) + v;
+      else bot('El video del evento lo cotizo aparte por WhatsApp.');
+      masExtras();
+    };
+    function masExtras() {
+      opciones([
+        ...EXTRAS.filter(([t]) => !datos.extras.some(e => e.startsWith(t))).map(x => [x[1] ? `${x[0]} · +$${x[1]}` : x[0], sumar(x)]),
+        [datos.extras.length ? 'Listo, eso es todo' : 'Solo las fotos', detalle]
+      ]);
+    }
+    masExtras();
   }
   function detalle() {
     bot('Cuéntame en pocas palabras qué tienes en mente y para qué fecha (puedes saltarlo).');
-    pedir('Ej: 20 productos para mi tienda, en enero', 'text', v => { datos.detalle = v; lugar(); }, true);
+    pedir('Ej: fecha, lugar y número de invitados', 'text', v => { datos.detalle = v; lugar(); }, true);
   }
 
   function talleres() {
@@ -218,7 +256,7 @@
   }
 
   function lugar() {
-    bot('¿El trabajo es en Riobamba?');
+    bot(`¿${datos.tipo === 'sesion' ? 'La sesión' : datos.tipo === 'evento' ? 'El evento' : 'El trabajo'} es en Riobamba?`);
     opciones([
       ['Sí, en Riobamba', () => { datos.ciudad = 'Riobamba'; nombre(); }],
       ['No, en otra ciudad', () => {
@@ -240,13 +278,15 @@
       datos.negocio && `Negocio: ${datos.negocio}`,
       datos.personas && `Personas: ${datos.personas}`,
       datos.locacion && `Lugar: ${datos.locacion}`,
+      datos.extras?.length && `Extras: ${datos.extras.join(', ')}`,
       datos.detalle && `Detalle: ${datos.detalle}`,
+      datos.fecha && `Fecha: ${datos.fecha}`,
       `Ciudad: ${datos.ciudad}`
     ].filter(Boolean);
     const precio = total != null
-      ? `<span class="asis__total">$${total} ${datos.mensual ? 'al mes ' : ''}+ IVA</span>`
+      ? `<span class="asis__total">${datos.desde ? 'Desde ' : ''}$${total} ${datos.mensual ? 'al mes ' : ''}+ IVA</span>`
       : '<span class="asis__total asis__total--texto">Te cotizo por WhatsApp</span>';
-    bot(`Listo, ${esc(datos.nombre)}. Este es tu pedido:<span class="asis__resumen">${lineas.map(esc2).join('<br>')}</span>${precio}${datos.fuera ? `<small>${VIATICOS}</small>` : ''}`);
+    bot(`Listo, ${esc(datos.nombre)}. Este es tu pedido:${precio}<span class="asis__resumen">${lineas.map(esc2).join('<br>')}</span><small>Reservas con el 50 %; el otro 50 % antes de la entrega.</small>${datos.fuera ? `<small>${VIATICOS}</small>` : ''}`);
 
     const texto = [
       `Hola AMON, soy ${datos.nombre}. Quiero cotizar:`,
@@ -255,11 +295,12 @@
       datos.negocio && `• Negocio: ${datos.negocio}`,
       datos.personas && `• Personas: ${datos.personas}`,
       datos.locacion && `• Lugar: ${datos.locacion}`,
+      datos.extras?.length && `• Extras: ${datos.extras.join(', ')}`,
       datos.detalle && `• Detalle: ${datos.detalle}`,
       `• Ciudad: ${datos.ciudad}`,
-      total != null ? `• Precio: $${total}${datos.mensual ? ' al mes' : ''} + IVA` : null,
+      total != null ? `• Precio: ${datos.desde ? 'desde ' : ''}$${total}${datos.mensual ? ' al mes' : ''} + IVA` : null,
       datos.pronto && '• Con 5 % de descuento por pago completo por adelantado',
-      datos.dosPartes && '• Quiero pagar en 2 partes (50 % para reservar y 50 % al entregar)',
+      datos.fecha && `• Fecha: ${datos.fecha}`,
       datos.presupuesto && `• Mi presupuesto: $${datos.presupuesto}`
     ].filter(Boolean).join('\n');
 
@@ -296,7 +337,7 @@
     const i = planes ? planes.findIndex(p => p[0] === datos.plan) : -1;
     if (i > 0) lista.push([`Bajar a ${planes[i - 1][0]} · $${planes[i - 1][1]}`, () => { [datos.plan, datos.precio] = planes[i - 1]; bot('Listo, cambiamos el plan.'); resumen(); }]);
     if (datos.descuento) lista.push(['Pagar todo por adelantado (−5 %)', () => { datos.pronto = true; bot('Si pagas todo por adelantado, te dejo un <strong>5 % menos</strong>.'); resumen(); }]);
-    else lista.push(['Pagar en 2 partes', () => { datos.dosPartes = true; bot('Puedes pagar el <strong>50 % para reservar</strong> y el otro 50 % cuando te entregue. El precio se mantiene.'); resumen(); }]);
+    else bot('Recuerda que reservas solo con el <strong>50 %</strong> y el otro 50 % lo pagas antes de la entrega.');
     if (datos.tipo === 'videos' && datos.plan === 'Video suelto') lista.push(['Ver el pack de 3', () => { bot('Con el pack de 3, cada video te sale en <strong>$113</strong> en lugar de $140.'); [datos.plan, datos.precio] = PLANES.videos[1]; resumen(); }]);
     lista.push(['Tengo un presupuesto', presupuesto]);
     lista.push(['Mejor lo dejo así', () => { bot('Perfecto.'); resumen(); }]);
@@ -310,7 +351,7 @@
       const planes = PLANES[datos.tipo];
       const cabe = planes ? planes.filter(p => p[1] <= b).pop() : null;
       if (b >= total) bot('¡Te alcanza para lo que elegiste! 🙌');
-      else if (datos.tipo === 'alimentos' && b >= 110 && datos.platos > 6) bot(`Con ese presupuesto te alcanza el <strong>menú corto</strong> (hasta 6 platos, $110). Podemos elegir tus platos más vendidos.`);
+      else if (datos.tipo === 'alimentos' && b >= 110 && datos.platos > 6) bot(`Con ese presupuesto te alcanza el paquete <strong>corto</strong> (hasta 6 ${datos.unidad}, $110). Podemos elegir los más vendidos.`);
       else if (cabe) bot(`Con ese presupuesto te alcanza <strong>${cabe[0]}</strong> ($${cabe[1]}). Si quieres, AMON revisa tu caso por WhatsApp.`);
       else bot('Ese presupuesto queda por debajo de lo que cuesta hacer el trabajo bien. Envíalo igual por WhatsApp y AMON te dice si se puede armar algo más pequeño.');
       resumen();

@@ -118,6 +118,16 @@ function armarGuino() {
   setTimeout(guinar, 1600); // un guiño de bienvenida
 }
 
+/* ---------- El gato del pie guiña una vez al aparecer y al pasar el mouse o tocarlo ---------- */
+(function () {
+  const gato = document.getElementById('pieLogo');
+  if (!gato || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const guinar = () => { gato.classList.add('guino'); setTimeout(() => gato.classList.remove('guino'), 380); };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { setTimeout(guinar, 500); o.disconnect(); } }, { threshold: 0.8 }).observe(gato);
+  gato.addEventListener('mouseenter', guinar);
+  gato.addEventListener('touchstart', guinar, { passive: true });
+})();
+
 const ICONOS = {
   corazon: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
   comentario: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M20.7 16.6A9 9 0 1 0 17 20.3L21.5 21.5z"/></svg>',
