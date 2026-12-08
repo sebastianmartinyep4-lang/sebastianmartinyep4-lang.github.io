@@ -112,13 +112,22 @@
     }, 350);
   }
 
+  // Reglas para cuando el cliente pide rebaja (sin mostrar costos):
+  // - Videos: margen alto, se permite 5 % por pago completo por adelantado.
+  // - Sesiones y alimentos: margen bajo, no hay descuento; se ofrece un plan más chico o pagar en 2 partes.
+  const PLANES = {
+    videos: [['Video suelto', 140], ['Pack 3 videos', 340]],
+    sesion: [['Básica (12 fotos)', 100], ['Estándar (20 fotos + A4 con bastidor)', 155], ['Plus (40 fotos + A4 + cajita con 20 fotos)', 230]]
+  };
+  const precioMenu = n => n <= 6 ? 110 : n <= 12 ? 170 : 170 + (n - 12) * 12;
+
   function videos() {
-    datos.servicio = 'Videos para marcas';
+    datos.servicio = 'Videos para marcas'; datos.tipo = 'videos'; datos.descuento = true;
     bot('Los videos salen en mi TikTok e Instagram, con mención a tu negocio y un carrusel de fotos. ¿Qué plan te interesa?');
     opciones([
-      ['1 video · $95', () => { datos.plan = 'Video suelto'; datos.precio = 95; negocio(); }],
-      ['3 videos · $260', () => { datos.plan = 'Pack 3 videos'; datos.precio = 260; negocio(); }],
-      ['Embajador · 5 videos al mes · $475', () => { datos.plan = 'Embajador (5 videos al mes)'; datos.precio = 475; datos.mensual = true; negocio(); }],
+      ['1 video · $140', () => { datos.plan = 'Video suelto'; datos.precio = 140; negocio(); }],
+      ['3 videos · $340', () => { datos.plan = 'Pack 3 videos'; datos.precio = 340; negocio(); }],
+      ['Embajador · plan mensual', () => { datos.plan = 'Embajador (plan mensual)'; bot('El plan Embajador lo armo a la medida de tu marca. Te paso la propuesta por WhatsApp.'); negocio(); }],
       ['No sé, ayúdame a elegir', () => {
         bot('Si quieres probar, empieza con <strong>1 video</strong>. Si quieres que te vean seguido, el <strong>pack de 3</strong>. Y si quieres presencia todo el mes con historias y una colaboración, <strong>Embajador</strong>.');
         setTimeout(videos, 400);
@@ -131,12 +140,12 @@
   }
 
   function sesion() {
-    datos.servicio = 'Sesión de fotos';
+    datos.servicio = 'Sesión de fotos'; datos.tipo = 'sesion';
     bot('Puede ser personal, en pareja o de marca personal, con cambio de ropa incluido. ¿Qué paquete te interesa?');
     opciones([
-      ['Básica · 12 fotos · $80', () => { datos.plan = 'Básica (12 fotos)'; datos.precio = 80; personas(); }],
-      ['Estándar · 20 fotos + cuadro A4 · $115', () => { datos.plan = 'Estándar (20 fotos + A4 con bastidor)'; datos.precio = 115; personas(); }],
-      ['Plus · 40 fotos + cuadro + cajita · $160', () => { datos.plan = 'Plus (40 fotos + A4 + cajita con 20 fotos)'; datos.precio = 160; personas(); }]
+      ['Básica · 12 fotos · $100', () => { datos.plan = 'Básica (12 fotos)'; datos.precio = 100; personas(); }],
+      ['Estándar · 20 fotos + cuadro A4 · $155', () => { datos.plan = 'Estándar (20 fotos + A4 con bastidor)'; datos.precio = 155; personas(); }],
+      ['Plus · 40 fotos + cuadro + cajita · $230', () => { datos.plan = 'Plus (40 fotos + A4 + cajita con 20 fotos)'; datos.precio = 230; personas(); }]
     ]);
   }
   function personas() {
@@ -166,13 +175,16 @@
   }
 
   function alimentos() {
-    datos.servicio = 'Fotografía de alimentos';
+    datos.servicio = 'Fotografía de alimentos'; datos.tipo = 'alimentos';
     bot('¿Cuántos platos tiene tu menú?');
     pedir('Número de platos', 'number', v => {
       const n = +v;
+      datos.platos = n;
       datos.plan = `${n} ${n === 1 ? 'plato' : 'platos'}`;
-      datos.precio = n > 12 ? n * 9 : 100;
-      bot(n > 12 ? `Con más de 12 platos se cobra $9 por plato: ${n} × $9.` : 'Hasta 12 platos el precio es fijo.');
+      datos.precio = precioMenu(n);
+      bot(n <= 6 ? 'Para un menú corto (hasta 6 platos) el precio es <strong>$110</strong>. La preparación, la luz y la edición llevan casi el mismo tiempo con pocos platos, por eso no baja más.'
+        : n <= 12 ? 'De 7 a 12 platos el precio es fijo: <strong>$170</strong>.'
+        : `Hasta 12 platos son $170, y cada plato extra $12: ${n - 12} × $12.`);
       negocio();
     });
   }
@@ -180,11 +192,12 @@
   function otros() {
     datos.servicio = 'Fotografía';
     bot('¿Qué necesitas fotografiar?');
-    const sig = t => () => { datos.plan = t; detalle(); };
+    const sig = (t, nota) => () => { datos.plan = t; if (nota) bot(nota); detalle(); };
+    const evento = 'Desde <strong>$100</strong> por 2 horas de cobertura; cada hora extra $45 (+ IVA).';
     opciones([
-      ['Producto', sig('Producto')],
-      ['Evento deportivo', sig('Evento deportivo')],
-      ['Certamen', sig('Certamen')],
+      ['Producto', sig('Producto', 'Desde <strong>$120</strong> (+ IVA) por hasta 10 productos, 2 fotos de cada uno.')],
+      ['Evento deportivo', sig('Evento deportivo', evento)],
+      ['Certamen', sig('Certamen', evento)],
       ['Retratos', sig('Retratos')]
     ]);
   }
@@ -220,7 +233,7 @@
   }
 
   function resumen() {
-    const total = datos.precio != null ? datos.precio + (datos.extra || 0) : null;
+    const total = datos.precio != null ? Math.round((datos.precio + (datos.extra || 0)) * (datos.pronto ? 0.95 : 1)) : null;
     const lineas = [
       `<strong>${datos.servicio}</strong>`,
       datos.plan && `Plan: ${datos.plan}`,
@@ -244,7 +257,10 @@
       datos.locacion && `• Lugar: ${datos.locacion}`,
       datos.detalle && `• Detalle: ${datos.detalle}`,
       `• Ciudad: ${datos.ciudad}`,
-      total != null ? `• Precio de la web: $${total}${datos.mensual ? ' al mes' : ''} + IVA` : null
+      total != null ? `• Precio: $${total}${datos.mensual ? ' al mes' : ''} + IVA` : null,
+      datos.pronto && '• Con 5 % de descuento por pago completo por adelantado',
+      datos.dosPartes && '• Quiero pagar en 2 partes (50 % para reservar y 50 % al entregar)',
+      datos.presupuesto && `• Mi presupuesto: $${datos.presupuesto}`
     ].filter(Boolean).join('\n');
 
     zona.innerHTML = '';
@@ -259,7 +275,46 @@
     otra.className = 'asis__opcion';
     otra.textContent = 'Cotizar otra cosa';
     otra.addEventListener('click', empezar);
-    zona.append(a, otra);
+    zona.append(a);
+    if (total != null && !datos.ajustado) {
+      const menos = document.createElement('button');
+      menos.type = 'button';
+      menos.className = 'asis__opcion';
+      menos.textContent = '¿Se puede menos?';
+      menos.addEventListener('click', () => { yo('¿Se puede menos?'); zona.innerHTML = ''; setTimeout(regateo, 280); });
+      zona.append(menos);
+    }
+    zona.append(otra);
+  }
+
+  // ---- Cuando el cliente pide rebaja ----
+  function regateo() {
+    datos.ajustado = true;
+    bot('Te entiendo. Mis precios salen del tiempo real de cada trabajo (grabar o fotografiar, editar y entregar) y de lo que cuesta hacerlo bien, así que no los bajo al azar. Pero hay formas de ajustarlo:');
+    const lista = [];
+    const planes = PLANES[datos.tipo];
+    const i = planes ? planes.findIndex(p => p[0] === datos.plan) : -1;
+    if (i > 0) lista.push([`Bajar a ${planes[i - 1][0]} · $${planes[i - 1][1]}`, () => { [datos.plan, datos.precio] = planes[i - 1]; bot('Listo, cambiamos el plan.'); resumen(); }]);
+    if (datos.descuento) lista.push(['Pagar todo por adelantado (−5 %)', () => { datos.pronto = true; bot('Si pagas todo por adelantado, te dejo un <strong>5 % menos</strong>.'); resumen(); }]);
+    else lista.push(['Pagar en 2 partes', () => { datos.dosPartes = true; bot('Puedes pagar el <strong>50 % para reservar</strong> y el otro 50 % cuando te entregue. El precio se mantiene.'); resumen(); }]);
+    if (datos.tipo === 'videos' && datos.plan === 'Video suelto') lista.push(['Ver el pack de 3', () => { bot('Con el pack de 3, cada video te sale en <strong>$113</strong> en lugar de $140.'); [datos.plan, datos.precio] = PLANES.videos[1]; resumen(); }]);
+    lista.push(['Tengo un presupuesto', presupuesto]);
+    lista.push(['Mejor lo dejo así', () => { bot('Perfecto.'); resumen(); }]);
+    opciones(lista);
+  }
+  function presupuesto() {
+    bot('¿Cuánto tienes pensado invertir (sin IVA)?');
+    pedir('Ej: 120', 'number', v => {
+      const b = +v; datos.presupuesto = b;
+      const total = datos.precio + (datos.extra || 0);
+      const planes = PLANES[datos.tipo];
+      const cabe = planes ? planes.filter(p => p[1] <= b).pop() : null;
+      if (b >= total) bot('¡Te alcanza para lo que elegiste! 🙌');
+      else if (datos.tipo === 'alimentos' && b >= 110 && datos.platos > 6) bot(`Con ese presupuesto te alcanza el <strong>menú corto</strong> (hasta 6 platos, $110). Podemos elegir tus platos más vendidos.`);
+      else if (cabe) bot(`Con ese presupuesto te alcanza <strong>${cabe[0]}</strong> ($${cabe[1]}). Si quieres, AMON revisa tu caso por WhatsApp.`);
+      else bot('Ese presupuesto queda por debajo de lo que cuesta hacer el trabajo bien. Envíalo igual por WhatsApp y AMON te dice si se puede armar algo más pequeño.');
+      resumen();
+    });
   }
 
   // El texto que escribe el cliente nunca se interpreta como HTML
