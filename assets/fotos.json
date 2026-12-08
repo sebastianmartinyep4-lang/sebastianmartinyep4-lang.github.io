@@ -40,12 +40,6 @@
     "id": "retratos",
     "fotos": [
       {
-        "src": "./assets/img/retratos/01-dsc4192.webp",
-        "mini": "./assets/img/retratos/01-dsc4192-mini.webp",
-        "ancho": 1099,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/retratos/02-dsc7508.webp",
         "mini": "./assets/img/retratos/02-dsc7508-mini.webp",
         "ancho": 1067,
@@ -58,15 +52,99 @@
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/04-dsc01429.webp",
-        "mini": "./assets/img/retratos/04-dsc01429-mini.webp",
-        "ancho": 961,
+        "src": "./assets/img/retratos/dsc1083.webp",
+        "mini": "./assets/img/retratos/dsc1083-mini.webp",
+        "ancho": 1137,
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/05-dsc08286.webp",
-        "mini": "./assets/img/retratos/05-dsc08286-mini.webp",
-        "ancho": 1111,
+        "src": "./assets/img/retratos/dsc1091.webp",
+        "mini": "./assets/img/retratos/dsc1091-mini.webp",
+        "ancho": 1210,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc7313.webp",
+        "mini": "./assets/img/retratos/dsc7313-mini.webp",
+        "ancho": 1067,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc7425.webp",
+        "mini": "./assets/img/retratos/dsc7425-mini.webp",
+        "ancho": 1101,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc9451.webp",
+        "mini": "./assets/img/retratos/dsc9451-mini.webp",
+        "ancho": 1029,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc9475.webp",
+        "mini": "./assets/img/retratos/dsc9475-mini.webp",
+        "ancho": 1067,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc9664.webp",
+        "mini": "./assets/img/retratos/dsc9664-mini.webp",
+        "ancho": 1015,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc06672.webp",
+        "mini": "./assets/img/retratos/dsc06672-mini.webp",
+        "ancho": 832,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc09690.webp",
+        "mini": "./assets/img/retratos/dsc09690-mini.webp",
+        "ancho": 1050,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc09709.webp",
+        "mini": "./assets/img/retratos/dsc09709-mini.webp",
+        "ancho": 1148,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc09733.webp",
+        "mini": "./assets/img/retratos/dsc09733-mini.webp",
+        "ancho": 1198,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc09741.webp",
+        "mini": "./assets/img/retratos/dsc09741-mini.webp",
+        "ancho": 1600,
+        "alto": 1139
+      },
+      {
+        "src": "./assets/img/retratos/dsc09808.webp",
+        "mini": "./assets/img/retratos/dsc09808-mini.webp",
+        "ancho": 1270,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/dsc09812.webp",
+        "mini": "./assets/img/retratos/dsc09812-mini.webp",
+        "ancho": 1600,
+        "alto": 1119
+      },
+      {
+        "src": "./assets/img/retratos/dsc09830.webp",
+        "mini": "./assets/img/retratos/dsc09830-mini.webp",
+        "ancho": 1600,
+        "alto": 1238
+      },
+      {
+        "src": "./assets/img/retratos/img-0385sh04.webp",
+        "mini": "./assets/img/retratos/img-0385sh04-mini.webp",
+        "ancho": 1129,
         "alto": 1600
       }
     ]
@@ -140,6 +218,30 @@
         "mini": "./assets/img/artistas/05-dsc07457-mini.webp",
         "ancho": 1166,
         "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/dsc06613.webp",
+        "mini": "./assets/img/artistas/dsc06613-mini.webp",
+        "ancho": 925,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/dsc06620.webp",
+        "mini": "./assets/img/artistas/dsc06620-mini.webp",
+        "ancho": 982,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/dsc06624.webp",
+        "mini": "./assets/img/artistas/dsc06624-mini.webp",
+        "ancho": 1099,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/dsc06625.webp",
+        "mini": "./assets/img/artistas/dsc06625-mini.webp",
+        "ancho": 1028,
+        "alto": 1600
       }
     ]
   },
@@ -148,27 +250,9 @@
     "id": "reinas",
     "fotos": [
       {
-        "src": "./assets/img/reinas/01-dsc5562.webp",
-        "mini": "./assets/img/reinas/01-dsc5562-mini.webp",
-        "ancho": 1101,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/reinas/02-dsc8095.webp",
         "mini": "./assets/img/reinas/02-dsc8095-mini.webp",
         "ancho": 1152,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/reinas/03-dsc00177.webp",
-        "mini": "./assets/img/reinas/03-dsc00177-mini.webp",
-        "ancho": 1227,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/reinas/04-dsc00785.webp",
-        "mini": "./assets/img/reinas/04-dsc00785-mini.webp",
-        "ancho": 1023,
         "alto": 1600
       },
       {
@@ -176,6 +260,108 @@
         "mini": "./assets/img/reinas/05-dsc09962-mini.webp",
         "ancho": 1132,
         "alto": 1600
+      },
+      {
+        "src": "./assets/img/reinas/dsc5489.webp",
+        "mini": "./assets/img/reinas/dsc5489-mini.webp",
+        "ancho": 1016,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/reinas/dsc5599.webp",
+        "mini": "./assets/img/reinas/dsc5599-mini.webp",
+        "ancho": 1103,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/reinas/dsc00795.webp",
+        "mini": "./assets/img/reinas/dsc00795-mini.webp",
+        "ancho": 1103,
+        "alto": 1600
+      }
+    ]
+  },
+  {
+    "categoria": "Xv años",
+    "id": "xv-anos",
+    "fotos": [
+      {
+        "src": "./assets/img/xv-anos/dsc5722.webp",
+        "mini": "./assets/img/xv-anos/dsc5722-mini.webp",
+        "ancho": 1014,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/xv-anos/dsc5728.webp",
+        "mini": "./assets/img/xv-anos/dsc5728-mini.webp",
+        "ancho": 1119,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/xv-anos/dsc5835.webp",
+        "mini": "./assets/img/xv-anos/dsc5835-mini.webp",
+        "ancho": 1600,
+        "alto": 1137
+      },
+      {
+        "src": "./assets/img/xv-anos/dsc00603.webp",
+        "mini": "./assets/img/xv-anos/dsc00603-mini.webp",
+        "ancho": 1209,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/xv-anos/dsc03206.webp",
+        "mini": "./assets/img/xv-anos/dsc03206-mini.webp",
+        "ancho": 1024,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/xv-anos/dsc03254.webp",
+        "mini": "./assets/img/xv-anos/dsc03254-mini.webp",
+        "ancho": 1022,
+        "alto": 1600
+      }
+    ]
+  },
+  {
+    "categoria": "Boudoir",
+    "id": "boudoir",
+    "fotos": [
+      {
+        "src": "./assets/img/boudoir/dsc09483.webp",
+        "mini": "./assets/img/boudoir/dsc09483-mini.webp",
+        "ancho": 1094,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/boudoir/dsc09488.webp",
+        "mini": "./assets/img/boudoir/dsc09488-mini.webp",
+        "ancho": 1067,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/boudoir/dsc09532.webp",
+        "mini": "./assets/img/boudoir/dsc09532-mini.webp",
+        "ancho": 1068,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/boudoir/dsc09587.webp",
+        "mini": "./assets/img/boudoir/dsc09587-mini.webp",
+        "ancho": 1097,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/boudoir/dsc09690.webp",
+        "mini": "./assets/img/boudoir/dsc09690-mini.webp",
+        "ancho": 1094,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/boudoir/dsc09820.webp",
+        "mini": "./assets/img/boudoir/dsc09820-mini.webp",
+        "ancho": 1600,
+        "alto": 1067
       }
     ]
   }

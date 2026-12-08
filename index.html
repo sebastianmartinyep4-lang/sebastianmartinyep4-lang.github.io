@@ -16,6 +16,8 @@
     <a href="#inicio" class="menu__logo"><img src="./assets/marca/logo-amon-show.png" alt="AMON SHOW"></a>
     <nav>
       <a href="#trabajo">Trabajo</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#videos">Videos</a>
       <a href="#autoridad">Logros</a>
       <a href="#servicios">Servicios</a>
       <a href="#contacto" class="menu__cta">Escríbeme</a>
@@ -25,14 +27,25 @@
   <main>
     <!-- INICIO: espiral 3D de fotos -->
     <section id="inicio" class="hero">
+     <div class="hero__fijo">
       <div class="hero__luz"></div>
       <div class="espiral" aria-hidden="true"><div class="espiral__giro" id="espiral"></div></div>
+      <div class="hero__persona" id="heroPersona">
+        <img class="hero__yo" src="./assets/img/inicio/amon-autoridad.webp" alt="EL AMON, fotógrafo y creador de contenido" fetchpriority="high">
+      </div>
       <div class="hero__texto">
         <p class="hero__pre">Fotógrafo · Creador · Riobamba</p>
-        <h1 class="hero__titulo"><span class="linea">EL</span><span class="linea">AMON</span></h1>
+        <h1 class="hero__titulo">
+          <span class="oculto">EL AMON · AMON SHOW</span>
+          <span class="hero__logo" id="heroLogo" aria-hidden="true">
+            <img src="./assets/marca/logo-amon-show.png" alt="">
+            <img class="hero__logo-ojo" src="./assets/marca/logo-amon-show-ojo.png" alt="">
+          </span>
+        </h1>
         <p class="hero__activa"><span class="punto" id="puntoActivo"></span><span id="categoriaActiva">Retratos</span></p>
       </div>
       <div class="hero__scroll">Desliza</div>
+     </div>
     </section>
 
     <!-- FRASE CINÉTICA -->
@@ -42,18 +55,34 @@
 
     <!-- GALERÍA -->
     <section id="trabajo" class="trabajo">
+      <div class="trabajo__ambiente" id="trabajoAmbiente" aria-hidden="true"></div>
       <div class="seccion__cabecera">
         <h2 class="gigante">TRABAJO</h2>
-        <div class="filtros" id="filtros" role="tablist"></div>
+        <div class="filtros vidrio-liquido" id="filtros" role="tablist"></div>
       </div>
-      <div class="galeria" id="galeria"></div>
+      <div class="carrusel" id="carrusel" aria-roledescription="carrusel">
+        <div class="carrusel__pista" id="galeria"></div>
+      </div>
+      <div class="carrusel__controles">
+        <button class="carrusel__boton vidrio-liquido" id="carruselAtras" aria-label="Foto anterior">←</button>
+        <div class="carrusel__estado vidrio-liquido"><span id="carruselCuenta">1 / 1</span><span class="carrusel__barra"><span id="carruselProgreso"></span></span></div>
+        <button class="carrusel__boton vidrio-liquido" id="carruselAdelante" aria-label="Foto siguiente">→</button>
+      </div>
     </section>
 
-    <!-- TARJETAS APILADAS -->
-    <section class="apiladas" id="apiladas">
-      <div class="apiladas__fijo">
-        <h2 class="apiladas__titulo">Fotógrafo.<br><em>Influencer.</em><br>Autoridad.</h2>
-        <div class="apiladas__mazo" id="mazo"></div>
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="sobre">
+      <div class="sobre__fotos">
+        <img class="sobre__foto sobre__foto--1" src="./assets/img/sobre-mi/amon-bn.jpg" alt="AMON en blanco y negro" loading="lazy" style="--c: var(--rosa)">
+        <img class="sobre__foto sobre__foto--2" src="./assets/img/sobre-mi/amon-frente.jpg" alt="AMON de frente" loading="lazy" style="--c: var(--cian)">
+        <img class="sobre__foto sobre__foto--3" src="./assets/img/sobre-mi/amon-camara.jpg" alt="AMON con su cámara" loading="lazy" style="--c: var(--lima)">
+      </div>
+      <div class="sobre__texto">
+        <h2 class="gigante">SOBRE MÍ</h2>
+        <p class="sobre__intro">Soy <strong>Sebastián Yépez</strong>, pero en redes me conocen como <em>AMON</em>.</p>
+        <p>Soy fotógrafo y creador de contenido en Riobamba. Salgo a la calle a fotografiar a desconocidos y ya van más de 500 personas, cada una con su historia.</p>
+        <p>Trabajo con marcas, instituciones y certámenes, y en mis talleres enseño a perderle el miedo a la cámara.</p>
+        <p class="sobre__frase">Atrévete a ser tú mismo frente a la cámara.</p>
       </div>
     </section>
 
@@ -70,10 +99,27 @@
         </div>
         <h3 class="clientes__titulo">Marcas que confiaron</h3>
         <div class="clientes">
-          <div class="cliente">Bogati</div>
-          <div class="cliente">Alitas Legendarias</div>
+          <figure class="cliente" style="--c: var(--amarillo)"><img src="./assets/img/clientes/bogati.png" alt="Logo de Bogati" loading="lazy"><figcaption>Bogati</figcaption></figure>
+          <figure class="cliente" style="--c: var(--rosa)"><img src="./assets/img/clientes/alitas-legendarias.png" alt="Logo de Alitas Legendarias" loading="lazy"><figcaption>Alitas Legendarias</figcaption></figure>
+          <figure class="cliente" style="--c: var(--cian)"><img src="./assets/img/clientes/security-data.png" alt="Logo de Security Data" loading="lazy"><figcaption>Security Data</figcaption></figure>
         </div>
       </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="videos">
+      <h2 class="gigante">VIDEOS</h2>
+      <div class="videos__lista">
+        <figure class="video" style="--c: var(--amarillo)">
+          <div class="video__marco"><iframe src="https://www.tiktok.com/player/v1/7590125628557413653?music_info=0&amp;description=0&amp;rel=0" title="Reel para Security Data" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+          <figcaption>Reel para <strong>Security Data</strong> · <a href="https://www.tiktok.com/@amon_ec/video/7590125628557413653" target="_blank" rel="noopener">Ver en TikTok</a></figcaption>
+        </figure>
+        <figure class="video" style="--c: var(--rosa)">
+          <div class="video__marco"><iframe src="https://www.tiktok.com/player/v1/7612804295012093191?music_info=0&amp;description=0&amp;rel=0" title="Reel con Alitas Legendarias" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+          <figcaption>Reel con <strong>Alitas Legendarias</strong> · <a href="https://www.tiktok.com/@amon_ec/video/7612804295012093191" target="_blank" rel="noopener">Ver en TikTok</a></figcaption>
+        </figure>
+      </div>
+      <a class="videos__mas" href="https://www.tiktok.com/@amon_ec" target="_blank" rel="noopener">Ver más en TikTok →</a>
     </section>
 
     <!-- SERVICIOS -->
@@ -94,13 +140,15 @@
       <a class="boton" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20info%20de%20" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
       <div class="pagos">
         <p class="pagos__titulo">Métodos de pago</p>
+        <figure class="pagos__qr">
+          <img src="./assets/img/pago/qr-deuna.jpg" alt="Código QR de DeUna para pagar a AMON" width="673" height="673" loading="lazy">
+          <figcaption>Escanea con <strong>DeUna</strong></figcaption>
+        </figure>
         <div class="pagos__lista">
-          <span>DeUna</span>
-          <span>QR DeUna</span>
           <span>Banco Pichincha</span>
           <span>PayPal</span>
         </div>
-        <p class="pagos__nota">Te envío los datos para pagar por WhatsApp.</p>
+        <p class="pagos__nota">Para Banco Pichincha o PayPal, te envío los datos por WhatsApp.</p>
       </div>
       <div class="redes">
         <a href="https://wa.me/593999453495" target="_blank" rel="noopener">WhatsApp</a>
