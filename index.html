@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./css/estilo.css">
 </head>
 <body>
+  <canvas class="led" id="ledFondo" aria-hidden="true"></canvas>
   <header class="menu">
     <a href="#inicio" class="menu__logo"><img src="./assets/marca/logo-amon-show.png" alt="AMON SHOW"></a>
     <nav>
@@ -102,6 +103,7 @@
           <figure class="cliente" style="--c: var(--amarillo)"><img src="./assets/img/clientes/bogati.png" alt="Logo de Bogati" loading="lazy"><figcaption>Bogati</figcaption></figure>
           <figure class="cliente" style="--c: var(--rosa)"><img src="./assets/img/clientes/alitas-legendarias.png" alt="Logo de Alitas Legendarias" loading="lazy"><figcaption>Alitas Legendarias</figcaption></figure>
           <figure class="cliente" style="--c: var(--cian)"><img src="./assets/img/clientes/security-data.png" alt="Logo de Security Data" loading="lazy"><figcaption>Security Data</figcaption></figure>
+          <figure class="cliente" style="--c: var(--lima)"><img src="./assets/img/clientes/cnt.png" alt="Logo de CNT" loading="lazy"><figcaption>CNT</figcaption></figure>
         </div>
       </div>
     </section>
@@ -110,6 +112,10 @@
     <section id="videos" class="videos">
       <h2 class="gigante">VIDEOS</h2>
       <div class="videos__lista">
+        <figure class="video" style="--c: var(--cian)">
+          <div class="video__marco"><video src="./assets/video/cnt.mp4" poster="./assets/video/cnt-portada.jpg" controls playsinline preload="none" title="Lanzamiento 5G de CNT en Riobamba"></video></div>
+          <figcaption>Lanzamiento 5G de <strong>CNT</strong> en Riobamba</figcaption>
+        </figure>
         <figure class="video" style="--c: var(--amarillo)">
           <div class="video__marco"><iframe src="https://www.tiktok.com/player/v1/7590125628557413653?music_info=0&amp;description=0&amp;rel=0" title="Reel para Security Data" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
           <figcaption>Reel para <strong>Security Data</strong> · <a href="https://www.tiktok.com/@amon_ec/video/7590125628557413653" target="_blank" rel="noopener">Ver en TikTok</a></figcaption>
@@ -169,5 +175,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="./js/main.js"></script>
+  <script src="./js/led.js"></script>
 </body>
 </html>
