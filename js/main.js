@@ -1,6 +1,8 @@
 // Portafolio EL AMON · prueba v1
-// Movimiento reducido salvo que la URL lleve ?animar (para probar).
-const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('animar');
+// Las animaciones salen siempre (muchas PC con Windows tienen "efectos de animación" apagado y se perdía todo).
+// Con "reducir movimiento" activo solo se frena el giro automático de la espiral. ?quieto apaga todo (para pruebas).
+const reducir = location.search.includes('quieto');
+const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colores = ['var(--lima)', 'var(--rosa)', 'var(--amarillo)', 'var(--cian)'];
 const coloresHex = ['#C6F432', '#FF3D8B', '#FFD23F', '#3EC6E0', '#E2A23B'];
 const hayGsap = typeof gsap !== 'undefined';
@@ -76,7 +78,7 @@ function armarEspiral(categorias) {
   });
 
   function cuadro() {
-    angulo -= 0.12;
+    angulo -= suave ? 0.08 : 0.12;
     const scrollGiro = window.scrollY * 0.15;
     const a = angulo + extra - scrollGiro;
     giro.style.transform = `rotateX(-8deg) rotateY(${a}deg) translateY(${-window.scrollY * 0.2}px)`;

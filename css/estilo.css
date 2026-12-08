@@ -125,7 +125,3 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .visor img { max-height: 90svh; max-width: 92vw; border-radius: 14px; }
 .visor__cerrar { position: absolute; top: 16px; right: 20px; font-size: 40px; color: var(--hueso); background: none; border: 0; cursor: pointer; }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__luz { animation: none; }
-  html { scroll-behavior: auto; }
-}
