@@ -66,6 +66,84 @@
     ]
   },
   {
+    "categoria": "Bodas",
+    "id": "bodas",
+    "fotos": [
+      {
+        "src": "./assets/img/bodas/01-dsc03980.webp",
+        "mini": "./assets/img/bodas/01-dsc03980-mini.webp",
+        "ancho": 1100,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/02-dsc09043.webp",
+        "mini": "./assets/img/bodas/02-dsc09043-mini.webp",
+        "ancho": 1600,
+        "alto": 1408
+      },
+      {
+        "src": "./assets/img/bodas/03-dsc03981.webp",
+        "mini": "./assets/img/bodas/03-dsc03981-mini.webp",
+        "ancho": 1167,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/04-dsc00279.webp",
+        "mini": "./assets/img/bodas/04-dsc00279-mini.webp",
+        "ancho": 935,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/05-dsc03969.webp",
+        "mini": "./assets/img/bodas/05-dsc03969-mini.webp",
+        "ancho": 1143,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/06-dsc00166.webp",
+        "mini": "./assets/img/bodas/06-dsc00166-mini.webp",
+        "ancho": 947,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/07-dsc09054.webp",
+        "mini": "./assets/img/bodas/07-dsc09054-mini.webp",
+        "ancho": 1600,
+        "alto": 1195
+      },
+      {
+        "src": "./assets/img/bodas/08-dsc03986.webp",
+        "mini": "./assets/img/bodas/08-dsc03986-mini.webp",
+        "ancho": 1185,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/09-dsc00293.webp",
+        "mini": "./assets/img/bodas/09-dsc00293-mini.webp",
+        "ancho": 1600,
+        "alto": 979
+      },
+      {
+        "src": "./assets/img/bodas/10-dsc03860.webp",
+        "mini": "./assets/img/bodas/10-dsc03860-mini.webp",
+        "ancho": 1035,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/11-dsc09859.webp",
+        "mini": "./assets/img/bodas/11-dsc09859-mini.webp",
+        "ancho": 1157,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/bodas/12-dsc09017.webp",
+        "mini": "./assets/img/bodas/12-dsc09017-mini.webp",
+        "ancho": 1600,
+        "alto": 1128
+      }
+    ]
+  },
+  {
     "categoria": "Retratos",
     "id": "retratos",
     "fotos": [
