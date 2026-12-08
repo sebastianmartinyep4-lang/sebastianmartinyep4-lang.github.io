@@ -3,12 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EL AMON · Fotógrafo y creador de contenido en Riobamba</title>
-  <meta name="description" content="EL AMON: fotógrafo, creador de contenido y referente en Riobamba, Ecuador. Retratos, alimentos, deporte, artistas y certámenes.">
+  <title>AMON SHOW · Fotógrafo y creador de contenido en Riobamba</title>
+  <meta name="description" content="AMON SHOW: fotógrafo y creador de contenido en Riobamba, Ecuador. Sesiones de fotos desde $80, videos para marcas y talleres para perder el miedo a la cámara.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebastianmartinyep4-lang.github.io/">
+  <meta property="og:site_name" content="AMON SHOW">
+  <meta property="og:title" content="AMON SHOW · Fotógrafo y creador de contenido en Riobamba">
+  <meta property="og:description" content="Sesiones de fotos desde $80, videos para marcas y talleres. He fotografiado a más de 500 personas en las calles de Riobamba.">
+  <meta property="og:image" content="https://sebastianmartinyep4-lang.github.io/assets/img/og-portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_EC">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/marca/logo-revista.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/estilo.css">
 </head>
 <body>
@@ -17,10 +27,10 @@
     <a href="#inicio" class="menu__logo" aria-label="AMON SHOW, ir al inicio"><span class="hero__logo" id="heroLogo"><img src="./assets/marca/logo-revista.png" alt="AMON SHOW"><img class="hero__logo-ojo" src="./assets/marca/logo-revista-ojo.png" alt=""></span></a>
     <nav>
       <a href="#trabajo">Trabajo</a>
+      <a href="#servicios" class="menu__precios">Precios</a>
       <a href="#sobre-mi">Sobre mí</a>
+      <a href="#autoridad">Comunidad</a>
       <a href="#videos">Videos</a>
-      <a href="#autoridad">Logros</a>
-      <a href="#servicios">Servicios</a>
       <a href="#contacto" class="menu__cta">Escríbeme</a>
     </nav>
   </header>
@@ -29,18 +39,21 @@
     <!-- INICIO: espiral 3D de fotos -->
     <section id="inicio" class="hero">
      <div class="hero__fijo">
-      <p class="portada__cabecera" aria-hidden="true">AMON SHOW</p>
+      <h1 class="portada__cabecera">AMON SHOW</h1>
       <div class="portada__panel">
         <div class="hero__luz"></div>
         <div class="espiral" aria-hidden="true"><div class="espiral__giro" id="espiral"></div></div>
         <div class="hero__persona" id="heroPersona">
-          <img class="hero__yo" src="./assets/img/inicio/amon-autoridad.webp" alt="EL AMON, fotógrafo y creador de contenido" fetchpriority="high">
+          <img class="hero__yo" src="./assets/img/inicio/amon-autoridad.webp" alt="AMON, fotógrafo y creador de contenido" fetchpriority="high">
         </div>
         <div class="portada__arriba"><span>Riobamba, Ecuador</span><span>Edición 2026</span></div>
         <p class="portada__sello" aria-label="Más de 500 personas fotografiadas"><strong>+500</strong><span>personas fotografiadas</span></p>
         <div class="hero__texto">
-          <h1 class="hero__titulo">EL AMON<span class="oculto"> · AMON SHOW</span></h1>
-          <p class="hero__pre"><em>fotógrafo, creador y autoridad</em></p>
+          <p class="hero__venta">Sesiones de fotos, videos para marcas y talleres <em>en Riobamba</em></p>
+          <div class="hero__acciones">
+            <a class="hero__boton" href="#servicios" data-abre-ficha="sesiones">Reserva tu sesión</a>
+            <a class="hero__boton hero__boton--claro" href="#servicios">Ver precios</a>
+          </div>
           <p class="hero__activa"><span class="punto" id="puntoActivo"></span>En esta edición: <span id="categoriaActiva">Retratos</span></p>
         </div>
         <div class="hero__scroll">Desliza</div>
@@ -68,6 +81,18 @@
         <div class="carrusel__estado vidrio-liquido"><span id="carruselCuenta">1 / 1</span><span class="carrusel__barra"><span id="carruselProgreso"></span></span></div>
         <button class="carrusel__boton vidrio-liquido" id="carruselAdelante" aria-label="Foto siguiente">→</button>
       </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="servicios">
+      <h2 class="gigante gigante--oscuro">SERVICIOS</h2>
+      <div class="servicios__lista">
+        <article class="servicio" data-ficha="videos" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--lima)"><span class="servicio__n">01</span><h3>Videos para marcas</h3><p class="servicio__desde">Desde <strong>$95</strong> + IVA</p><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
+        <article class="servicio" data-ficha="fotografia" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--rosa)"><span class="servicio__n">02</span><h3>Fotografía</h3><p class="servicio__desde">Desde <strong>$100</strong> + IVA</p><p>Producto, alimentos, retratos, eventos deportivos y certámenes.</p></article>
+        <article class="servicio" data-ficha="sesiones" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--amarillo)"><span class="servicio__n">03</span><h3>Sesiones de fotos</h3><p class="servicio__desde">Desde <strong>$80</strong> + IVA</p><p>Sesiones personales, en pareja o para tu marca personal.</p></article>
+        <article class="servicio" data-ficha="talleres" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--cian)"><span class="servicio__n">04</span><span class="servicio__pronto">Próximamente</span><h3>Talleres</h3><p>Presencia, confianza y cómo comunicar frente a la cámara.</p></article>
+      </div>
+      <p class="servicios__nota">Elige un servicio para ver precios y qué incluye, o <a href="#asistente" data-asistente>cotiza con mi asistente</a>.</p>
     </section>
 
     <!-- SOBRE MÍ -->
@@ -125,18 +150,6 @@
         </figure>
       </div>
       <a class="videos__mas" href="https://www.tiktok.com/@amon_ec" target="_blank" rel="noopener">Ver más en TikTok →</a>
-    </section>
-
-    <!-- SERVICIOS -->
-    <section id="servicios" class="servicios">
-      <h2 class="gigante gigante--oscuro">SERVICIOS</h2>
-      <div class="servicios__lista">
-        <article class="servicio" data-ficha="videos" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--lima)"><span class="servicio__n">01</span><h3>Videos para marcas</h3><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
-        <article class="servicio" data-ficha="fotografia" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--rosa)"><span class="servicio__n">02</span><h3>Fotografía</h3><p>Producto, alimentos, retratos, eventos deportivos y certámenes.</p></article>
-        <article class="servicio" data-ficha="sesiones" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--amarillo)"><span class="servicio__n">03</span><h3>Sesiones de fotos</h3><p>Sesiones personales, en pareja o para tu marca personal.</p></article>
-        <article class="servicio" data-ficha="talleres" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--cian)"><span class="servicio__n">04</span><span class="servicio__pronto">Próximamente</span><h3>Talleres</h3><p>Presencia, confianza y cómo comunicar frente a la cámara.</p></article>
-      </div>
-      <p class="servicios__nota">Toca un servicio para ver precios y qué incluye, o <a href="#asistente" data-asistente>cotiza con mi asistente</a>.</p>
     </section>
 
     <!-- FICHA DE SERVICIO (se abre al tocar una tarjeta de Servicios) -->
@@ -290,7 +303,7 @@
     <!-- CONTACTO -->
     <section id="contacto" class="contacto">
       <h2 class="contacto__titulo"><span>¿Hacemos</span><span>algo</span><span>juntos?</span></h2>
-      <a class="boton" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20info%20de%20" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <a class="boton" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20tus%20servicios" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
       <a class="boton boton--asis" href="#asistente" data-asistente>Cotiza con mi asistente</a>
       <div class="pagos">
         <p class="pagos__titulo">Métodos de pago</p>

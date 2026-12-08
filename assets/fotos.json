@@ -1,5 +1,35 @@
 [
   {
+    "categoria": "Sesiones",
+    "id": "sesiones",
+    "fotos": [
+      {
+        "src": "./assets/img/sesiones/01-dsc08642.webp",
+        "mini": "./assets/img/sesiones/01-dsc08642-mini.webp",
+        "ancho": 1030,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/sesiones/02-dsc08651.webp",
+        "mini": "./assets/img/sesiones/02-dsc08651-mini.webp",
+        "ancho": 1067,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/sesiones/03-dsc08641.webp",
+        "mini": "./assets/img/sesiones/03-dsc08641-mini.webp",
+        "ancho": 1046,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/sesiones/04-dsc08683.webp",
+        "mini": "./assets/img/sesiones/04-dsc08683-mini.webp",
+        "ancho": 1160,
+        "alto": 1600
+      }
+    ]
+  },
+  {
     "categoria": "Alimentos",
     "id": "alimentos",
     "fotos": [

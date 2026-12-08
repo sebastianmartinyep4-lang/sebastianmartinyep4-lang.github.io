@@ -1,9 +1,10 @@
 // Fichas de Servicios: al tocar una tarjeta se abre su ficha (qué incluye y botón a WhatsApp).
 // Talleres trae un registro de correo que se guarda en la hoja de Google de AMON.
 (function () {
-  // Dirección de la "aplicación web" de Google Apps Script que guarda los correos.
-  // Se pega aquí cuando AMON la publique (ver E:\AMON\PORTAFOLIO WEB\TALLERES\LEEME.md).
-  const REGISTRO_URL = '';
+  // Formulario de Google "Talleres AMON - Registro" (cuenta de AMON). Las respuestas caen en la hoja
+  // "Talleres AMON - Registros". Ver E:\AMON\PORTAFOLIO WEB\TALLERES\LEEME.md.
+  const REGISTRO_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScLp9fDgS43hv96C1dBHkPW0HQEE7BjB9EAxMNJ33hnypWwnA/formResponse';
+  const CAMPO_CORREO = 'entry.2012004721';
 
   const ficha = document.getElementById('ficha');
   if (!ficha) return;
@@ -38,6 +39,14 @@
     });
   });
 
+  // Botones de otras partes (ej. "Reserva tu sesión" de la portada) que abren una ficha
+  document.querySelectorAll('[data-abre-ficha]').forEach(b => b.addEventListener('click', e => {
+    const tarjeta = document.querySelector(`.servicio[data-ficha="${b.dataset.abreFicha}"]`);
+    if (!tarjeta) return;
+    e.preventDefault();
+    abrir(b.dataset.abreFicha, tarjeta);
+  }));
+
   // ---- Registro de correo para Talleres ----
   const form = document.getElementById('registroTalleres');
   if (!form) return;
@@ -68,8 +77,8 @@
     boton.disabled = true;
     avisar('Guardando…');
     try {
-      const datos = new URLSearchParams({ correo, origen: 'web-talleres', pagina: location.href });
-      // no-cors: Google Apps Script no devuelve cabeceras CORS; la petición llega igual.
+      const datos = new URLSearchParams({ [CAMPO_CORREO]: correo });
+      // no-cors: Google Forms no devuelve cabeceras CORS; la respuesta llega igual.
       await fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', body: datos });
       form.classList.add('registro--listo');
       avisar('¡Estás dentro! Te escribo apenas abra la próxima fecha.', 'ok');

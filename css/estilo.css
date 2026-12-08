@@ -421,3 +421,132 @@ html.ficha-abierta .asis__boton { display: none; }
   .asis { right: 8px; left: 8px; bottom: 76px; width: auto; height: min(560px, calc(100svh - 96px)); }
   .boton--asis { margin: 12px 0 0; }
 }
+
+/* =========================================================
+   PALETA "OFFICE" (2026-12-08) · vino / amarillo / salvia / óxido / crema
+   Tipografía de títulos: Fraunces suave (en lugar de Bright/Recoleta DEMO, que no traen tildes ni ñ)
+   Va al final para mandar sobre todo lo anterior.
+   ========================================================= */
+:root {
+  --papel: #FBF6D3;        /* crema */
+  --papel-claro: #FFFCE8;
+  --caribe: #5C0D10;       /* vino (paneles oscuros) */
+  --caribe-osc: #3C0B0C;
+  --sinopia: #AA390D;      /* óxido (detalles y sombras) */
+  --sol: #FEC601;          /* amarillo (botones y títulos sobre vino) */
+  --salvia: #5C6E54;
+  --tinta: #2B0B0B;
+  --lima: #FEC601; --rosa: #AA390D; --amarillo: #FEC601; --cian: #5C6E54; --dorado: #FEC601;
+  --negro: #2B0B0B; --hueso: #FFFCE8;
+  --cabecera: 'Fraunces', 'Archivo Black', Georgia, serif;
+}
+.gigante, .contacto__titulo, .portada__cabecera, .ficha__titulo, .plan__precio, .vidrio__num, .portada__sello strong, .asis__total {
+  font-family: var(--cabecera); font-weight: 900; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -.035em; }
+.servicio h3, .plan__nombre, .ficha__pilares strong, .menu nav .menu__cta, .servicio__n { font-family: var(--cabecera); font-weight: 800; font-variation-settings: "SOFT" 100, "opsz" 48; }
+.servicio h3 { letter-spacing: -.01em; }
+
+/* Portada */
+.hero { height: 150svh; --papel: #FBF6D3; --turquesa: #5C0D10; --turquesa-osc: #3C0B0C; --chicle: #AA390D;
+  --lima: #FEC601; --rosa: #AA390D; --amarillo: #FFFCE8; --cian: #5C6E54; }
+.portada__cabecera { color: var(--caribe); text-shadow: 4px 4px 0 var(--sol); font-size: min(14.5vw, 19svh); letter-spacing: -.05em; }
+.portada__panel { background: radial-gradient(ellipse at 50% 40%, #7A1A1C 0%, var(--caribe) 55%, var(--caribe-osc) 100%); }
+.portada__sello { background: var(--sol); color: var(--caribe); outline-color: var(--sol); border-color: rgba(92,13,16,.55); }
+.hero__venta { max-width: 640px; font: 800 clamp(20px, 2.6vw, 30px)/1.15 var(--texto); color: var(--papel-claro); text-wrap: balance; }
+.hero__venta em { color: var(--sol); }
+.hero__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; pointer-events: auto; }
+.hero__boton { padding: 13px 20px; border: 3px solid var(--tinta); border-radius: 6px; background: var(--sol); color: var(--caribe); font: 800 16px/1 var(--texto); text-transform: uppercase; letter-spacing: .02em; text-shadow: none; box-shadow: 5px 5px 0 var(--tinta); transition: transform .15s, box-shadow .15s; }
+.hero__boton:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--tinta); }
+.hero__boton--claro { background: var(--papel-claro); }
+.hero__activa { color: var(--caribe); }
+@media (max-width: 640px) {
+  .hero__activa { display: none; }
+  .hero__texto { bottom: 74px; }
+  .hero__venta { font-size: 18px; }
+  .hero__boton { padding: 11px 14px; font-size: 14px; }
+  .hero__persona { height: 78%; bottom: 22%; }
+  .portada__sello { bottom: 40%; }
+}
+
+/* Menú: fondo de papel para que no se monte sobre los títulos; "Precios" visible en celular */
+.menu { background: rgba(251,246,211,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 8px 16px; border-bottom: 2px solid var(--tinta); }
+.menu__logo .hero__logo { width: 62px; filter: drop-shadow(3px 3px 0 var(--sol)); }
+.menu nav { box-shadow: 4px 4px 0 var(--sol); }
+.menu nav .menu__cta { background: var(--sol); color: var(--caribe); }
+.menu nav .menu__cta:hover { background: var(--papel-claro); color: var(--caribe); }
+@media (max-width: 640px) { .menu nav a.menu__precios { display: inline-block; } }
+.hero__fijo { padding-top: 84px; }
+@media (max-width: 640px) { .hero__fijo { padding-top: 78px; } }
+
+/* Títulos: vino con sombra amarilla sobre crema; amarillo con sombra óxido sobre paneles */
+.gigante { color: var(--caribe); text-shadow: 4px 4px 0 var(--sol); }
+.trabajo .gigante, .autoridad .gigante, .servicios .gigante { color: var(--sol); text-shadow: 4px 4px 0 var(--sinopia); }
+.frase__texto { color: var(--caribe); }
+.frase__texto em { color: var(--sinopia); }
+
+/* Menos huecos entre secciones */
+.frase { padding: 11vh 20px; }
+.trabajo { padding: 7vh 0 8vh; }
+.servicios, .autoridad, .sobre, .videos { padding-top: 8vh; padding-bottom: 8vh; }
+.contacto { padding-top: 10vh; }
+
+/* Trabajo */
+.trabajo::after { background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(60,11,12,.55) 100%); }
+.filtro[aria-selected="true"] { background: var(--sol); color: var(--caribe); }
+.ig--like .ig__like svg { fill: var(--sinopia); }
+.ig__avatar { background: conic-gradient(var(--sol), var(--sinopia), var(--caribe), var(--salvia), var(--sol)); }
+.ig__avatar img { background: var(--caribe); border-color: var(--caribe); }
+
+/* Servicios en panel salvia, justo después de Trabajo */
+.servicios { background: var(--salvia); }
+.servicio h3 { color: var(--caribe); }
+.servicio__n { color: var(--caribe); border-color: var(--caribe); }
+.servicio__desde { margin-top: -2px; font-size: 15px; color: var(--tinta); }
+.servicio__desde strong { font: 900 24px/1 var(--cabecera); font-variation-settings: "SOFT" 100; color: var(--sinopia); }
+.servicio[data-ficha]::after { color: var(--sinopia); }
+.servicio__pronto { background: var(--caribe); color: var(--sol); }
+.servicios__nota, .servicios__nota a { color: var(--papel-claro); }
+
+/* Comunidad: legible sobre vino oscuro */
+.autoridad__fondo::after { background: linear-gradient(180deg, var(--caribe-osc) 0%, rgba(60,11,12,.6) 35%, rgba(60,11,12,.6) 65%, var(--caribe-osc) 100%); }
+.vidrio { background: rgba(255,252,232,.1); border-color: rgba(254,198,1,.45); box-shadow: 6px 6px 0 var(--sinopia); }
+.vidrio__num { color: var(--papel-claro); }
+.vidrio__mas { color: var(--sol); }
+.vidrio p { color: var(--papel-claro); }
+.clientes__titulo { color: var(--papel-claro); opacity: 1; }
+
+/* Sobre mí y videos */
+.sobre__intro strong { color: var(--caribe); }
+.sobre__frase { background: var(--caribe); color: var(--sol); }
+.video figcaption a { color: var(--caribe); text-decoration: underline; text-underline-offset: 3px; }
+.videos__mas { background: var(--caribe); color: var(--sol); box-shadow: 4px 4px 0 var(--sinopia); }
+.videos__mas:hover { background: var(--sol); color: var(--caribe); }
+
+/* Contacto en bloque amarillo: texto vino, botones que se distinguen */
+.contacto { background: var(--sol); color: var(--caribe); }
+.contacto__titulo { color: var(--caribe); text-shadow: 5px 5px 0 var(--sinopia); }
+.contacto__titulo span:nth-child(2) { color: var(--papel-claro); text-shadow: 5px 5px 0 var(--caribe); }
+.boton { background: var(--caribe); color: var(--sol); }
+.boton:hover { background: var(--tinta); color: var(--sol); }
+.boton--asis { background: var(--papel-claro); color: var(--caribe); }
+.pagos__titulo, .pagos__nota { color: var(--caribe); opacity: 1; font-weight: 600; }
+.redes a { color: var(--caribe); border-color: var(--caribe); font-weight: 700; }
+.redes a:hover { background: var(--caribe); color: var(--sol); }
+.pie { color: var(--caribe); opacity: 1; }
+
+/* Botón flotante Cotiza: vino con borde claro para que se vea sobre cualquier fondo */
+.asis__boton { background: var(--caribe); color: var(--sol); box-shadow: 0 0 0 3px var(--papel-claro), 5px 5px 0 3px var(--tinta); }
+.asis__boton--abierto { background: var(--salvia); color: var(--papel-claro); }
+.asis__cabecera { background: var(--caribe); }
+.asis__msj--yo { background: var(--caribe); color: var(--papel-claro); }
+.asis__opcion { box-shadow: 3px 3px 0 var(--sol); }
+.asis__opcion:hover, .asis__opcion:focus-visible { background: var(--caribe); color: var(--sol); }
+.ficha { box-shadow: 12px 12px 0 var(--c, var(--sol)); }
+.ficha__titulo { color: var(--caribe); text-shadow: 3px 3px 0 var(--sol); }
+.ficha__cta { background: var(--caribe); color: var(--sol); }
+.plan { box-shadow: 6px 6px 0 var(--salvia); }
+.plan:nth-child(2) { box-shadow: 6px 6px 0 var(--sol); }
+.plan__nombre { color: var(--caribe); }
+.ficha__frase { background: var(--caribe); color: var(--sol); }
+.ficha__pilares li::before { background: var(--salvia); }
+.portada__cabecera { word-spacing: .14em; }
+.contacto__titulo span:nth-child(2) { color: var(--sinopia); text-shadow: 5px 5px 0 var(--caribe); }

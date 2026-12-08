@@ -4,7 +4,7 @@
 const reducir = location.search.includes('quieto');
 const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colores = ['var(--lima)', 'var(--rosa)', 'var(--amarillo)', 'var(--cian)'];
-const coloresHex = ['#D7340B', '#E0DDAE', '#E8643C', '#7FA9AA', '#F1EFD0'];
+const coloresHex = ['#FEC601', '#AA390D', '#5C6E54', '#FFFCE8', '#7A1A1C'];
 const hayGsap = typeof gsap !== 'undefined';
 if (hayGsap) gsap.registerPlugin(ScrollTrigger);
 
@@ -130,13 +130,15 @@ const ICONOS = {
   const ambiente = document.getElementById('trabajoAmbiente');
   const cuenta = document.getElementById('carruselCuenta');
   const progreso = document.getElementById('carruselProgreso');
-  const todo = { categoria: 'Todo', id: 'todo', color: '#D7340B', fotos: [] };
+  const todo = { categoria: 'Todo', id: 'todo', color: '#FEC601', fotos: [] };
   // "Todo": primero los famosos (Retratos 01-03), luego 2 fotos por categoría.
   // En Retratos esas 2 son las de la chica de vestido blanco (04 y 05).
+  // Antes que todo, 2 fotos de Sesiones (lo que AMON más quiere vender).
   const enTodo = c => c.id === 'retratos'
     ? { famosos: c.fotos.slice(0, 3), resto: c.fotos.slice(3, 5) }
-    : { famosos: [], resto: c.fotos.slice(0, 2) };
+    : c.id === 'sesiones' ? { famosos: [], resto: [] } : { famosos: [], resto: c.fotos.slice(0, 2) };
   const sumar = (c, f) => todo.fotos.push({ ...f, color: c.color, cat: c.categoria });
+  categorias.filter(c => c.id === 'sesiones').forEach(c => c.fotos.slice(0, 2).forEach(f => sumar(c, f)));
   categorias.forEach(c => enTodo(c).famosos.forEach(f => sumar(c, f)));
   categorias.forEach(c => enTodo(c).resto.forEach(f => sumar(c, f)));
   const lista = [todo, ...categorias];
@@ -275,7 +277,7 @@ function animarTextos() {
   frase.innerHTML = frase.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g, '<span class="palabra">$1</span>');
   const palabras = frase.querySelectorAll('.palabra');
   const numeros = document.querySelectorAll('.vidrio__num');
-  const ponerNumero = (el, v) => { el.textContent = el.dataset.dec ? v.toFixed(1) : Math.round(v); };
+  const ponerNumero = (el, v) => { el.textContent = el.dataset.dec ? v.toFixed(1).replace('.', ',') : Math.round(v); };
 
   if (!hayGsap || reducir) {
     palabras.forEach(p => p.style.opacity = 1);
