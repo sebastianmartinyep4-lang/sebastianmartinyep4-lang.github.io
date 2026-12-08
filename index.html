@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EL AMON · Fotógrafo y creador de contenido en Riobamba</title>
+  <meta name="description" content="EL AMON: fotógrafo, creador de contenido y referente en Riobamba, Ecuador. Retratos, alimentos, deporte, artistas y certámenes.">
+  <link rel="icon" href="./assets/marca/logo-amon-show.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/estilo.css">
+</head>
+<body>
+  <header class="menu">
+    <a href="#inicio" class="menu__logo"><img src="./assets/marca/logo-amon-show.png" alt="AMON SHOW"></a>
+    <nav>
+      <a href="#trabajo">Trabajo</a>
+      <a href="#autoridad">Logros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto" class="menu__cta">Escríbeme</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INICIO: espiral 3D de fotos -->
+    <section id="inicio" class="hero">
+      <div class="hero__luz"></div>
+      <div class="espiral" aria-hidden="true"><div class="espiral__giro" id="espiral"></div></div>
+      <div class="hero__texto">
+        <p class="hero__pre">Fotógrafo · Creador · Riobamba</p>
+        <h1 class="hero__titulo"><span class="linea">EL</span><span class="linea">AMON</span></h1>
+        <p class="hero__activa"><span class="punto" id="puntoActivo"></span><span id="categoriaActiva">Retratos</span></p>
+      </div>
+      <div class="hero__scroll">Desliza</div>
+    </section>
+
+    <!-- FRASE CINÉTICA -->
+    <section class="frase">
+      <p class="frase__texto" id="fraseTexto">He fotografiado a más de <em>500 personas</em> en las calles de Riobamba. Cada una tenía una historia.</p>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="trabajo" class="trabajo">
+      <div class="seccion__cabecera">
+        <h2 class="gigante">TRABAJO</h2>
+        <div class="filtros" id="filtros" role="tablist"></div>
+      </div>
+      <div class="galeria" id="galeria"></div>
+    </section>
+
+    <!-- TARJETAS APILADAS -->
+    <section class="apiladas" id="apiladas">
+      <div class="apiladas__fijo">
+        <h2 class="apiladas__titulo">Fotógrafo.<br><em>Influencer.</em><br>Autoridad.</h2>
+        <div class="apiladas__mazo" id="mazo"></div>
+      </div>
+    </section>
+
+    <!-- AUTORIDAD: vidrio esmerilado -->
+    <section id="autoridad" class="autoridad">
+      <div class="autoridad__fondo" id="autoridadFondo"></div>
+      <div class="autoridad__contenido">
+        <h2 class="gigante">COMUNIDAD</h2>
+        <div class="vidrios">
+          <article class="vidrio"><span class="vidrio__num" data-num="75">0</span><span class="vidrio__mas">mil</span><p>seguidores en TikTok</p></article>
+          <article class="vidrio"><span class="vidrio__num" data-num="1.1" data-dec="1">0</span><span class="vidrio__mas">M</span><p>me gusta en TikTok</p></article>
+          <article class="vidrio"><span class="vidrio__num" data-num="11">0</span><span class="vidrio__mas">mil</span><p>seguidores en Instagram</p></article>
+          <article class="vidrio"><span class="vidrio__num" data-num="500">0</span><span class="vidrio__mas">+</span><p>personas fotografiadas en la calle</p></article>
+        </div>
+        <h3 class="clientes__titulo">Marcas que confiaron</h3>
+        <div class="clientes">
+          <div class="cliente">Bogati</div>
+          <div class="cliente">Alitas Legendarias</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="servicios">
+      <h2 class="gigante gigante--oscuro">SERVICIOS</h2>
+      <div class="servicios__lista">
+        <article class="servicio" style="--c: var(--lima)"><span class="servicio__n">01</span><h3>Videos para marcas</h3><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
+        <article class="servicio" style="--c: var(--rosa)"><span class="servicio__n">02</span><h3>Fotografía</h3><p>Producto, alimentos, retratos, eventos deportivos y certámenes.</p></article>
+        <article class="servicio" style="--c: var(--amarillo)"><span class="servicio__n">03</span><h3>Sesiones de fotos</h3><p>Sesiones personales, en pareja o para tu marca personal.</p></article>
+        <article class="servicio" style="--c: var(--cian)"><span class="servicio__n">04</span><h3>Talleres</h3><p>Presencia frente a cámara y creación de contenido: atrévete a ser tú mismo.</p></article>
+      </div>
+      <p class="servicios__nota">Precios y paquetes por mensaje.</p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto">
+      <h2 class="contacto__titulo"><span>¿Hacemos</span><span>algo</span><span>juntos?</span></h2>
+      <a class="boton" href="https://www.instagram.com/amoon.ec/" target="_blank" rel="noopener">Escríbeme</a>
+      <div class="redes">
+        <a href="https://www.tiktok.com/@amon_ec" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/amoon.ec/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@ElAmonShow" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://kick.com/amon-ec" target="_blank" rel="noopener">Kick</a>
+      </div>
+      <p class="pie">© 2026 EL AMON · Riobamba, Ecuador</p>
+    </section>
+  </main>
+
+  <div class="visor" id="visor" hidden>
+    <button class="visor__cerrar" id="visorCerrar" aria-label="Cerrar">×</button>
+    <img id="visorImg" alt="">
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+[
+  {
+    "categoria": "Alimentos",
+    "id": "alimentos",
+    "fotos": [
+      {
+        "src": "./assets/img/alimentos/01-dsc2112.webp",
+        "mini": "./assets/img/alimentos/01-dsc2112-mini.webp",
+        "ancho": 1013,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/alimentos/02-dsc2105.webp",
+        "mini": "./assets/img/alimentos/02-dsc2105-mini.webp",
+        "ancho": 1052,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/alimentos/03-dsc2171.webp",
+        "mini": "./assets/img/alimentos/03-dsc2171-mini.webp",
+        "ancho": 1142,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/alimentos/04-dsc3967.webp",
+        "mini": "./assets/img/alimentos/04-dsc3967-mini.webp",
+        "ancho": 1092,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/alimentos/05-dsc8146.webp",
+        "mini": "./assets/img/alimentos/05-dsc8146-mini.webp",
+        "ancho": 1185,
+        "alto": 1600
+      }
+    ]
+  },
+  {
+    "categoria": "Retratos",
+    "id": "retratos",
+    "fotos": [
+      {
+        "src": "./assets/img/retratos/01-dsc4192.webp",
+        "mini": "./assets/img/retratos/01-dsc4192-mini.webp",
+        "ancho": 1099,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/02-dsc7508.webp",
+        "mini": "./assets/img/retratos/02-dsc7508-mini.webp",
+        "ancho": 1067,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/03-dsc00084.webp",
+        "mini": "./assets/img/retratos/03-dsc00084-mini.webp",
+        "ancho": 993,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/04-dsc01429.webp",
+        "mini": "./assets/img/retratos/04-dsc01429-mini.webp",
+        "ancho": 961,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/retratos/05-dsc08286.webp",
+        "mini": "./assets/img/retratos/05-dsc08286-mini.webp",
+        "ancho": 1111,
+        "alto": 1600
+      }
+    ]
+  },
+  {
+    "categoria": "Deporte",
+    "id": "deporte",
+    "fotos": [
+      {
+        "src": "./assets/img/deporte/01-dsc7135.webp",
+        "mini": "./assets/img/deporte/01-dsc7135-mini.webp",
+        "ancho": 1600,
+        "alto": 1007
+      },
+      {
+        "src": "./assets/img/deporte/02-dsc7223.webp",
+        "mini": "./assets/img/deporte/02-dsc7223-mini.webp",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "src": "./assets/img/deporte/03-dsc7553.webp",
+        "mini": "./assets/img/deporte/03-dsc7553-mini.webp",
+        "ancho": 1374,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/deporte/04-dsc7829.webp",
+        "mini": "./assets/img/deporte/04-dsc7829-mini.webp",
+        "ancho": 1600,
+        "alto": 1045
+      },
+      {
+        "src": "./assets/img/deporte/05-dsc7989.webp",
+        "mini": "./assets/img/deporte/05-dsc7989-mini.webp",
+        "ancho": 1289,
+        "alto": 1600
+      }
+    ]
+  },
+  {
+    "categoria": "Artistas",
+    "id": "artistas",
+    "fotos": [
+      {
+        "src": "./assets/img/artistas/01-dsc3517.webp",
+        "mini": "./assets/img/artistas/01-dsc3517-mini.webp",
+        "ancho": 1084,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/02-dsc3688.webp",
+        "mini": "./assets/img/artistas/02-dsc3688-mini.webp",
+        "ancho": 1008,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/03-dsc3741.webp",
+        "mini": "./assets/img/artistas/03-dsc3741-mini.webp",
+        "ancho": 1005,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/04-dsc3798.webp",
+        "mini": "./assets/img/artistas/04-dsc3798-mini.webp",
+        "ancho": 976,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/artistas/05-dsc07457.webp",
+        "mini": "./assets/img/artistas/05-dsc07457-mini.webp",
+        "ancho": 1166,
+        "alto": 1600
+      }
+    ]
+  },
+  {
+    "categoria": "Reinas",
+    "id": "reinas",
+    "fotos": [
+      {
+        "src": "./assets/img/reinas/01-dsc5562.webp",
+        "mini": "./assets/img/reinas/01-dsc5562-mini.webp",
+        "ancho": 1101,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/reinas/02-dsc8095.webp",
+        "mini": "./assets/img/reinas/02-dsc8095-mini.webp",
+        "ancho": 1152,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/reinas/03-dsc00177.webp",
+        "mini": "./assets/img/reinas/03-dsc00177-mini.webp",
+        "ancho": 1227,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/reinas/04-dsc00785.webp",
+        "mini": "./assets/img/reinas/04-dsc00785-mini.webp",
+        "ancho": 1023,
+        "alto": 1600
+      },
+      {
+        "src": "./assets/img/reinas/05-dsc09962.webp",
+        "mini": "./assets/img/reinas/05-dsc09962-mini.webp",
+        "ancho": 1132,
+        "alto": 1600
+      }
+    ]
+  }
+]
