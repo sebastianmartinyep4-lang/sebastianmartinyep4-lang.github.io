@@ -47,7 +47,18 @@
     abrir(b.dataset.abreFicha, tarjeta);
   }));
 
-  // ---- Registro de correo para Talleres ----
+  // Desde la ficha de Talleres: cerrar y bajar al bloque de Talleres (ahí está el registro)
+  ficha.querySelectorAll('[data-ir-talleres]').forEach(a => a.addEventListener('click', e => {
+    const destino = document.getElementById('talleres');
+    if (!destino) return;
+    e.preventDefault();
+    origen = null;
+    cerrar();
+    destino.scrollIntoView({ block: 'start' });
+    document.getElementById('registroCorreo')?.focus({ preventScroll: true });
+  }));
+
+  // ---- Registro de correo para Talleres (bloque #talleres, después de Sobre mí) ----
   const form = document.getElementById('registroTalleres');
   if (!form) return;
   const campo = form.querySelector('#registroCorreo');

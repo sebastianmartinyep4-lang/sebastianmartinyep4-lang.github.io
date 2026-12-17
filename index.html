@@ -18,7 +18,7 @@
   <link rel="icon" href="./assets/marca/logo-revista-verde.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/estilo.css">
   <script>document.documentElement.classList.add('verde'); // paleta verde (principal desde 2026-12-08)</script>
 </head>
@@ -82,18 +82,19 @@
         <div class="carrusel__estado vidrio-liquido"><span id="carruselCuenta">1 / 1</span><span class="carrusel__barra"><span id="carruselProgreso"></span></span></div>
         <button class="carrusel__boton vidrio-liquido" id="carruselAdelante" aria-label="Foto siguiente">→</button>
       </div>
+      <p class="accion"><a class="accion__boton" href="#servicios" data-abre-ficha="sesiones">¿Te gustan? Reserva tu sesión →</a></p>
     </section>
 
     <!-- SERVICIOS -->
     <section id="servicios" class="servicios">
       <h2 class="gigante gigante--oscuro">SERVICIOS</h2>
+      <p class="servicios__nota">Elige un servicio para ver precios y qué incluye, o <a href="#asistente" data-asistente>cotiza con mi asistente</a>.</p>
       <div class="servicios__lista">
         <article class="servicio" data-ficha="sesiones" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--amarillo)"><span class="servicio__n">01</span><h3>Sesiones de fotos</h3><p class="servicio__desde">Desde <strong>$100</strong> + IVA</p><p>Sesiones personales, en pareja o para tu marca personal.</p></article>
         <article class="servicio" data-ficha="fotografia" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--rosa)"><span class="servicio__n">02</span><h3>Fotografía</h3><p class="servicio__desde">Menú y producto desde <strong>$110</strong> · Eventos desde <strong>$280</strong> + IVA</p><p>Alimentos, producto y eventos: bodas, XV años, baby showers, deportes y certámenes.</p></article>
         <article class="servicio" data-ficha="videos" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--lima)"><span class="servicio__n">03</span><h3>Videos para marcas</h3><p class="servicio__desde">Desde <strong>$140</strong> + IVA</p><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
         <article class="servicio" data-ficha="talleres" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--cian)"><span class="servicio__n">04</span><span class="servicio__pronto">Próximamente</span><h3>Talleres</h3><p>Presencia, confianza y cómo comunicar frente a la cámara.</p></article>
       </div>
-      <p class="servicios__nota">Elige un servicio para ver precios y qué incluye, o <a href="#asistente" data-asistente>cotiza con mi asistente</a>.</p>
     </section>
 
     <!-- SOBRE MÍ -->
@@ -110,6 +111,28 @@
         <p>Lo que de verdad hago es ayudar a la gente a <strong>perder el miedo</strong>, <strong>tener presencia</strong> y <strong>saber comunicar</strong>. Eso enseño en mis talleres y eso llevo a cada marca con la que trabajo.</p>
         <a class="sobre__frase" href="#servicios" data-abre-ficha="talleres">Atrévete a ser tú mismo frente a la cámara →</a>
       </div>
+    </section>
+
+    <!-- TALLERES: a la vista, con el registro de correo (antes solo estaba dentro de la ficha 04) -->
+    <section id="talleres" class="talleres" aria-labelledby="talleresTitulo">
+      <p class="ficha__seccion">Talleres · <span class="ficha__pronto">Próximamente</span></p>
+      <h2 class="talleres__titulo" id="talleresTitulo">Talleres</h2>
+      <blockquote class="ficha__frase">No necesitas ser otra persona para que te escuchen. Necesitas atreverte a ser tú, en voz alta.</blockquote>
+      <ol class="ficha__pilares">
+        <li><strong>Tener presencia</strong><span>para que te miren y te recuerden.</span></li>
+        <li><strong>Ganar confianza</strong><span>frente a la cámara y frente a la gente.</span></li>
+        <li><strong>Saber comunicar</strong><span>lo que piensas, a una persona o a miles.</span></li>
+      </ol>
+      <form class="registro" id="registroTalleres" novalidate>
+        <label class="registro__etiqueta" for="registroCorreo">Déjame tu correo y te aviso primero cuando abra la próxima fecha.</label>
+        <div class="registro__fila">
+          <input class="registro__campo" id="registroCorreo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@gmail.com" required>
+          <button class="ficha__cta" type="submit">Avísame</button>
+        </div>
+        <input class="registro__trampa" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="registro__estado" id="registroEstado" role="status" aria-live="polite"></p>
+        <p class="registro__nota">Solo te escribo sobre talleres. Nada de spam.</p>
+      </form>
     </section>
 
     <!-- AUTORIDAD: vidrio esmerilado -->
@@ -157,6 +180,7 @@
           <figcaption>Reel con <strong>Alitas Legendarias</strong> · <a href="https://www.tiktok.com/@amon_ec/video/7612804295012093191" target="_blank" rel="noopener">Ver en TikTok</a></figcaption>
         </figure>
       </div>
+      <p class="accion"><a class="accion__boton" href="#servicios" data-abre-ficha="videos">Quiero un video así →</a></p>
       <a class="videos__mas" href="https://www.tiktok.com/@amon_ec" target="_blank" rel="noopener">Ver más en TikTok →</a>
     </section>
 
@@ -302,16 +326,7 @@
           <li><strong>Ganar confianza</strong><span>frente a la cámara y frente a la gente.</span></li>
           <li><strong>Saber comunicar</strong><span>lo que piensas, a una persona o a miles.</span></li>
         </ol>
-        <form class="registro" id="registroTalleres" novalidate>
-          <label class="registro__etiqueta" for="registroCorreo">Déjame tu correo y te aviso primero cuando abra la próxima fecha.</label>
-          <div class="registro__fila">
-            <input class="registro__campo" id="registroCorreo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@gmail.com" required>
-            <button class="ficha__cta" type="submit">Avísame</button>
-          </div>
-          <input class="registro__trampa" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="registro__estado" id="registroEstado" role="status" aria-live="polite"></p>
-          <p class="registro__nota">Solo te escribo sobre talleres. Nada de spam.</p>
-        </form>
+        <a class="ficha__cta" href="#talleres" data-ir-talleres>Déjame tu correo y te aviso →</a>
       </div>
     </dialog>
 
@@ -332,6 +347,13 @@
       <h2 class="contacto__titulo"><span>¿Hacemos</span><span>algo</span><span>juntos?</span></h2>
       <a class="boton" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20tus%20servicios" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
       <a class="boton boton--asis" href="#asistente" data-asistente>Cotiza con mi asistente</a>
+      <a class="contacto__talleres" href="#talleres">¿Te interesa un taller? Déjame tu correo →</a>
+      <div class="redes">
+        <a href="https://wa.me/593999453495" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.tiktok.com/@amon_ec" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/amoon.ec/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@ElAmonShow" target="_blank" rel="noopener">YouTube</a>
+      </div>
       <div class="pagos">
         <p class="pagos__titulo">Métodos de pago</p>
         <figure class="pagos__qr">
@@ -343,12 +365,6 @@
           <span>PayPal</span>
         </div>
         <p class="pagos__nota">Para Banco Pichincha o PayPal, te envío los datos por WhatsApp.</p>
-      </div>
-      <div class="redes">
-        <a href="https://wa.me/593999453495" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.tiktok.com/@amon_ec" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.instagram.com/amoon.ec/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/@ElAmonShow" target="_blank" rel="noopener">YouTube</a>
       </div>
       <a class="pie__marca" href="#inicio" aria-label="Volver al inicio"><span class="hero__logo pie__gato" id="pieLogo"><img src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW" loading="lazy"><img class="hero__logo-ojo" src="./assets/marca/logo-revista-ojo-verde.png" alt="" loading="lazy"></span></a>
       <p class="pie__firma">Escríbeme sin miedo, que aquí te atiendo como pana.</p>

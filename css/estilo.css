@@ -625,3 +625,33 @@ a.sobre__frase:hover { transform: translate(-2px, -2px); }
 .pie__gato { position: relative; display: block; width: clamp(120px, 14vw, 180px); filter: drop-shadow(4px 4px 0 var(--caribe)); }
 .pie__gato img { width: 100%; display: block; }
 .pie__firma { margin: 4px auto 6px; max-width: 30ch; text-align: center; font: italic 800 clamp(18px, 2.2vw, 24px)/1.25 var(--cabecera); font-variation-settings: "SOFT" 100, "opsz" 48; color: var(--caribe); }
+
+/* Arreglos de la auditoría v3 (2026-12-17) */
+/* 1. Bloque de Talleres a la vista, después de Sobre mí (reusa estilos de la ficha) */
+.talleres { max-width: 760px; margin: 0 auto; padding: 6vh 20px 10vh; color: var(--tinta); }
+.talleres__titulo { margin: 10px 0 16px; font-family: var(--cabecera); font-weight: 900; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; font-size: clamp(44px, 9vw, 84px); line-height: .95; letter-spacing: -.035em; text-transform: uppercase; color: var(--caribe); text-shadow: 4px 4px 0 var(--sol); }
+.talleres .registro { background: var(--papel-claro); }
+.contacto__talleres { font-weight: 800; color: var(--caribe); text-decoration: underline; text-underline-offset: 4px; }
+.contacto__talleres:hover { color: var(--sinopia); }
+.ficha [data-ir-talleres] { margin-top: 4px; }
+/* 2. Celular: la foto roja ya no tapa el título "SOBRE MÍ" */
+@media (max-width: 899px) { .sobre__fotos { margin-bottom: 40px; } }
+.sobre__texto { position: relative; z-index: 3; }
+/* 3. Botón Cotiza: se ve la palabra también en celular */
+@media (max-width: 640px) {
+  .asis__boton { width: auto; height: auto; padding: 11px 16px 11px 12px; gap: 7px; font-size: 15px; }
+  .asis__boton span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
+/* 4. Nota de Servicios: ahora va antes de las tarjetas */
+.servicios__nota { margin-top: 18px; }
+.servicios__lista { margin-top: 28px; }
+/* 5. Botones de acción después de Trabajo y Videos */
+.accion { margin: 28px 0 0; text-align: center; padding: 0 20px; position: relative; z-index: 2; }
+.accion__boton { display: inline-block; padding: 14px 22px; border: 3px solid var(--tinta); border-radius: 6px; background: var(--sol); color: var(--caribe); font: 800 16px/1.1 var(--texto); text-transform: uppercase; letter-spacing: .02em; text-decoration: none; box-shadow: 5px 5px 0 var(--sinopia); transition: transform .15s, box-shadow .15s; }
+.accion__boton:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--sinopia); }
+.videos .accion { margin-top: 36px; }
+.videos .accion + .videos__mas { margin-top: 18px; }
+/* 6. Contacto: QR de DeUna más pequeño (WhatsApp y redes van antes) */
+.pagos__qr { padding: 10px; }
+.pagos__qr img { width: min(36vw, 140px); }
+.talleres { scroll-margin-top: 90px; }
