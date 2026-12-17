@@ -20,8 +20,8 @@ function iniciar(categorias) {
   categorias.forEach((c, i) => { c.color = coloresHex[i % coloresHex.length]; if (nombres[c.id]) c.categoria = nombres[c.id]; });
   armarEspiral(categorias);
   armarGaleria(categorias);
-  const fondo = categorias.find(c => c.id === 'deporte') || categorias[0];
-  document.getElementById('autoridadFondo').style.backgroundImage = `url(${fondo.fotos[0].src})`;
+  // Fondo de Comunidad: la misma foto de lucha de siempre (ya no está en la selección de Deporte)
+  document.getElementById('autoridadFondo').style.backgroundImage = 'url(./assets/img/deporte/01-dsc7135.webp)';
   animarTextos();
 }
 
@@ -88,7 +88,16 @@ function armarEspiral(categorias) {
     extra += (e.clientX - x0) * 0.25; x0 = e.clientX;
   });
 
+  // La espiral solo gira mientras la portada está a la vista. Antes seguía moviendo 27 tarjetas 3D
+  // 60 veces por segundo durante toda la visita, y en celular eso trababa la galería.
+  let enVista = true, girando = true;
+  new IntersectionObserver(([e]) => {
+    enVista = e.isIntersecting;
+    if (enVista && !girando) { girando = true; requestAnimationFrame(cuadro); }
+  }).observe(heroEl);
+
   function cuadro() {
+    if (!enVista) { girando = false; return; }
     angulo -= suave ? 0.08 : 0.12;
     const p = avanceHero();
     const aparece = 1 - Math.pow(1 - Math.min(1, p * 1.4), 3);
@@ -135,7 +144,23 @@ const ICONOS = {
   guardar: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 21 12 16 5 21V3h14z"/></svg>'
 };
 
-/* ---------- Trabajo: carrusel deslizable con vidrio líquido ---------- */function armarGaleria(categorias) {
+// Fotos del carrusel: en celular nunca baja la de 1600 px (solo la de 600 o la de 1000).
+// Antes el celular bajaba y decodificaba la foto grande de cada tarjeta (unas 40 fotos, ~5 MB,
+// ~70 megapíxeles en memoria) al pasar por las categorías y la página se colgaba.
+function imgSrcset(f) {
+  if (!f.media) return `sizes="${Math.round(640 * f.ancho / f.alto)}px" srcset="${f.mini} 600w, ${f.src} ${f.ancho}w"`;
+  const lado = Math.max(f.ancho, f.alto);
+  const w = n => Math.round(f.ancho * Math.min(1, n / lado));
+  const movil = window.innerWidth <= 640;
+  const alto = movil ? Math.min(window.innerHeight * 0.58, window.innerWidth * 1.22) : Math.min(window.innerHeight * 0.64, 640);
+  const ancho = Math.min(Math.round(alto * f.ancho / f.alto), Math.round(window.innerWidth * 0.82));
+  const lista = [`${f.mini} ${w(600)}w`, `${f.media} ${w(1000)}w`];
+  if (!movil) lista.push(`${f.src} ${f.ancho}w`);
+  return `sizes="${ancho}px" srcset="${lista.join(', ')}"`;
+}
+
+/* ---------- Trabajo: carrusel deslizable con vidrio líquido ---------- */
+function armarGaleria(categorias) {
   const filtros = document.getElementById('filtros');
   const pista = document.getElementById('galeria');
   const carrusel = document.getElementById('carrusel');
@@ -143,11 +168,12 @@ const ICONOS = {
   const cuenta = document.getElementById('carruselCuenta');
   const progreso = document.getElementById('carruselProgreso');
   const todo = { categoria: 'Todo', id: 'todo', color: '#FEC601', fotos: [] };
-  // "Todo": primero los famosos (Retratos 01-03), luego 2 fotos por categoría.
-  // En Retratos esas 2 son las de la chica de vestido blanco (04 y 05).
+  // "Todo": primero los famosos (Retratos 1 y 2), luego 2 fotos por categoría.
+  // En Retratos esas 2 son la chica de vestido blanco y el retrato de calle.
   // Antes que todo, 2 fotos de Sesiones (lo que AMON más quiere vender).
+  // Cada categoría tiene 4 fotos elegidas (2026-12-17).
   const enTodo = c => c.id === 'retratos'
-    ? { famosos: c.fotos.slice(0, 3), resto: c.fotos.slice(3, 5) }
+    ? { famosos: c.fotos.slice(0, 2), resto: c.fotos.slice(2, 4) }
     : c.id === 'sesiones' ? { famosos: [], resto: [] } : { famosos: [], resto: c.fotos.slice(0, 2) };
   const sumar = (c, f) => todo.fotos.push({ ...f, color: c.color, cat: c.categoria });
   categorias.filter(c => c.id === 'sesiones').forEach(c => c.fotos.slice(0, 2).forEach(f => sumar(c, f)));
@@ -203,7 +229,7 @@ const ICONOS = {
           <span class="ig__mas" aria-hidden="true">•••</span>
         </header>
         <div class="ig__media">
-          <img src="${f.mini}" srcset="${f.mini} ${Math.round(f.ancho * 600 / Math.max(f.ancho, f.alto))}w, ${f.src} ${f.ancho}w" sizes="${Math.round(640 * f.ancho / f.alto)}px" loading="lazy" alt="Foto de ${cat} por EL AMON" width="${f.ancho}" height="${f.alto}" draggable="false">
+          <img src="${f.media || f.mini}" ${imgSrcset(f)} loading="lazy" decoding="async" alt="Foto de ${cat} por EL AMON" width="${f.ancho}" height="${f.alto}" draggable="false">
           <span class="ig__corazon" aria-hidden="true">${ICONOS.corazon}</span>
         </div>
         <div class="ig__acciones">
@@ -278,9 +304,15 @@ const ICONOS = {
 }
 /* ---------- Visor ---------- */
 const visor = document.getElementById('visor');
-function abrirVisor(src) { document.getElementById('visorImg').src = src; visor.hidden = false; }
-visor.addEventListener('click', e => { if (e.target !== document.getElementById('visorImg')) visor.hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') visor.hidden = true; });
+const visorImg = document.getElementById('visorImg');
+visorImg.decoding = 'async';
+function abrirVisor(src) { visorImg.src = src; visor.hidden = false; }
+// Al cerrar se suelta la foto grande para liberar memoria del celular
+function cerrarVisor() { if (visor.hidden) return; visor.hidden = true; visorImg.removeAttribute('src'); }
+visor.addEventListener('click', e => { if (e.target !== visorImg) cerrarVisor(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarVisor(); });
+// En iPhone, :active (el "hundido" al tocar) solo funciona si hay un escucha de toque
+document.addEventListener('touchstart', () => {}, { passive: true });
 
 /* ---------- Textos cinéticos y números ---------- */
 function animarTextos() {
@@ -309,10 +341,14 @@ function animarTextos() {
     gsap.from(g, { xPercent: -12, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 85%' } });
   });
 
+  // El número real ya viene escrito en el HTML. La cuenta desde 0 solo empieza cuando la animación
+  // de verdad corre (primer cuadro); si no corre, se queda el número real.
   numeros.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // ya visible al cargar: no se toca
     const o = { v: 0 };
     gsap.to(o, { v: +el.dataset.num, duration: 1.6, ease: 'power2.out',
-      onUpdate: () => ponerNumero(el, o.v), scrollTrigger: { trigger: el, start: 'top 85%' } });
+      onUpdate: () => ponerNumero(el, o.v), onComplete: () => ponerNumero(el, +el.dataset.num),
+      scrollTrigger: { trigger: el, start: 'top 85%' } });
   });
   gsap.from('.vidrio', { y: 60, opacity: 0, stagger: .1, duration: .8, scrollTrigger: { trigger: '.vidrios', start: 'top 85%' } });
   gsap.to('#autoridadFondo', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.autoridad', scrub: true } });

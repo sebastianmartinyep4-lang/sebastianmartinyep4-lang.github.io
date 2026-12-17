@@ -11,26 +11,61 @@
   const hojas = ficha.querySelectorAll('.ficha__hoja');
   let origen = null;
 
-  function abrir(nombre, tarjeta) {
-    origen = tarjeta;
+  // Cada ficha tiene su enlace para mandarlo por WhatsApp (ej. .../#sesiones).
+  // "videos" y "talleres" ya son secciones de la página, por eso su enlace es distinto.
+  const HASH = { sesiones: 'sesiones', fotografia: 'fotografia', videos: 'videos-marcas', talleres: 'talleres-info' };
+  const nombreDeHash = h => Object.keys(HASH).find(n => '#' + HASH[n] === h);
+  const base = () => location.pathname + location.search;
+  const tarjetaDe = n => document.querySelector(`.servicio[data-ficha="${n}"]`);
+
+  function mostrar(nombre, tarjeta) {
     hojas.forEach(h => {
       const activa = h.dataset.ficha === nombre;
       h.hidden = !activa;
       h.querySelector('.ficha__titulo').id = activa ? 'fichaTitulo' : '';
     });
     ficha.style.setProperty('--c', getComputedStyle(tarjeta).getPropertyValue('--c'));
-    ficha.showModal();
+    if (!ficha.open) ficha.showModal();
+    ficha.scrollTop = 0;
     document.documentElement.classList.add('ficha-abierta');
   }
-  function cerrar() { ficha.close(); }
+
+  function abrir(nombre, tarjeta) {
+    origen = tarjeta;
+    // Se agrega una entrada al historial: el botón atrás del celular cierra la ficha
+    if (location.hash !== '#' + HASH[nombre]) history.pushState({ ficha: nombre }, '', base() + '#' + HASH[nombre]);
+    mostrar(nombre, tarjeta);
+  }
+
+  function cerrar() {
+    if (!ficha.open) return;
+    if (history.state && history.state.ficha) history.back(); // popstate la cierra
+    else { history.replaceState(null, '', base()); ficha.close(); }
+  }
+
+  window.addEventListener('popstate', () => {
+    const n = nombreDeHash(location.hash);
+    if (n && tarjetaDe(n)) mostrar(n, tarjetaDe(n)); // adelante: vuelve a abrir
+    else if (ficha.open) ficha.close();
+  });
 
   ficha.addEventListener('close', () => {
     document.documentElement.classList.remove('ficha-abierta');
     if (origen) origen.focus({ preventScroll: true });
   });
+  // Esc: cerrar por el mismo camino para que el historial quede limpio
+  ficha.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
   ficha.querySelector('.ficha__cerrar').addEventListener('click', cerrar);
   // Tocar fuera de la hoja también cierra
   ficha.addEventListener('click', e => { if (e.target === ficha) cerrar(); });
+
+  // Si alguien entra con el enlace de una ficha, se abre sola. Se deja la página limpia debajo
+  // en el historial para que "atrás" cierre la ficha en vez de salir del sitio.
+  const alEntrar = nombreDeHash(location.hash);
+  if (alEntrar && tarjetaDe(alEntrar)) {
+    history.replaceState(null, '', base());
+    abrir(alEntrar, tarjetaDe(alEntrar));
+  }
 
   document.querySelectorAll('.servicio[data-ficha]').forEach(t => {
     t.addEventListener('click', () => abrir(t.dataset.ficha, t));
@@ -53,7 +88,9 @@
     if (!destino) return;
     e.preventDefault();
     origen = null;
-    cerrar();
+    // Se cambia la entrada de la ficha por #talleres (sin history.back, que podría devolver el scroll)
+    history.replaceState(null, '', base() + '#talleres');
+    ficha.close();
     destino.scrollIntoView({ block: 'start' });
     document.getElementById('registroCorreo')?.focus({ preventScroll: true });
   }));

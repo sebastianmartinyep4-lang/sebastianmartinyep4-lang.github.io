@@ -5,24 +5,28 @@
     "fotos": [
       {
         "src": "./assets/img/sesiones/01-dsc08642.webp",
+        "media": "./assets/img/sesiones/01-dsc08642-media.webp",
         "mini": "./assets/img/sesiones/01-dsc08642-mini.webp",
         "ancho": 1030,
         "alto": 1600
       },
       {
         "src": "./assets/img/sesiones/02-dsc08651.webp",
+        "media": "./assets/img/sesiones/02-dsc08651-media.webp",
         "mini": "./assets/img/sesiones/02-dsc08651-mini.webp",
         "ancho": 1067,
         "alto": 1600
       },
       {
         "src": "./assets/img/sesiones/03-dsc08641.webp",
+        "media": "./assets/img/sesiones/03-dsc08641-media.webp",
         "mini": "./assets/img/sesiones/03-dsc08641-mini.webp",
         "ancho": 1046,
         "alto": 1600
       },
       {
         "src": "./assets/img/sesiones/04-dsc08683.webp",
+        "media": "./assets/img/sesiones/04-dsc08683-media.webp",
         "mini": "./assets/img/sesiones/04-dsc08683-mini.webp",
         "ancho": 1160,
         "alto": 1600
@@ -35,30 +39,28 @@
     "fotos": [
       {
         "src": "./assets/img/alimentos/01-dsc2112.webp",
+        "media": "./assets/img/alimentos/01-dsc2112-media.webp",
         "mini": "./assets/img/alimentos/01-dsc2112-mini.webp",
         "ancho": 1013,
         "alto": 1600
       },
       {
         "src": "./assets/img/alimentos/02-dsc2105.webp",
+        "media": "./assets/img/alimentos/02-dsc2105-media.webp",
         "mini": "./assets/img/alimentos/02-dsc2105-mini.webp",
         "ancho": 1052,
         "alto": 1600
       },
       {
         "src": "./assets/img/alimentos/03-dsc2171.webp",
+        "media": "./assets/img/alimentos/03-dsc2171-media.webp",
         "mini": "./assets/img/alimentos/03-dsc2171-mini.webp",
         "ancho": 1142,
         "alto": 1600
       },
       {
-        "src": "./assets/img/alimentos/04-dsc3967.webp",
-        "mini": "./assets/img/alimentos/04-dsc3967-mini.webp",
-        "ancho": 1092,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/alimentos/05-dsc8146.webp",
+        "media": "./assets/img/alimentos/05-dsc8146-media.webp",
         "mini": "./assets/img/alimentos/05-dsc8146-mini.webp",
         "ancho": 1185,
         "alto": 1600
@@ -71,75 +73,31 @@
     "fotos": [
       {
         "src": "./assets/img/bodas/01-dsc03980.webp",
+        "media": "./assets/img/bodas/01-dsc03980-media.webp",
         "mini": "./assets/img/bodas/01-dsc03980-mini.webp",
         "ancho": 1100,
         "alto": 1600
       },
       {
         "src": "./assets/img/bodas/02-dsc09043.webp",
+        "media": "./assets/img/bodas/02-dsc09043-media.webp",
         "mini": "./assets/img/bodas/02-dsc09043-mini.webp",
         "ancho": 1600,
         "alto": 1408
       },
       {
-        "src": "./assets/img/bodas/03-dsc03981.webp",
-        "mini": "./assets/img/bodas/03-dsc03981-mini.webp",
-        "ancho": 1167,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/bodas/04-dsc00279.webp",
+        "media": "./assets/img/bodas/04-dsc00279-media.webp",
         "mini": "./assets/img/bodas/04-dsc00279-mini.webp",
         "ancho": 935,
         "alto": 1600
       },
       {
-        "src": "./assets/img/bodas/05-dsc03969.webp",
-        "mini": "./assets/img/bodas/05-dsc03969-mini.webp",
-        "ancho": 1143,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/bodas/06-dsc00166.webp",
-        "mini": "./assets/img/bodas/06-dsc00166-mini.webp",
-        "ancho": 947,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/bodas/07-dsc09054.webp",
+        "media": "./assets/img/bodas/07-dsc09054-media.webp",
         "mini": "./assets/img/bodas/07-dsc09054-mini.webp",
         "ancho": 1600,
         "alto": 1195
-      },
-      {
-        "src": "./assets/img/bodas/08-dsc03986.webp",
-        "mini": "./assets/img/bodas/08-dsc03986-mini.webp",
-        "ancho": 1185,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/bodas/09-dsc00293.webp",
-        "mini": "./assets/img/bodas/09-dsc00293-mini.webp",
-        "ancho": 1600,
-        "alto": 979
-      },
-      {
-        "src": "./assets/img/bodas/10-dsc03860.webp",
-        "mini": "./assets/img/bodas/10-dsc03860-mini.webp",
-        "ancho": 1035,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/bodas/11-dsc09859.webp",
-        "mini": "./assets/img/bodas/11-dsc09859-mini.webp",
-        "ancho": 1157,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/bodas/12-dsc09017.webp",
-        "mini": "./assets/img/bodas/12-dsc09017-mini.webp",
-        "ancho": 1600,
-        "alto": 1128
       }
     ]
   },
@@ -149,111 +107,31 @@
     "fotos": [
       {
         "src": "./assets/img/retratos/01-img-0385sh04.webp",
+        "media": "./assets/img/retratos/01-img-0385sh04-media.webp",
         "mini": "./assets/img/retratos/01-img-0385sh04-mini.webp",
         "ancho": 1129,
         "alto": 1600
       },
       {
         "src": "./assets/img/retratos/02-dsc1091.webp",
+        "media": "./assets/img/retratos/02-dsc1091-media.webp",
         "mini": "./assets/img/retratos/02-dsc1091-mini.webp",
         "ancho": 1210,
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/03-dsc1083.webp",
-        "mini": "./assets/img/retratos/03-dsc1083-mini.webp",
-        "ancho": 1137,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/retratos/04-dsc09709.webp",
+        "media": "./assets/img/retratos/04-dsc09709-media.webp",
         "mini": "./assets/img/retratos/04-dsc09709-mini.webp",
         "ancho": 1148,
         "alto": 1600
       },
       {
-        "src": "./assets/img/retratos/05-dsc09690.webp",
-        "mini": "./assets/img/retratos/05-dsc09690-mini.webp",
-        "ancho": 1050,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/06-dsc09733.webp",
-        "mini": "./assets/img/retratos/06-dsc09733-mini.webp",
-        "ancho": 1198,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/07-dsc7508.webp",
-        "mini": "./assets/img/retratos/07-dsc7508-mini.webp",
-        "ancho": 1067,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/08-dsc00084.webp",
-        "mini": "./assets/img/retratos/08-dsc00084-mini.webp",
-        "ancho": 993,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc7313.webp",
-        "mini": "./assets/img/retratos/dsc7313-mini.webp",
-        "ancho": 1067,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/retratos/dsc7425.webp",
+        "media": "./assets/img/retratos/dsc7425-media.webp",
         "mini": "./assets/img/retratos/dsc7425-mini.webp",
         "ancho": 1101,
         "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc9451.webp",
-        "mini": "./assets/img/retratos/dsc9451-mini.webp",
-        "ancho": 1029,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc9475.webp",
-        "mini": "./assets/img/retratos/dsc9475-mini.webp",
-        "ancho": 1067,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc9664.webp",
-        "mini": "./assets/img/retratos/dsc9664-mini.webp",
-        "ancho": 1015,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc06672.webp",
-        "mini": "./assets/img/retratos/dsc06672-mini.webp",
-        "ancho": 832,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc09741.webp",
-        "mini": "./assets/img/retratos/dsc09741-mini.webp",
-        "ancho": 1600,
-        "alto": 1139
-      },
-      {
-        "src": "./assets/img/retratos/dsc09808.webp",
-        "mini": "./assets/img/retratos/dsc09808-mini.webp",
-        "ancho": 1270,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/retratos/dsc09812.webp",
-        "mini": "./assets/img/retratos/dsc09812-mini.webp",
-        "ancho": 1600,
-        "alto": 1119
-      },
-      {
-        "src": "./assets/img/retratos/dsc09830.webp",
-        "mini": "./assets/img/retratos/dsc09830-mini.webp",
-        "ancho": 1600,
-        "alto": 1238
       }
     ]
   },
@@ -262,34 +140,32 @@
     "id": "deporte",
     "fotos": [
       {
-        "src": "./assets/img/deporte/01-dsc7135.webp",
-        "mini": "./assets/img/deporte/01-dsc7135-mini.webp",
-        "ancho": 1600,
-        "alto": 1007
-      },
-      {
-        "src": "./assets/img/deporte/02-dsc7223.webp",
-        "mini": "./assets/img/deporte/02-dsc7223-mini.webp",
-        "ancho": 1600,
-        "alto": 1067
-      },
-      {
         "src": "./assets/img/deporte/03-dsc7553.webp",
+        "media": "./assets/img/deporte/03-dsc7553-media.webp",
         "mini": "./assets/img/deporte/03-dsc7553-mini.webp",
         "ancho": 1374,
         "alto": 1600
       },
       {
-        "src": "./assets/img/deporte/04-dsc7829.webp",
-        "mini": "./assets/img/deporte/04-dsc7829-mini.webp",
-        "ancho": 1600,
-        "alto": 1045
-      },
-      {
         "src": "./assets/img/deporte/05-dsc7989.webp",
+        "media": "./assets/img/deporte/05-dsc7989-media.webp",
         "mini": "./assets/img/deporte/05-dsc7989-mini.webp",
         "ancho": 1289,
         "alto": 1600
+      },
+      {
+        "src": "./assets/img/deporte/02-dsc7223.webp",
+        "media": "./assets/img/deporte/02-dsc7223-media.webp",
+        "mini": "./assets/img/deporte/02-dsc7223-mini.webp",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "src": "./assets/img/deporte/04-dsc7829.webp",
+        "media": "./assets/img/deporte/04-dsc7829-media.webp",
+        "mini": "./assets/img/deporte/04-dsc7829-mini.webp",
+        "ancho": 1600,
+        "alto": 1045
       }
     ]
   },
@@ -298,57 +174,31 @@
     "id": "artistas",
     "fotos": [
       {
-        "src": "./assets/img/artistas/01-dsc3517.webp",
-        "mini": "./assets/img/artistas/01-dsc3517-mini.webp",
-        "ancho": 1084,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/artistas/02-dsc3688.webp",
-        "mini": "./assets/img/artistas/02-dsc3688-mini.webp",
-        "ancho": 1008,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/artistas/03-dsc3741.webp",
+        "media": "./assets/img/artistas/03-dsc3741-media.webp",
         "mini": "./assets/img/artistas/03-dsc3741-mini.webp",
         "ancho": 1005,
         "alto": 1600
       },
       {
         "src": "./assets/img/artistas/04-dsc3798.webp",
+        "media": "./assets/img/artistas/04-dsc3798-media.webp",
         "mini": "./assets/img/artistas/04-dsc3798-mini.webp",
         "ancho": 976,
         "alto": 1600
       },
       {
         "src": "./assets/img/artistas/05-dsc07457.webp",
+        "media": "./assets/img/artistas/05-dsc07457-media.webp",
         "mini": "./assets/img/artistas/05-dsc07457-mini.webp",
         "ancho": 1166,
         "alto": 1600
       },
       {
-        "src": "./assets/img/artistas/dsc06613.webp",
-        "mini": "./assets/img/artistas/dsc06613-mini.webp",
-        "ancho": 925,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/artistas/dsc06620.webp",
-        "mini": "./assets/img/artistas/dsc06620-mini.webp",
-        "ancho": 982,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/artistas/dsc06624.webp",
+        "media": "./assets/img/artistas/dsc06624-media.webp",
         "mini": "./assets/img/artistas/dsc06624-mini.webp",
         "ancho": 1099,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/artistas/dsc06625.webp",
-        "mini": "./assets/img/artistas/dsc06625-mini.webp",
-        "ancho": 1028,
         "alto": 1600
       }
     ]
@@ -359,30 +209,28 @@
     "fotos": [
       {
         "src": "./assets/img/reinas/02-dsc8095.webp",
+        "media": "./assets/img/reinas/02-dsc8095-media.webp",
         "mini": "./assets/img/reinas/02-dsc8095-mini.webp",
         "ancho": 1152,
         "alto": 1600
       },
       {
         "src": "./assets/img/reinas/05-dsc09962.webp",
+        "media": "./assets/img/reinas/05-dsc09962-media.webp",
         "mini": "./assets/img/reinas/05-dsc09962-mini.webp",
         "ancho": 1132,
         "alto": 1600
       },
       {
-        "src": "./assets/img/reinas/dsc5489.webp",
-        "mini": "./assets/img/reinas/dsc5489-mini.webp",
-        "ancho": 1016,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/reinas/dsc5599.webp",
+        "media": "./assets/img/reinas/dsc5599-media.webp",
         "mini": "./assets/img/reinas/dsc5599-mini.webp",
         "ancho": 1103,
         "alto": 1600
       },
       {
         "src": "./assets/img/reinas/dsc00795.webp",
+        "media": "./assets/img/reinas/dsc00795-media.webp",
         "mini": "./assets/img/reinas/dsc00795-mini.webp",
         "ancho": 1103,
         "alto": 1600
@@ -395,38 +243,30 @@
     "fotos": [
       {
         "src": "./assets/img/xv-anos/dsc5722.webp",
+        "media": "./assets/img/xv-anos/dsc5722-media.webp",
         "mini": "./assets/img/xv-anos/dsc5722-mini.webp",
         "ancho": 1014,
         "alto": 1600
       },
       {
         "src": "./assets/img/xv-anos/dsc5728.webp",
+        "media": "./assets/img/xv-anos/dsc5728-media.webp",
         "mini": "./assets/img/xv-anos/dsc5728-mini.webp",
         "ancho": 1119,
         "alto": 1600
       },
       {
         "src": "./assets/img/xv-anos/dsc5835.webp",
+        "media": "./assets/img/xv-anos/dsc5835-media.webp",
         "mini": "./assets/img/xv-anos/dsc5835-mini.webp",
         "ancho": 1600,
         "alto": 1137
       },
       {
-        "src": "./assets/img/xv-anos/dsc00603.webp",
-        "mini": "./assets/img/xv-anos/dsc00603-mini.webp",
-        "ancho": 1209,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/xv-anos/dsc03206.webp",
+        "media": "./assets/img/xv-anos/dsc03206-media.webp",
         "mini": "./assets/img/xv-anos/dsc03206-mini.webp",
         "ancho": 1024,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/xv-anos/dsc03254.webp",
-        "mini": "./assets/img/xv-anos/dsc03254-mini.webp",
-        "ancho": 1022,
         "alto": 1600
       }
     ]
@@ -436,40 +276,32 @@
     "id": "boudoir",
     "fotos": [
       {
-        "src": "./assets/img/boudoir/dsc09483.webp",
-        "mini": "./assets/img/boudoir/dsc09483-mini.webp",
-        "ancho": 1094,
-        "alto": 1600
-      },
-      {
-        "src": "./assets/img/boudoir/dsc09488.webp",
-        "mini": "./assets/img/boudoir/dsc09488-mini.webp",
-        "ancho": 1067,
-        "alto": 1600
-      },
-      {
         "src": "./assets/img/boudoir/dsc09532.webp",
+        "media": "./assets/img/boudoir/dsc09532-media.webp",
         "mini": "./assets/img/boudoir/dsc09532-mini.webp",
         "ancho": 1068,
         "alto": 1600
       },
       {
         "src": "./assets/img/boudoir/dsc09587.webp",
+        "media": "./assets/img/boudoir/dsc09587-media.webp",
         "mini": "./assets/img/boudoir/dsc09587-mini.webp",
         "ancho": 1097,
         "alto": 1600
       },
       {
-        "src": "./assets/img/boudoir/dsc09690.webp",
-        "mini": "./assets/img/boudoir/dsc09690-mini.webp",
-        "ancho": 1094,
+        "src": "./assets/img/boudoir/dsc09488.webp",
+        "media": "./assets/img/boudoir/dsc09488-media.webp",
+        "mini": "./assets/img/boudoir/dsc09488-mini.webp",
+        "ancho": 1067,
         "alto": 1600
       },
       {
-        "src": "./assets/img/boudoir/dsc09820.webp",
-        "mini": "./assets/img/boudoir/dsc09820-mini.webp",
-        "ancho": 1600,
-        "alto": 1067
+        "src": "./assets/img/boudoir/dsc09690.webp",
+        "media": "./assets/img/boudoir/dsc09690-media.webp",
+        "mini": "./assets/img/boudoir/dsc09690-mini.webp",
+        "ancho": 1094,
+        "alto": 1600
       }
     ]
   }

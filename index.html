@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/estilo.css">
-  <script>document.documentElement.classList.add('verde'); // paleta verde (principal desde 2026-12-08)</script>
+  <script>document.documentElement.classList.add('verde'); // paleta verde (principal desde 2026-12-08)
+    if (location.search.includes('animar')) document.documentElement.classList.add('animar'); // fuerza animaciones aunque el equipo pida reducir movimiento</script>
 </head>
 <body>
   <canvas class="led" id="ledFondo" aria-hidden="true"></canvas>
@@ -60,6 +61,18 @@
         <div class="hero__scroll">Desliza</div>
       </div>
      </div>
+    </section>
+
+    <!-- FRANJA DE CONFIANZA (2026-12-17): marcas aprobadas por Sebastián + nominación EKOS. El +500 ya está en la portada. -->
+    <section class="confianza" aria-label="Marcas con las que trabajé y nominación">
+      <p class="confianza__titulo">Trabajé con</p>
+      <ul class="confianza__marcas">
+        <li><img src="./assets/img/clientes/cnt.png" alt="CNT" width="288" height="185"></li>
+        <li><img src="./assets/img/clientes/alitas-legendarias.png" alt="Alitas Legendarias" width="400" height="277"></li>
+        <li><img src="./assets/img/clientes/security-data.png" alt="Security Data" width="384" height="400"></li>
+        <li><img src="./assets/img/clientes/bogati.png" alt="Bogati" width="138" height="150"></li>
+      </ul>
+      <a class="confianza__ekos" href="https://www.instagram.com/p/DfDnkbkDBnD/" target="_blank" rel="noopener"><span class="confianza__estrella" aria-hidden="true">★</span><span>Nominado <strong>EKOS Influencer Awards 2026</strong></span></a>
     </section>
 
     <!-- FRASE CINÉTICA -->
@@ -148,18 +161,12 @@
           <a class="premio__enlace" href="https://www.instagram.com/p/DfDnkbkDBnD/" target="_blank" rel="noopener">Ver el anuncio de EKOS →</a>
         </aside>
         <div class="vidrios">
-          <article class="vidrio"><span class="vidrio__num" data-num="75">0</span><span class="vidrio__mas">mil</span><p>seguidores en TikTok</p></article>
-          <article class="vidrio"><span class="vidrio__num" data-num="1.1" data-dec="1">0</span><span class="vidrio__mas">M</span><p>me gusta en TikTok</p></article>
-          <article class="vidrio"><span class="vidrio__num" data-num="11">0</span><span class="vidrio__mas">mil</span><p>seguidores en Instagram</p></article>
-          <article class="vidrio"><span class="vidrio__num" data-num="500">0</span><span class="vidrio__mas">+</span><p>personas fotografiadas en la calle</p></article>
+          <article class="vidrio"><span class="vidrio__num" data-num="75">75</span><span class="vidrio__mas">mil</span><p>seguidores en TikTok</p></article>
+          <article class="vidrio"><span class="vidrio__num" data-num="1.1" data-dec="1">1,1</span><span class="vidrio__mas">M</span><p>me gusta en TikTok</p></article>
+          <article class="vidrio"><span class="vidrio__num" data-num="11">11</span><span class="vidrio__mas">mil</span><p>seguidores en Instagram</p></article>
+          <article class="vidrio"><span class="vidrio__num" data-num="500">500</span><span class="vidrio__mas">+</span><p>personas fotografiadas en la calle</p></article>
         </div>
-        <h3 class="clientes__titulo">Marcas que confiaron</h3>
-        <div class="clientes">
-          <figure class="cliente" style="--c: var(--amarillo)"><img src="./assets/img/clientes/bogati.png" alt="Logo de Bogati" loading="lazy"><figcaption>Bogati</figcaption></figure>
-          <figure class="cliente" style="--c: var(--rosa)"><img src="./assets/img/clientes/alitas-legendarias.png" alt="Logo de Alitas Legendarias" loading="lazy"><figcaption>Alitas Legendarias</figcaption></figure>
-          <figure class="cliente" style="--c: var(--cian)"><img src="./assets/img/clientes/security-data.png" alt="Logo de Security Data" loading="lazy"><figcaption>Security Data</figcaption></figure>
-          <figure class="cliente" style="--c: var(--lima)"><img src="./assets/img/clientes/cnt.png" alt="Logo de CNT" loading="lazy"><figcaption>CNT</figcaption></figure>
-        </div>
+        <!-- Las marcas ("Marcas que confiaron") se movieron a la franja de confianza debajo de la portada -->
       </div>
     </section>
 

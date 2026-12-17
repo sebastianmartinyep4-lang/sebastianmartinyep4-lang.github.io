@@ -76,9 +76,21 @@
     ctx.globalAlpha = 1;
   }
 
+  // El lienzo es fijo, así que "visible" siempre era verdadero y se redibujaba toda la visita.
+  // Ahora se congela cuando un panel opaco (Trabajo, Servicios, Comunidad, Contacto) tapa la pantalla
+  // o cuando están abiertos el visor de fotos o la ficha de servicio: no se ve y en celular trababa todo.
+  const tapa = new Map();
+  const io = new IntersectionObserver(es => es.forEach(e => tapa.set(e.target, e.intersectionRect.height)),
+    { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+  document.querySelectorAll('.trabajo, .servicios, .autoridad, .contacto').forEach(s => io.observe(s));
+  const visor = document.getElementById('visor');
+  const html = document.documentElement;
+  const congelado = () => (visor && !visor.hidden) || html.classList.contains('ficha-abierta')
+    || [...tapa.values()].some(h => h >= window.innerHeight * 0.85);
+
   let visible = true, ultimo = 0, t = Math.random() * 100;
   function cuadro(ms) {
-    if (visible && ms - ultimo > 33) { // ~30 fps
+    if (visible && ms - ultimo > 33 && !congelado()) { // ~30 fps
       t += quieto ? 0 : (ms - ultimo > 200 ? 0.033 : (ms - ultimo) / 1000);
       ultimo = ms;
       dibujar(t);
