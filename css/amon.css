@@ -158,3 +158,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .marca { overflow: hidden; }
 .marca img { width: auto; height: auto; max-width: 70%; max-height: 96px; margin-bottom: 18px; }
 @media (max-width: 800px) { .marca img { max-height: 64px; margin-bottom: 22px; } }
+/* Planes en fila: el botón siempre abajo y sin estirarse; Embajador ocupa todo el ancho */
+.sesiones--ancha .plan { grid-template-rows: auto auto 1fr auto; }
+.sesiones--ancha .plan__cta { align-self: end; }
+.plan--ancho { grid-column: 1 / -1; }
+.plan--ancho .plan__precio { font-size: clamp(26px, 3vw, 34px); }
+@media (min-width: 801px) { .plan--ancho .plan__lista { display: flex; flex-wrap: wrap; gap: 8px 28px; } }
