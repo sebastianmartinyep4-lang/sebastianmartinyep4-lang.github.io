@@ -207,8 +207,8 @@
     datos.servicio = 'Fotografía de eventos';
     bot('¿Qué tipo de evento es?');
     const social = t => () => {
-      datos.plan = `${t} (paquete básico)`; datos.precio = 320; datos.desde = true; datos.tipo = 'evento';
-      bot('Los eventos sociales empiezan <strong>desde $320</strong>: 4 horas de cobertura y unas 150 fotos editadas en galería digital. El evento completo (6 horas, unas 300 fotos) es $480. Cada hora extra suma $70. La pre sesión de boda o XV años cuesta $200, o $150 si contratas el evento. Entrega en 3 a 6 días.');
+      const corto4 = t === 'Celebración'; datos.plan = corto4 ? `${t} (evento corto, 4 horas)` : `${t} (evento completo, unas 7 horas)`; datos.precio = corto4 ? 320 : 520; datos.desde = corto4; datos.tipo = 'evento';
+      bot('Los eventos sociales empiezan <strong>desde $320</strong>: 4 horas de cobertura y unas 150 fotos editadas en galería digital. El <strong>evento completo</strong> (unas 7 horas con asistente, unas 350 fotos) es $520 y es el que te recomiendo para bodas y XV años. Cada hora extra suma $70. La pre sesión de boda o XV años cuesta $200; con el evento completo, el paquete queda en $650. Entrega en 3 a 6 días.');
       setTimeout(extras, 350);
     };
     const corto = t => () => {
