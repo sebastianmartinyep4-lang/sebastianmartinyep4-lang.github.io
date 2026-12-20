@@ -119,7 +119,7 @@
   // - Sesiones y alimentos: margen bajo, no hay descuento; se ofrece un plan más chico o pagar en 2 partes.
   const PLANES = {
     videos: [['Video con mi imagen', 180], ['Pack 3 videos', 450]],
-    sesion: [['Mini (3 fotos)', 60], ['Básico (8 fotos)', 100], ['Pro (12 fotos + ampliación con bastidor)', 200]]
+    sesion: [['Mini (3 fotos)', 60], ['Básico (8 fotos)', 100], ['Pro (12 fotos + ampliación 7R con bastidor)', 200]]
   };
   const precioMenu = n => n <= 6 ? 110 : n <= 12 ? 170 : 170 + (n - 12) * 12;
 
@@ -151,7 +151,7 @@
     opciones([
       ['Mini · 3 fotos · $60', () => { datos.plan = 'Mini (3 fotos)'; datos.precio = 60; personas(); }],
       ['Básico · 8 fotos · $100', () => { datos.plan = 'Básico (8 fotos)'; datos.precio = 100; personas(); }],
-      ['Pro · 12 fotos + ampliación · $200', () => { datos.plan = 'Pro (12 fotos + ampliación con bastidor)'; datos.precio = 200; personas(); }]
+      ['Pro · 12 fotos + ampliación · $200', () => { datos.plan = 'Pro (12 fotos + ampliación 7R con bastidor)'; datos.precio = 200; personas(); }]
     ]);
   }
   function personas() {
@@ -226,7 +226,7 @@
   function extras() {
     bot('¿Quieres sumar algo?');
     datos.extras = [];
-    const EXTRAS = [['Ampliación A4 con bastidor', 45], ['Cajita con 20 fotos impresas', 30], ['Video del evento', null]];
+    const EXTRAS = [['Ampliación 7R con bastidor', 45], ['Cajita con 20 fotos impresas', 30], ['Video del evento', null]];
     const sumar = ([t, v]) => () => {
       datos.extras.push(v ? `${t} (+$${v})` : `${t} (se cotiza aparte)`);
       if (v) datos.extra = (datos.extra || 0) + v;
