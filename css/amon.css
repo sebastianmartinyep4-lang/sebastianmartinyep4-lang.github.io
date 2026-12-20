@@ -51,7 +51,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .sesiones__titulo { font: 800 clamp(32px, 4vw, 52px)/1.05 var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; margin: 10px 0 20px; }
 .galeria { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 6px; outline: none; }
 .galeria::-webkit-scrollbar { display: none; }
-.galeria__foto { flex: none; width: min(78%, 420px); aspect-ratio: 2 / 3; scroll-snap-align: start; border: 0; padding: 0; border-radius: 6px; overflow: hidden; cursor: zoom-in; background: var(--bosque-2); }
+.galeria__foto { flex: none; width: auto; height: min(clamp(300px, 64vh, 600px), calc(84vw / (var(--r, 2 / 3)))); aspect-ratio: var(--r, 2 / 3); scroll-snap-align: start; border: 0; padding: 0; border-radius: 6px; overflow: hidden; cursor: zoom-in; background: var(--bosque-2); }
 .galeria__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 @media (any-hover: hover) { .galeria__foto:hover img { transform: scale(1.04); } }
 .galeria__controles { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
@@ -205,20 +205,11 @@ body.tema-marca { --amarillo: #10261A; background-color: #FEC601; color: var(--t
 @media (prefers-reduced-motion: reduce) { .bastidor__caja { animation: none; } }
 @media (max-width: 800px) { .bastidor { grid-template-columns: 1fr; justify-items: center; text-align: center; } .bastidor__escena { --w: 160px; --h: 240px; } }
 
-/* "Ver todas": Bento grid (pedido de AMON, 2026-12-20). Celdas de distinto tamaño que se repiten cada 10 fotos */
-.todas__grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 17vw, 230px); grid-auto-flow: dense; gap: 10px; }
-.todas__grilla button { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: var(--bosque-2); }
+/* "Ver todas": Bento grid que respeta la proporción de cada foto (js/amon.js calcula columnas y alto) */
+.todas__grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 4px; grid-auto-flow: dense; column-gap: 10px; row-gap: 0; align-items: start; }
+.todas__grilla button { display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: var(--bosque-2); }
 .todas__grilla img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.todas__grilla button:nth-child(10n + 1) { grid-column: span 2; grid-row: span 2; }
-.todas__grilla button:nth-child(10n + 4), .todas__grilla button:nth-child(10n + 8) { grid-row: span 2; }
-.todas__grilla button:nth-child(10n + 6) { grid-column: span 2; }
-@media (max-width: 800px) {
-  .todas__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; gap: 8px; }
-  .todas__grilla button { border-radius: 10px; }
-  .todas__grilla button:nth-child(10n + 6) { grid-column: span 2; grid-row: span 1; }
-}
-/* Con solo 5 fotos (Marca) la 4.ª no es alta, para que no queden huecos */
-.todas__grilla button:nth-child(4):nth-last-child(2) { grid-row: span 1; }
+@media (max-width: 800px) { .todas__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .todas__grilla button { border-radius: 10px; } }
 
 /* Alcance y logros (autoridad) */
 .logros { max-width: 1300px; margin: 0 auto; padding: 40px clamp(18px, 6vw, 90px) 10px; }

@@ -25,6 +25,9 @@
         img.src = f.media || f.src;
         img.alt = `Foto hecha por AMON, ${i + 1}`;
         img.loading = i < 2 ? 'eager' : 'lazy';
+        // Cada foto con su proporción real (vertical u horizontal), sin recortes
+        if (f.ancho && f.alto) b.style.setProperty('--r', `${f.ancho} / ${f.alto}`);
+        img.addEventListener('load', () => b.style.setProperty('--r', `${img.naturalWidth} / ${img.naturalHeight}`), { once: true });
         b.appendChild(img);
         b.addEventListener('click', () => abrir(f));
         galeria.appendChild(b);
@@ -61,15 +64,35 @@
       const img = document.createElement('img');
       img.src = f.media || f.mini || f.src;
       img.alt = `Foto hecha por AMON, ${i + 1}`;
-      img.loading = 'lazy';
+      b.dataset.r = f.ancho && f.alto ? f.ancho / f.alto : 2 / 3;
+      img.addEventListener('load', () => { b.dataset.r = img.naturalWidth / img.naturalHeight; acomodar(); }, { once: true });
       b.appendChild(img);
       b.addEventListener('click', () => abrir(f));
       grilla.appendChild(b);
     });
+    requestAnimationFrame(acomodar);
     todas.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     document.getElementById('todasCerrar').focus();
   });
+  // Bento grid que respeta la proporción de cada foto: las horizontales ocupan 2 columnas,
+  // las verticales 1, y la altura sale de la proporción real (sin recortar)
+  const FILA = 4, ESPACIO = 10;
+  function acomodar() {
+    if (todas.hidden && !grilla.childElementCount) return;
+    const cols = getComputedStyle(grilla).gridTemplateColumns.split(' ').length;
+    const ancho = (grilla.clientWidth - ESPACIO * (cols - 1)) / cols;
+    [...grilla.children].forEach(b => {
+      const r = +b.dataset.r || 2 / 3;
+      let span = 1;
+      if (r > 1.05) span = Math.min(2, cols);
+      const alto = (ancho * span + ESPACIO * (span - 1)) / r;
+      b.style.gridColumn = `span ${span}`;
+      b.style.height = `${alto}px`;
+      b.style.gridRow = `span ${Math.ceil((alto + ESPACIO) / FILA)}`;
+    });
+  }
+  window.addEventListener('resize', () => { if (!todas.hidden) acomodar(); });
   function cerrarTodas() { todas.hidden = true; document.documentElement.style.overflow = ''; }
   document.getElementById('todasCerrar').addEventListener('click', cerrarTodas);
   document.getElementById('todasReservar').addEventListener('click', e => { e.preventDefault(); cerrarTodas(); document.querySelector('.sesiones__precios').scrollIntoView({ behavior: 'smooth' }); });
