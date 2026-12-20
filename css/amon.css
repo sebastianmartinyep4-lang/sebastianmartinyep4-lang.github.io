@@ -224,14 +224,12 @@ body.tema-marca { --amarillo: #10261A; background-color: #FEC601; color: var(--t
 .logro--ekos .logro__texto { font-size: 15px; line-height: 1.5; }
 .logro--ekos .logro__link { font-weight: 800; color: var(--amarillo); }
 @media (any-hover: hover) { .logro--ekos:hover { box-shadow: 0 0 34px rgba(254,198,1,.45); } }
-.logros__grilla > .logro:nth-last-child(-n+2) { grid-column: span 2; }
 .logros__pie { margin-top: 16px; font-size: 14px; color: rgba(251,246,211,.75); }
 .logros__pie a { color: var(--amarillo); font-weight: 800; }
 @media (max-width: 800px) {
   .logros__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .logro { padding: 16px; }
   .logro--ekos { grid-row: auto; }
-  .logros__grilla > .logro:nth-last-child(-n+2) { grid-column: auto; }
 }
 .tema-marca .marcas { border-top-color: rgba(16,38,26,.25); }
 .tema-marca .marcas__ayuda { color: rgba(16,38,26,.75); }
