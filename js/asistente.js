@@ -208,12 +208,12 @@
     bot('¿Qué tipo de evento es?');
     const social = t => () => {
       const corto4 = t === 'Celebración'; datos.plan = corto4 ? `${t} (evento corto, 4 horas)` : `${t} (evento completo, unas 7 horas)`; datos.precio = corto4 ? 320 : 520; datos.desde = corto4; datos.tipo = 'evento';
-      bot('Los eventos sociales empiezan <strong>desde $320</strong>: 4 horas de cobertura y unas 150 fotos editadas en galería digital. El <strong>evento completo</strong> (unas 7 horas con asistente, unas 350 fotos) es $520 y es el que te recomiendo para bodas y XV años. Cada hora extra suma $70. La pre sesión de boda o XV años cuesta $200; con el evento completo, el paquete queda en $650. Entrega en 3 a 6 días.');
+      bot('Los eventos sociales empiezan <strong>desde $320</strong>: 4 horas de cobertura y hasta 100 fotos editadas en galería digital. El <strong>evento completo</strong> (unas 7 horas con asistente, hasta 180 fotos) es $520 y es el que te recomiendo para bodas y XV años. Cada hora extra suma $70. La pre sesión de boda o XV años cuesta $200; con el evento completo, el paquete queda en $650. Entrega en 3 a 6 días.');
       setTimeout(extras, 350);
     };
     const corto = t => () => {
       datos.plan = `${t} (2 horas)`; datos.precio = 120; datos.desde = true; datos.tipo = 'evento';
-      bot('Las coberturas cortas son <strong>desde $120</strong> por hasta 2 horas (unas 40 fotos); cada hora extra $70. Es solo para deportes, certámenes y empresas, no para bodas ni XV años.');
+      bot('Las coberturas cortas son <strong>desde $120</strong> por hasta 2 horas (hasta 40 fotos); cada hora extra $70. Es solo para deportes, certámenes y empresas, no para bodas ni XV años.');
       detalle();
     };
     opciones([
