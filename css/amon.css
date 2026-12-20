@@ -260,3 +260,25 @@ body.tema-marca { --amarillo: #10261A; background-color: #FEC601; color: var(--t
 .cotizar__form .cotizar__enviar { --c: var(--f); }
 .tema-marca .cotizar__form { --f: #FEC601; border-color: var(--tinta); box-shadow: 8px 8px 0 rgba(16,38,26,.35); }
 .tema-eventos .cotizar__enviar { background: #1E0702; }
+
+/* Ajustes para celular (revisión 2026-12-20): textos que se montaban, contador partido y huecos en el carrusel */
+.sesiones__pre, .plan__nombre, .campo span, .logro--ekos .logro__pre { line-height: 1.35; }
+.galeria { align-items: center; }
+.galeria__cuenta { white-space: nowrap; }
+.galeria__controles { flex-wrap: wrap; row-gap: 10px; }
+.galeria__controles .mas { margin-top: 0; }
+@media (max-width: 800px) {
+  .galeria__foto { height: min(clamp(260px, 58vh, 520px), calc(84vw / (var(--r, 2 / 3)))); }
+  .galeria__controles { gap: 10px; }
+  .galeria__controles .mas { flex: 1 1 auto; padding: 12px 14px; font-size: 11px; letter-spacing: .12em; }
+  .plan--pro { box-shadow: 5px 5px 0 var(--amarillo); }
+  .portada__frase { font-size: clamp(28px, 8vw, 40px); }
+  .sesiones__titulo { font-size: clamp(28px, 8.5vw, 40px); }
+  .plan__precio { font-size: 40px; }
+  .barra { padding: 10px 14px; }
+}
+@media (max-width: 380px) {
+  .opcion { padding-left: 16px; }
+  .opcion__nombre { font-size: 12px; letter-spacing: .12em; }
+  .etiqueta { font-size: 11px; padding: 8px 10px; }
+}
