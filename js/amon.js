@@ -111,4 +111,21 @@
     visorVideo.addEventListener('click', e => { if (e.target === visorVideo) cerrarVideo(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !visorVideo.hidden) cerrarVideo(); });
   }
+
+  // Bastidor en 3D: gira siguiendo el dedo o el mouse
+  const bastidor = document.querySelector('.bastidor__escena');
+  if (bastidor) {
+    const caja = bastidor.querySelector('.bastidor__caja');
+    let volver;
+    const mover = (x, y) => {
+      const r = bastidor.getBoundingClientRect();
+      const nx = (x - r.left) / r.width - .5, ny = (y - r.top) / r.height - .5;
+      bastidor.parentElement.classList.add('bastidor--manual');
+      caja.style.transform = `rotateX(${(-ny * 30).toFixed(1)}deg) rotateY(${(nx * 80).toFixed(1)}deg)`;
+      clearTimeout(volver);
+      volver = setTimeout(() => { bastidor.parentElement.classList.remove('bastidor--manual'); caja.style.transform = ''; }, 2500);
+    };
+    bastidor.addEventListener('pointermove', e => mover(e.clientX, e.clientY));
+    bastidor.addEventListener('pointerdown', e => mover(e.clientX, e.clientY));
+  }
 })();
