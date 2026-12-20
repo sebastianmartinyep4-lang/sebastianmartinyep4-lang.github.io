@@ -93,4 +93,22 @@
       else location.href = href;
     }, 420);
   }));
+
+  // Marcas: al tocar un logo se abre su video en grande
+  const visorVideo = document.getElementById('visorVideo');
+  if (visorVideo) {
+    const tag = document.getElementById('visorVideoTag');
+    const cerrarVideo = () => { tag.pause(); tag.removeAttribute('src'); tag.load(); visorVideo.hidden = true; };
+    document.querySelectorAll('.marca[data-video]').forEach(m => m.addEventListener('click', () => {
+      tag.poster = m.dataset.poster || '';
+      tag.src = m.dataset.video;
+      document.getElementById('visorVideoTitulo').textContent = m.dataset.titulo || '';
+      visorVideo.hidden = false;
+      tag.play().catch(() => {});
+      document.getElementById('visorVideoCerrar').focus();
+    }));
+    document.getElementById('visorVideoCerrar').addEventListener('click', cerrarVideo);
+    visorVideo.addEventListener('click', e => { if (e.target === visorVideo) cerrarVideo(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !visorVideo.hidden) cerrarVideo(); });
+  }
 })();

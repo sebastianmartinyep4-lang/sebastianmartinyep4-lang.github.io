@@ -60,3 +60,9 @@ html.entrada-abierta body > :not(.entrada) { visibility: hidden; }
   .servicios__lista .servicio { grid-column: span 2; }
   .servicios__lista .servicio:nth-child(n+4) { grid-column: span 3; }
 }
+
+/* Glow border (pedido de AMON, 2026-12-20): botón oscuro y solo el filo brilla en amarillo o verde de la paleta */
+@keyframes brillo { 0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 0 10px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 8px color-mix(in srgb, var(--c) 14%, transparent); }
+  50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 20px color-mix(in srgb, var(--c) 70%, transparent), inset 0 0 12px color-mix(in srgb, var(--c) 22%, transparent); } }
+.opcion { background: #0A1C12; animation: brillo 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .opcion { animation: none; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent); } }

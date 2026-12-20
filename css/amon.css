@@ -126,3 +126,35 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   .videos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .video { scroll-snap-align: start; }
 }
+
+/* Marcas con las que he trabajado: logos que abren su video */
+.marcas { margin-top: 8px; padding-top: 36px; border-top: 1px solid rgba(251,246,211,.18); }
+.marcas__titulo { font: 800 clamp(24px, 3vw, 34px)/1.1 var(--serif); margin: 0 0 6px; }
+.marcas__ayuda { margin: 0 0 20px; font: 400 15px/1.4 var(--texto); color: rgba(251,246,211,.75); }
+.marcas__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.marca { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 18px; background: var(--crema); border: 0; border-radius: 6px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.marca img { max-width: 80%; max-height: 70%; object-fit: contain; }
+.marca__ver { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 10px; border-radius: 999px; background: var(--tinta); color: var(--crema); font: 800 10px/1 var(--texto); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.marca--sin-video { cursor: default; }
+.marca:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+@media (any-hover: hover) { button.marca:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--amarillo); } }
+.visor__video { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.visor__video video { max-width: min(100%, 460px); max-height: 82svh; aspect-ratio: 9 / 16; border-radius: 6px; background: #000; }
+.visor__video figcaption { font: 600 15px/1.3 var(--texto); color: var(--crema); }
+@media (max-width: 800px) {
+  .marcas__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .marca__ver { font-size: 9px; }
+}
+
+/* Glow border (pedido de AMON, 2026-12-20): botón oscuro y solo el filo brilla en amarillo o verde de la paleta */
+@keyframes brillo { 0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 0 10px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 8px color-mix(in srgb, var(--c) 14%, transparent); }
+  50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 20px color-mix(in srgb, var(--c) 70%, transparent), inset 0 0 12px color-mix(in srgb, var(--c) 22%, transparent); } }
+.opcion { background: #0A1C12; animation: brillo 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .opcion { animation: none; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent); } }
+.mas, .plan__cta { --c: #FEC601; background: #0A1C12; border: 1.5px solid var(--c); color: var(--c); animation: brillo 3.2s ease-in-out infinite; }
+@media (any-hover: hover) { .mas:hover, .plan__cta:hover { background: var(--c); color: var(--tinta); } }
+@media (prefers-reduced-motion: reduce) { .mas, .plan__cta { animation: none; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent); } }
+.marcas__lista li { display: flex; }
+.marca { overflow: hidden; }
+.marca img { width: auto; height: auto; max-width: 70%; max-height: 96px; margin-bottom: 18px; }
+@media (max-width: 800px) { .marca img { max-height: 64px; margin-bottom: 22px; } }

@@ -46,7 +46,7 @@
             <span class="opcion__nombre">Sesiones de fotos</span>
             <span class="etiqueta">Desde $60</span>
           </a>
-          <a class="opcion" href="#video" style="--c: #AA390D; --tx: #FBF6D3">
+          <a class="opcion" href="#video" style="--c: #8FA36B">
             <span class="opcion__nombre">Video publicitario</span>
             <span class="etiqueta">Desde $180</span>
           </a>
@@ -109,11 +109,6 @@
         <p class="sesiones__pre">Con mi imagen, en mi TikTok e Instagram</p>
         <h2 class="sesiones__titulo" id="videoTitulo">Video publicitario</h2>
         <p class="sesiones__lead">Hago publicidad para tu negocio como AMON: el video sale en mis redes, frente a mi comunidad.</p>
-        <div class="videos">
-          <figure class="video"><video src="./assets/video/cnt.mp4" poster="./assets/video/cnt-portada.jpg" controls playsinline preload="none" title="Lanzamiento 5G de CNT en Riobamba"></video><figcaption>Lanzamiento 5G de <strong>CNT</strong></figcaption></figure>
-          <figure class="video"><video src="./assets/video/security-data.mp4" poster="./assets/video/security-data-portada.jpg" controls playsinline preload="none" title="Reel para Security Data"></video><figcaption>Reel para <strong>Security Data</strong></figcaption></figure>
-          <figure class="video"><video src="./assets/video/alitas.mp4" poster="./assets/video/alitas-portada.jpg" controls playsinline preload="none" title="Reel con Alitas Legendarias"></video><figcaption>Reel con <strong>Alitas Legendarias</strong></figcaption></figure>
-        </div>
       </div>
       <div class="sesiones__precios">
         <div class="planes">
@@ -153,6 +148,18 @@
         </div>
         <p class="nota">Entrega en 2 a 3 días. Reservas con el 50 %; el otro 50 % antes de la entrega. Precios finales, no se suma IVA.</p>
       </div>
+
+      <!-- Marcas con las que AMON ha trabajado (2026-12-20): al tocar un logo se abre su video -->
+      <div class="marcas" aria-labelledby="marcasTitulo">
+        <h3 class="marcas__titulo" id="marcasTitulo">Marcas con las que he trabajado</h3>
+        <p class="marcas__ayuda">Toca un logo para ver el video que hicimos.</p>
+        <ul class="marcas__lista">
+          <li><button class="marca" type="button" data-video="./assets/video/cnt.mp4" data-poster="./assets/video/cnt-portada.jpg" data-titulo="Lanzamiento 5G de CNT"><img src="./assets/img/clientes/cnt.png" alt="CNT"><span class="marca__ver">▶ Ver video</span></button></li>
+          <li><button class="marca" type="button" data-video="./assets/video/security-data.mp4" data-poster="./assets/video/security-data-portada.jpg" data-titulo="Reel para Security Data"><img src="./assets/img/clientes/security-data.png" alt="Security Data"><span class="marca__ver">▶ Ver video</span></button></li>
+          <li><button class="marca" type="button" data-video="./assets/video/alitas.mp4" data-poster="./assets/video/alitas-portada.jpg" data-titulo="Reel con Alitas Legendarias"><img src="./assets/img/clientes/alitas-legendarias.png" alt="Alitas Legendarias"><span class="marca__ver">▶ Ver video</span></button></li>
+          <li><div class="marca marca--sin-video"><img src="./assets/img/clientes/bogati.png" alt="Bogati"></div></li>
+        </ul>
+      </div>
     </section>
   </main>
 
@@ -176,6 +183,12 @@
     <img id="visorImg" alt="">
   </div>
 
+
+  <!-- Visor de video de las marcas -->
+  <div class="visor visor--video" id="visorVideo" role="dialog" aria-modal="true" aria-label="Video de la marca" hidden>
+    <button class="visor__cerrar" id="visorVideoCerrar" type="button" aria-label="Cerrar">×</button>
+    <figure class="visor__video"><video id="visorVideoTag" controls playsinline></video><figcaption id="visorVideoTitulo"></figcaption></figure>
+  </div>
   <script src="./js/amon.js"></script>
 </body>
 </html>
