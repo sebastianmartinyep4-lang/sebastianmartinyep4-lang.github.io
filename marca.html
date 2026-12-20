@@ -102,9 +102,11 @@
           </article>
           <article class="plan">
             <h3 class="plan__nombre">Diseño de menú</h3>
-            <p class="plan__precio">$180</p>
+            <p class="plan__precio"><small>desde</small> $180</p>
             <ul class="plan__lista">
               <li>Sesión de fotos de tus platos + diseño</li>
+              <li>Hasta 6 platos: $180</li>
+              <li>De 7 a 12 platos: $250</li>
               <li>Solo el diseño, con tus fotos: $70</li>
             </ul>
             <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20dise%C3%B1o%20de%20men%C3%BA" target="_blank" rel="noopener">Lo quiero</a>
@@ -131,6 +133,17 @@
         </div>
         <p class="nota">Reservas con el 50 %; el otro 50 % antes de la entrega. Precios finales, no se suma IVA. Fuera de Riobamba, el transporte y los viáticos se cubren aparte.</p>
       </div>
+      <!-- Marcas con las que AMON ha trabajado (2026-12-20): al tocar un logo se abre su video -->
+      <div class="marcas" id="marcas" aria-labelledby="marcasTitulo">
+        <h3 class="marcas__titulo" id="marcasTitulo">Marcas con las que he trabajado</h3>
+        <p class="marcas__ayuda">Toca un logo para ver el video que hicimos juntos.</p>
+        <ul class="marcas__lista">
+          <li><button class="marca" type="button" data-video="./assets/video/cnt.mp4" data-poster="./assets/video/cnt-portada.jpg" data-titulo="Lanzamiento 5G de CNT"><img src="./assets/img/clientes/cnt.png" alt="CNT"><span class="marca__ver">▶ Ver video</span></button></li>
+          <li><button class="marca" type="button" data-video="./assets/video/security-data.mp4" data-poster="./assets/video/security-data-portada.jpg" data-titulo="Reel para Security Data"><img src="./assets/img/clientes/security-data.png" alt="Security Data"><span class="marca__ver">▶ Ver video</span></button></li>
+          <li><button class="marca" type="button" data-video="./assets/video/alitas.mp4" data-poster="./assets/video/alitas-portada.jpg" data-titulo="Reel con Alitas Legendarias"><img src="./assets/img/clientes/alitas-legendarias.png" alt="Alitas Legendarias"><span class="marca__ver">▶ Ver video</span></button></li>
+          <li><div class="marca marca--sin-video"><img src="./assets/img/clientes/bogati.png" alt="Bogati"></div></li>
+        </ul>
+      </div>
     </section>
 
   </main>
@@ -155,6 +168,11 @@
     <img id="visorImg" alt="">
   </div>
 
+  <!-- Visor de video de las marcas -->
+  <div class="visor visor--video" id="visorVideo" role="dialog" aria-modal="true" aria-label="Video de la marca" hidden>
+    <button class="visor__cerrar" id="visorVideoCerrar" type="button" aria-label="Cerrar">×</button>
+    <figure class="visor__video"><video id="visorVideoTag" controls playsinline></video><figcaption id="visorVideoTitulo"></figcaption></figure>
+  </div>
   <script src="./js/amon.js"></script>
 </body>
 </html>

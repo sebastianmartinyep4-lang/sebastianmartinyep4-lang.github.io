@@ -21,9 +21,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/estilo.css">
   <link rel="stylesheet" href="./css/entrada.css">
-  <script>// Pantalla de entrada: sale SIEMPRE que se abre el sitio (pedido de AMON). Solo se salta con un enlace a una sección (#...) o con ?directo.
-    (function () { var r = document.documentElement, q = location.search;
-      var saltar = !q.includes('entrada') && (location.hash.length > 1 || q.includes('directo'));
+  <script>// Pantalla de entrada: sale SIEMPRE que se abre el sitio (pedido de AMON). El portafolio viejo de debajo ya no se muestra:
+    // los enlaces viejos a secciones (#...) llevan a la página nueva que corresponde. Solo ?directo muestra la página antigua.
+    (function () { var r = document.documentElement, q = location.search, h = location.hash.slice(1);
+      var nuevas = { 'para-marcas': './marca.html', 'marca': './marca.html', 'videos-marcas': './amon.html#video', 'videos': './amon.html#video',
+        'sesiones': './amon.html#sesiones', 'servicios': './amon.html', 'sobre-mi': './amon.html#logros', 'autoridad': './amon.html#logros',
+        'fotografia': './eventos.html', 'eventos': './eventos.html', 'trabajo': './amon.html#sesiones' };
+      if (h && nuevas[h] && !q.includes('directo')) { location.replace(nuevas[h]); return; }
+      var saltar = q.includes('directo') && !q.includes('entrada');
       r.classList.add(saltar ? 'sin-entrada' : 'entrada-abierta');
       // Al volver con el botón "atrás" el navegador restaura la página sin la entrada: se recarga para que vuelva a salir
       window.addEventListener('pageshow', function (e) { if (e.persisted && !saltar) location.reload(); }); })();</script>
@@ -289,8 +294,9 @@
               <li>Bodas, XV años, baby showers y celebraciones</li>
               <li><strong>Evento social:</strong> 4 horas, unas 150 fotos editadas: $320</li>
               <li><strong>Evento completo:</strong> 6 horas, unas 300 fotos editadas: $480</li>
-              <li>Cada hora extra: $45</li>
+              <li>Cada hora extra: $70</li>
               <li>Fotos editadas en galería digital</li>
+              <li><strong>Pre sesión</strong> de boda o XV años: $200 ($150 si contratas el evento)</li>
               <li><strong>Suma:</strong> ampliación de 30 × 45 cm con bastidor +$45 · cajita con 20 fotos impresas +$30</li>
               <li><strong>¿Con video?</strong> Se cotiza aparte</li>
             </ul>
@@ -300,9 +306,9 @@
             <h4 class="plan__nombre">Coberturas cortas</h4>
             <p class="plan__precio"><small>desde</small> $120</p>
             <ul class="plan__lista">
-              <li>Eventos deportivos, certámenes y eventos de empresa</li>
+              <li>Solo eventos deportivos, certámenes y de empresa (no bodas ni XV años)</li>
               <li>Hasta 2 horas, unas 40 fotos editadas</li>
-              <li>Cada hora extra: $45</li>
+              <li>Cada hora extra: $70</li>
             </ul>
             <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20una%20cobertura%20de%20fotos" target="_blank" rel="noopener">Cotizar</a>
           </article>
@@ -339,14 +345,14 @@
             <h4 class="plan__nombre">Pro</h4>
             <p class="plan__precio">$200</p>
             <ul class="plan__lista">
-              <li>12 fotos editadas en alta calidad</li>
+              <li>15 fotos editadas en alta calidad</li>
               <li>Entrega en galería digital</li>
               <li>1 ampliación de 30 × 45 cm con su bastidor</li>
             </ul>
             <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20Pro%20de%20%24200" target="_blank" rel="noopener">La quiero</a>
           </article>
         </div>
-        <p class="ficha__entrega"><strong>Extras:</strong> foto digital extra $8 c/u · fotos impresas $2 c/u o 10 por $15. · <a href="./amon.html#sesiones">Ver más retratos →</a></p>
+        <p class="ficha__entrega"><strong>Extras:</strong> foto digital extra $10 c/u · ampliación de 30 × 45 cm con bastidor $45 · fotos impresas $2 c/u o 10 por $15. · <a href="./amon.html#sesiones">Ver más retratos →</a></p>
         <p class="ficha__entrega"><strong>Entrega en 2 a 3 días</strong> · Reservas con el 50 %; el otro 50 % antes de la entrega.</p>
         <p class="ficha__nota">Grupos de más de 4 personas: $10 extra por persona. Precios finales, no se suma IVA. Fuera de Riobamba, el transporte y los viáticos (alimentación y hospedaje si hace falta) se cubren aparte.</p>
       </div>
@@ -401,9 +407,10 @@
           </article>
           <article class="plan">
             <h4 class="plan__nombre">Diseño de menú</h4>
-            <p class="plan__precio">$180</p>
+            <p class="plan__precio"><small>desde</small> $180</p>
             <ul class="plan__lista">
               <li>Sesión de fotos de tus platos + diseño del menú</li>
+              <li>Hasta 6 platos: $180 · de 7 a 12: $250</li>
               <li>Solo el diseño, con tus fotos: $70</li>
             </ul>
             <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20dise%C3%B1o%20de%20men%C3%BA" target="_blank" rel="noopener">Lo quiero</a>

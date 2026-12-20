@@ -232,3 +232,6 @@ body.tema-marca { --amarillo: #10261A; background-color: #FEC601; color: var(--t
   .logro--ekos { grid-row: auto; }
   .logros__grilla > .logro:nth-last-child(-n+2) { grid-column: auto; }
 }
+.tema-marca .marcas { border-top-color: rgba(16,38,26,.25); }
+.tema-marca .marcas__ayuda { color: rgba(16,38,26,.75); }
+.tema-marca .marca { box-shadow: 0 0 0 1.5px var(--tinta); }

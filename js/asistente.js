@@ -119,7 +119,7 @@
   // - Sesiones y alimentos: margen bajo, no hay descuento; se ofrece un plan más chico o pagar en 2 partes.
   const PLANES = {
     videos: [['Video con mi imagen', 180], ['Pack 3 videos', 450]],
-    sesion: [['Mini (3 fotos)', 60], ['Básico (8 fotos)', 100], ['Pro (12 fotos + ampliación de 30 × 45 cm con bastidor)', 200]]
+    sesion: [['Mini (3 fotos)', 60], ['Básico (8 fotos)', 100], ['Pro (15 fotos + ampliación de 30 × 45 cm con bastidor)', 200]]
   };
   const precioMenu = n => n <= 6 ? 110 : n <= 12 ? 170 : 170 + (n - 12) * 12;
 
@@ -151,7 +151,7 @@
     opciones([
       ['Mini · 3 fotos · $60', () => { datos.plan = 'Mini (3 fotos)'; datos.precio = 60; personas(); }],
       ['Básico · 8 fotos · $100', () => { datos.plan = 'Básico (8 fotos)'; datos.precio = 100; personas(); }],
-      ['Pro · 12 fotos + ampliación · $200', () => { datos.plan = 'Pro (12 fotos + ampliación de 30 × 45 cm con bastidor)'; datos.precio = 200; personas(); }]
+      ['Pro · 15 fotos + ampliación · $200', () => { datos.plan = 'Pro (15 fotos + ampliación de 30 × 45 cm con bastidor)'; datos.precio = 200; personas(); }]
     ]);
   }
   function personas() {
@@ -208,12 +208,12 @@
     bot('¿Qué tipo de evento es?');
     const social = t => () => {
       datos.plan = `${t} (paquete básico)`; datos.precio = 320; datos.desde = true; datos.tipo = 'evento';
-      bot('Los eventos sociales empiezan <strong>desde $320</strong>: 4 horas de cobertura y unas 150 fotos editadas en galería digital. El evento completo (6 horas, unas 300 fotos) es $480. Cada hora extra suma $45. Entrega en 3 a 6 días.');
+      bot('Los eventos sociales empiezan <strong>desde $320</strong>: 4 horas de cobertura y unas 150 fotos editadas en galería digital. El evento completo (6 horas, unas 300 fotos) es $480. Cada hora extra suma $70. La pre sesión de boda o XV años cuesta $200, o $150 si contratas el evento. Entrega en 3 a 6 días.');
       setTimeout(extras, 350);
     };
     const corto = t => () => {
       datos.plan = `${t} (2 horas)`; datos.precio = 120; datos.desde = true; datos.tipo = 'evento';
-      bot('Las coberturas cortas son <strong>desde $120</strong> por hasta 2 horas (unas 40 fotos); cada hora extra $45.');
+      bot('Las coberturas cortas son <strong>desde $120</strong> por hasta 2 horas (unas 40 fotos); cada hora extra $70. Es solo para deportes, certámenes y empresas, no para bodas ni XV años.');
       detalle();
     };
     opciones([
