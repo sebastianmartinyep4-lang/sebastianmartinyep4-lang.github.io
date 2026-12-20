@@ -13,7 +13,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 
 /* Barra */
 .barra { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: linear-gradient(180deg, rgba(17,48,31,.9), rgba(17,48,31,0)); }
-.barra__logo img { width: 58px; filter: drop-shadow(0 2px 8px rgba(0,0,0,.4)); }
+.barra__logo { font: 800 20px/1 var(--serif); letter-spacing: .14em; color: var(--amarillo); }
+.tema-marca .barra__logo { color: var(--tinta); }
 .barra__link { font: 800 11px/1 var(--texto); letter-spacing: .18em; text-transform: uppercase; padding: 10px 14px; border: 1.5px solid rgba(251,246,211,.5); border-radius: 999px; }
 @media (any-hover: hover) { .barra__link:hover { background: var(--crema); color: var(--tinta); } }
 

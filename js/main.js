@@ -1,4 +1,4 @@
-// Portafolio EL AMON · prueba v1
+// Portafolio AMON · prueba v1
 // Las animaciones salen siempre (muchas PC con Windows tienen "efectos de animación" apagado y se perdía todo).
 // Con "reducir movimiento" activo solo se frena el giro automático de la espiral. ?quieto apaga todo (para pruebas).
 const reducir = location.search.includes('quieto');
@@ -229,7 +229,7 @@ function armarGaleria(categorias) {
           <span class="ig__mas" aria-hidden="true">•••</span>
         </header>
         <div class="ig__media">
-          <img src="${f.media || f.mini}" ${imgSrcset(f)} loading="lazy" decoding="async" alt="Foto de ${cat} por EL AMON" width="${f.ancho}" height="${f.alto}" draggable="false">
+          <img src="${f.media || f.mini}" ${imgSrcset(f)} loading="lazy" decoding="async" alt="Foto de ${cat} por AMON" width="${f.ancho}" height="${f.alto}" draggable="false">
           <span class="ig__corazon" aria-hidden="true">${ICONOS.corazon}</span>
         </div>
         <div class="ig__acciones">
@@ -238,7 +238,7 @@ function armarGaleria(categorias) {
           <span class="ig__icono" aria-hidden="true">${ICONOS.enviar}</span>
           <span class="ig__icono ig__guardar" aria-hidden="true">${ICONOS.guardar}</span>
         </div>
-        <figcaption class="ig__texto"><strong>amoon.ec</strong> ${cat} por EL AMON 📸 <span class="ig__tags">#${etiqueta} #Riobamba #ElAmon</span></figcaption>`;
+        <figcaption class="ig__texto"><strong>amoon.ec</strong> ${cat} por AMON 📸 <span class="ig__tags">#${etiqueta} #Riobamba #ElAmon</span></figcaption>`;
       const darLike = () => {
         fig.classList.add('ig--like');
         const cor = fig.querySelector('.ig__corazon');

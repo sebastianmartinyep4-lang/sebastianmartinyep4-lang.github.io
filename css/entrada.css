@@ -9,7 +9,7 @@ html:not(.sin-entrada) body > :not(.entrada) { display: none !important; }
 .entrada__puntos { position: absolute; inset: 0; pointer-events: none; }
 .entrada__cabeza, .entrada__opciones, .entrada__pie { position: relative; z-index: 1; }
 .entrada__cabeza { display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4svh, 14px); text-align: center; }
-.entrada__logo { width: clamp(70px, 11svh, 112px); filter: drop-shadow(0 4px 14px rgba(0,0,0,.45)); animation: entrada-sube .7s ease both; }
+.entrada__logo { margin: 0; font: 800 clamp(30px, 5svh, 46px)/1 'Fraunces', Georgia, serif; letter-spacing: .14em; padding-left: .14em; color: #FEC601; text-shadow: 0 0 18px rgba(254,198,1,.35); animation: entrada-sube .7s ease both; }
 .entrada__pregunta { font: 800 clamp(26px, 4.4vw, 52px)/1 'Fraunces', Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 72; letter-spacing: -.01em; animation: entrada-sube .7s .08s ease both; }
 .entrada__pregunta em { color: #FEC601; }
 .entrada__ayuda { font: 600 clamp(13px, 1.4vw, 16px)/1.3 var(--texto); opacity: .75; animation: entrada-sube .7s .14s ease both; }
@@ -47,7 +47,7 @@ html:not(.sin-entrada) body > :not(.entrada) { display: none !important; }
 @media (max-width: 760px) {
   .entrada { justify-content: center; gap: 28px; padding: 24px 28px; overflow-y: auto; }
   .entrada__ayuda, .entrada__pie { display: none; }
-  .entrada__logo { width: 56px; }
+  .entrada__logo { font-size: 28px; }
   .entrada__pregunta { font-size: 24px; }
   .entrada__opciones { grid-template-columns: 1fr; gap: 10px; width: min(260px, 100%); }
   .opcion { height: 44px; }
