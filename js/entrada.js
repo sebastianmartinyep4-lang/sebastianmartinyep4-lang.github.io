@@ -110,16 +110,11 @@
     marca: () => { location.href = './marca.html'; },
   };
 
+  // La entrada NO se quita antes de ir a la página nueva: si se quitara, por un momento
+  // se vería el portafolio viejo que está debajo (lo que AMON vio y pidió corregir).
   function cerrar(destino) {
-    entrada.classList.add('entrada--sale');
-    raiz.classList.remove('entrada-abierta');
-    const fin = () => {
-      vivo = false;
-      window.removeEventListener('resize', medir);
-      entrada.remove();
-      (destinos[destino] || destinos.amon)();
-    };
-    if (quieto) fin(); else setTimeout(fin, 480);
+    const ir = () => (destinos[destino] || destinos.amon)();
+    if (quieto) ir(); else setTimeout(ir, 380); // tiempo para que se vea el relleno líquido
   }
 
   // El botón se llena de líquido (.opcion--llena) mientras la pantalla se va
