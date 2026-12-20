@@ -118,8 +118,8 @@
   // - Videos: margen alto, se permite 5 % por pago completo por adelantado.
   // - Sesiones y alimentos: margen bajo, no hay descuento; se ofrece un plan más chico o pagar en 2 partes.
   const PLANES = {
-    videos: [['Video suelto', 140], ['Pack 3 videos', 340]],
-    sesion: [['Básica (12 fotos)', 100], ['Estándar (20 fotos + A4 con bastidor)', 155], ['Plus (40 fotos + A4 + cajita con 20 fotos)', 230]]
+    videos: [['Video suelto', 150], ['Pack 3 videos', 340]],
+    sesion: [['Básico (8 fotos)', 100], ['Pro (12 fotos + ampliación con bastidor)', 180]]
   };
   const precioMenu = n => n <= 6 ? 110 : n <= 12 ? 170 : 170 + (n - 12) * 12;
 
@@ -127,7 +127,7 @@
     datos.servicio = 'Videos para marcas'; datos.tipo = 'videos'; datos.descuento = true;
     bot('Los videos salen en mi TikTok e Instagram, con mención a tu negocio y un carrusel de fotos. ¿Qué plan te interesa?');
     opciones([
-      ['1 video · $140', () => { datos.plan = 'Video suelto'; datos.precio = 140; negocio(); }],
+      ['1 video · $150', () => { datos.plan = 'Video suelto'; datos.precio = 150; negocio(); }],
       ['3 videos · $340', () => { datos.plan = 'Pack 3 videos'; datos.precio = 340; negocio(); }],
       ['Embajador · plan mensual', () => { datos.plan = 'Embajador (plan mensual)'; bot('El plan Embajador lo armo a la medida de tu marca. Te paso la propuesta por WhatsApp.'); negocio(); }],
       ['No sé, ayúdame a elegir', () => {
@@ -149,9 +149,8 @@
     datos.servicio = 'Sesión de fotos'; datos.tipo = 'sesion';
     bot('Puede ser personal, en pareja o de marca personal, con cambio de ropa incluido. ¿Qué paquete te interesa?');
     opciones([
-      ['Básica · 12 fotos · $100', () => { datos.plan = 'Básica (12 fotos)'; datos.precio = 100; personas(); }],
-      ['Estándar · 20 fotos + cuadro A4 · $155', () => { datos.plan = 'Estándar (20 fotos + A4 con bastidor)'; datos.precio = 155; personas(); }],
-      ['Plus · 40 fotos + cuadro + cajita · $230', () => { datos.plan = 'Plus (40 fotos + A4 + cajita con 20 fotos)'; datos.precio = 230; personas(); }]
+      ['Básico · 8 fotos · $100', () => { datos.plan = 'Básico (8 fotos)'; datos.precio = 100; personas(); }],
+      ['Pro · 12 fotos + ampliación · $180', () => { datos.plan = 'Pro (12 fotos + ampliación con bastidor)'; datos.precio = 180; personas(); }]
     ]);
   }
   function personas() {
@@ -340,7 +339,7 @@
     if (i > 0) lista.push([`Bajar a ${planes[i - 1][0]} · $${planes[i - 1][1]}`, () => { [datos.plan, datos.precio] = planes[i - 1]; bot('Listo, cambiamos el plan.'); resumen(); }]);
     if (datos.descuento) lista.push(['Pagar todo por adelantado (−5 %)', () => { datos.pronto = true; bot('Si pagas todo por adelantado, te dejo un <strong>5 % menos</strong>.'); resumen(); }]);
     else bot('Recuerda que reservas solo con el <strong>50 %</strong> y el otro 50 % lo pagas antes de la entrega.');
-    if (datos.tipo === 'videos' && datos.plan === 'Video suelto') lista.push(['Ver el pack de 3', () => { bot('Con el pack de 3, cada video te sale en <strong>$113</strong> en lugar de $140.'); [datos.plan, datos.precio] = PLANES.videos[1]; resumen(); }]);
+    if (datos.tipo === 'videos' && datos.plan === 'Video suelto') lista.push(['Ver el pack de 3', () => { bot('Con el pack de 3, cada video te sale en <strong>$113</strong> en lugar de $150.'); [datos.plan, datos.precio] = PLANES.videos[1]; resumen(); }]);
     lista.push(['Tengo un presupuesto', presupuesto]);
     lista.push(['Mejor lo dejo así', () => { bot('Perfecto.'); resumen(); }]);
     opciones(lista);

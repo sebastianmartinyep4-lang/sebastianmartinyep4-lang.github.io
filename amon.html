@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMON · Sesiones de fotos y video publicitario en Riobamba</title>
+  <meta name="description" content="Sesiones de fotos con AMON desde $100 y video publicitario para tu marca en mis redes desde $150. Riobamba, Ecuador.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebastianmartinyep4-lang.github.io/amon.html">
+  <meta property="og:title" content="AMON · Sesiones de fotos y video publicitario">
+  <meta property="og:description" content="Sesiones de fotos desde $100 y video publicitario desde $150. Riobamba, Ecuador.">
+  <meta property="og:image" content="https://sebastianmartinyep4-lang.github.io/assets/img/og-portada.jpg">
+  <meta property="og:locale" content="es_EC">
+  <link rel="icon" href="./assets/marca/logo-revista-verde.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/amon.css">
+</head>
+<body>
+  <!-- PÁGINA AMON (2026-12-20): se llega desde la opción AMON de la pantalla de entrada.
+       Sesiones de fotos (Básico / Pro) y video publicitario con la imagen de AMON. -->
+  <header class="barra">
+    <a class="barra__logo" href="./?directo" aria-label="Ir al portafolio completo"><img src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW"></a>
+    <a class="barra__link" href="./?directo">Ver todo el portafolio</a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <img class="portada__foto" id="fotoAmon" alt="Sebastián Yépez, AMON" fetchpriority="high">
+      <script>
+        // Tu foto cambia en cada visita (sin repetir la anterior). Para agregar más, súbelas a assets/img/sobre-mi y súmalas aquí.
+        (function () {
+          var fotos = ['amon-camara.jpg', 'amon-frente.jpg', 'amon-roja.jpg', 'amon-bn.jpg'], antes = null, i;
+          try { antes = localStorage.getItem('amonFoto'); } catch (e) {}
+          do { i = Math.floor(Math.random() * fotos.length); } while (fotos.length > 1 && fotos[i] === antes);
+          try { localStorage.setItem('amonFoto', fotos[i]); } catch (e) {}
+          document.getElementById('fotoAmon').src = './assets/img/sobre-mi/' + fotos[i];
+        })();
+      </script>
+      <div class="portada__texto">
+        <p class="portada__pre">Tlgo. Sebastián Yépez · AMON</p>
+        <h1 class="portada__frase">Atrévete a ser <em>tú mismo</em> frente a la cámara.</h1>
+        <div class="opciones">
+          <a class="opcion" href="#sesiones" style="--c: #FEC601">
+            <span class="opcion__nombre">Sesiones de fotos</span>
+            <span class="etiqueta">Desde $100</span>
+          </a>
+          <a class="opcion" href="./#videos-marcas" style="--c: #AA390D; --tx: #FBF6D3">
+            <span class="opcion__nombre">Video publicitario</span>
+            <span class="etiqueta">Desde $150</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sesiones" id="sesiones" aria-labelledby="sesionesTitulo">
+      <div class="sesiones__galeria">
+        <p class="sesiones__pre">Retratos · fotos hechas por mí</p>
+        <h2 class="sesiones__titulo" id="sesionesTitulo">Sesiones de fotos</h2>
+        <div class="galeria" id="galeria" aria-roledescription="carrusel" tabindex="0"></div>
+        <div class="galeria__controles">
+          <button class="galeria__boton" id="galeriaAtras" type="button" aria-label="Foto anterior">←</button>
+          <span class="galeria__cuenta" id="galeriaCuenta"></span>
+          <button class="galeria__boton" id="galeriaAdelante" type="button" aria-label="Foto siguiente">→</button>
+          <button class="mas" id="verMas" type="button">Ver más retratos <span id="verMasN"></span></button>
+        </div>
+      </div>
+
+      <div class="sesiones__precios">
+        <div class="planes">
+          <article class="plan">
+            <h3 class="plan__nombre">Básico</h3>
+            <p class="plan__precio">$100 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>8 fotos editadas en alta calidad</li>
+              <li>Entrega en galería digital</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20B%C3%A1sica%20de%20%24100" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan plan--pro">
+            <h3 class="plan__nombre">Pro</h3>
+            <p class="plan__precio">$180 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li>12 fotos editadas en alta calidad</li>
+              <li>Entrega en galería digital</li>
+              <li>1 foto ampliada con su bastidor</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20Pro%20de%20%24180" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+        </div>
+        <p class="extra"><strong>¿Las quieres impresas?</strong> Cada foto impresa cuesta $1 extra.</p>
+        <p class="nota">Reservas con el 50 %; el otro 50 % antes de la entrega. Precios sin IVA. Fuera de Riobamba, el transporte y los viáticos se cubren aparte.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <a href="./?directo">Ver todo el portafolio</a>
+    <p>© 2026 EL AMON · Riobamba, Ecuador</p>
+  </footer>
+
+  <!-- Todas las fotos de retratos y sesiones (lista en assets/retratos.json) -->
+  <div class="todas" id="todas" role="dialog" aria-modal="true" aria-labelledby="todasTitulo" hidden>
+    <div class="todas__barra">
+      <h2 class="todas__titulo" id="todasTitulo">Retratos</h2>
+      <button class="visor__cerrar todas__cerrar" id="todasCerrar" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="todas__grilla" id="todasGrilla"></div>
+    <a class="plan__cta todas__cta" href="#sesiones" id="todasReservar">Quiero mi sesión</a>
+  </div>
+
+  <div class="visor" id="visor" hidden>
+    <button class="visor__cerrar" id="visorCerrar" type="button" aria-label="Cerrar">×</button>
+    <img id="visorImg" alt="">
+  </div>
+
+  <script src="./js/amon.js"></script>
+</body>
+</html>

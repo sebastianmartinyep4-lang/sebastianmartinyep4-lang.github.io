@@ -20,10 +20,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="stylesheet" href="./css/entrada.css">
+  <script>// Pantalla de entrada: no sale con enlace a una sección (#...), con ?directo, ni si ya eligió en esta visita. ?entrada la fuerza.
+    (function () { var r = document.documentElement, q = location.search, visto = false;
+      try { visto = !!sessionStorage.getItem('amonEntrada'); } catch (e) {}
+      var saltar = !q.includes('entrada') && (location.hash.length > 1 || q.includes('directo') || visto);
+      r.classList.add(saltar ? 'sin-entrada' : 'entrada-abierta'); })();</script>
   <script>document.documentElement.classList.add('verde'); // paleta verde (principal desde 2026-12-08)
     if (location.search.includes('animar')) document.documentElement.classList.add('animar'); // fuerza animaciones aunque el equipo pida reducir movimiento</script>
 </head>
 <body>
+  <!-- PANTALLA DE ENTRADA (2026-12-20): el cliente elige qué quiere cotizar. Código en css/entrada.css y js/entrada.js -->
+  <div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entradaPregunta">
+    <canvas class="entrada__puntos" aria-hidden="true"></canvas>
+    <div class="entrada__cabeza">
+      <img class="entrada__logo" src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW">
+      <h2 class="entrada__pregunta" id="entradaPregunta">¿Qué quieres <em>cotizar</em>?</h2>
+      <p class="entrada__ayuda">Elige una opción y te llevo directo a los precios.</p>
+    </div>
+    <ul class="entrada__opciones">
+      <li><button class="opcion" type="button" data-destino="amon" style="--c: #FEC601">
+        <span class="opcion__titulo">AMON</span></button></li>
+      <li><button class="opcion" type="button" data-destino="eventos" style="--c: #AA390D; --tx: #FBF6D3">
+        <span class="opcion__titulo">Eventos sociales</span></button></li>
+      <li><button class="opcion" type="button" data-destino="marca" style="--c: #8FA36B">
+        <span class="opcion__titulo">Soy una marca</span></button></li>
+    </ul>
+    <p class="entrada__pie">Fotógrafo y creador de contenido · Riobamba, Ecuador</p>
+  </div>
   <canvas class="led" id="ledFondo" aria-hidden="true"></canvas>
   <header class="menu">
     <a href="#inicio" class="menu__logo" aria-label="AMON SHOW, ir al inicio"><span class="hero__logo" id="heroLogo"><img src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW"><img class="hero__logo-ojo" src="./assets/marca/logo-revista-ojo-verde.png" alt=""></span></a>
@@ -105,8 +129,9 @@
       <div class="servicios__lista">
         <article class="servicio" data-ficha="sesiones" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--amarillo)"><span class="servicio__n">01</span><h3>Sesiones de fotos</h3><p class="servicio__desde">Desde <strong>$100</strong> + IVA</p><p>Sesiones personales, en pareja o para tu marca personal.</p></article>
         <article class="servicio" data-ficha="fotografia" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--rosa)"><span class="servicio__n">02</span><h3>Fotografía</h3><p class="servicio__desde">Menú y producto desde <strong>$110</strong> · Eventos desde <strong>$280</strong> + IVA</p><p>Alimentos, producto y eventos: bodas, XV años, baby showers, deportes y certámenes.</p></article>
-        <article class="servicio" data-ficha="videos" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--lima)"><span class="servicio__n">03</span><h3>Videos para marcas</h3><p class="servicio__desde">Desde <strong>$140</strong> + IVA</p><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
+        <article class="servicio" data-ficha="videos" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--lima)"><span class="servicio__n">03</span><h3>Videos para marcas</h3><p class="servicio__desde">Desde <strong>$150</strong> + IVA</p><p>Videos publicitarios publicados en mi TikTok e Instagram, en colaboración con tu negocio.</p></article>
         <article class="servicio" data-ficha="talleres" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--cian)"><span class="servicio__n">04</span><span class="servicio__pronto">Próximamente</span><h3>Talleres</h3><p>Presencia, confianza y cómo comunicar frente a la cámara.</p></article>
+        <article class="servicio" data-ficha="marca" role="button" tabindex="0" aria-haspopup="dialog" style="--c: var(--dorado)"><span class="servicio__n">05</span><h3>Para marcas</h3><p class="servicio__desde">Fotos de producto desde <strong>$110</strong> + IVA</p><p>Producción audiovisual para tu negocio, sin mi imagen: fotos, videos, estrategia en redes, menús y sitios web.</p></article>
       </div>
     </section>
 
@@ -119,7 +144,7 @@
       </div>
       <div class="sobre__texto">
         <h2 class="gigante">SOBRE MÍ</h2>
-        <p class="sobre__intro">Soy <strong>Sebastián Yépez</strong>, pero en redes me conocen como <em>AMON</em>.</p>
+        <p class="sobre__intro">Soy el <strong>Tlgo. Sebastián Yépez</strong>, tecnólogo en Producción Audiovisual, pero en redes me conocen como <em>AMON</em>.</p>
         <p>Soy fotógrafo y creador de contenido en Riobamba. Salgo a la calle a fotografiar a desconocidos y ya van más de 500 personas. Pero la foto es solo el vehículo.</p>
         <p>Lo que de verdad hago es ayudar a la gente a <strong>perder el miedo</strong>, <strong>tener presencia</strong> y <strong>saber comunicar</strong>. Eso enseño en mis talleres y eso llevo a cada marca con la que trabajo.</p>
         <a class="sobre__frase" href="#servicios" data-abre-ficha="talleres">Atrévete a ser tú mismo frente a la cámara →</a>
@@ -202,7 +227,7 @@
         <div class="ficha__planes">
           <article class="plan">
             <h4 class="plan__nombre">Video suelto</h4>
-            <p class="plan__precio">$140 <small>+ IVA</small></p>
+            <p class="plan__precio">$150 <small>+ IVA</small></p>
             <ul class="plan__lista">
               <li>1 video publicitario</li>
               <li>Publicado en mi TikTok e Instagram</li>
@@ -289,38 +314,87 @@
         <p class="ficha__lead">Personal, en pareja o de marca personal. En exterior, en interior o en estudio, con cambio de ropa incluido. Te guío en las poses todo el tiempo.</p>
         <div class="ficha__planes">
           <article class="plan">
-            <h4 class="plan__nombre">Básica</h4>
+            <h4 class="plan__nombre">Básico</h4>
             <p class="plan__precio">$100 <small>+ IVA</small></p>
             <ul class="plan__lista">
-              <li>12 fotos editadas</li>
+              <li>8 fotos editadas en alta calidad</li>
               <li>Entrega en galería digital</li>
             </ul>
-            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20B%C3%A1sica" target="_blank" rel="noopener">La quiero</a>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20B%C3%A1sica%20de%20%24100" target="_blank" rel="noopener">La quiero</a>
           </article>
           <article class="plan">
-            <h4 class="plan__nombre">Estándar</h4>
-            <p class="plan__precio">$155 <small>+ IVA</small></p>
+            <h4 class="plan__nombre">Pro</h4>
+            <p class="plan__precio">$180 <small>+ IVA</small></p>
             <ul class="plan__lista">
-              <li>20 fotos editadas</li>
+              <li>12 fotos editadas en alta calidad</li>
               <li>Entrega en galería digital</li>
-              <li>1 foto ampliada en A4 con bastidor</li>
+              <li>1 foto ampliada con su bastidor</li>
             </ul>
-            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20Est%C3%A1ndar" target="_blank" rel="noopener">La quiero</a>
-          </article>
-          <article class="plan">
-            <h4 class="plan__nombre">Plus</h4>
-            <p class="plan__precio">$230 <small>+ IVA</small></p>
-            <ul class="plan__lista">
-              <li>40 fotos editadas</li>
-              <li>Entrega en galería digital</li>
-              <li>1 foto ampliada en A4 con bastidor</li>
-              <li>Cajita personalizada con 20 fotos impresas</li>
-            </ul>
-            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20Plus" target="_blank" rel="noopener">La quiero</a>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20la%20sesi%C3%B3n%20Pro%20de%20%24180" target="_blank" rel="noopener">La quiero</a>
           </article>
         </div>
+        <p class="ficha__entrega"><strong>¿Las quieres impresas?</strong> Cada foto impresa cuesta $1 extra. · <a href="./amon.html#sesiones">Ver más retratos →</a></p>
         <p class="ficha__entrega"><strong>Entrega en 2 a 3 días</strong> · Reservas con el 50 %; el otro 50 % antes de la entrega.</p>
         <p class="ficha__nota">Grupos de más de 4 personas: $10 extra por persona. Precios sin IVA. Fuera de Riobamba, el transporte y los viáticos (alimentación y hospedaje si hace falta) se cubren aparte.</p>
+      </div>
+
+      <!-- SOY UNA MARCA (2026-12-20): producción audiovisual para negocios, sin la imagen de AMON -->
+      <div class="ficha__hoja" data-ficha="marca" hidden>
+        <p class="ficha__seccion">Servicio 05 · Para marcas</p>
+        <h3 class="ficha__titulo">Producción audiovisual para tu marca</h3>
+        <p class="ficha__lead">Trabajo para tu negocio como productor audiovisual, sin usar mi imagen de AMON: el protagonista es tu marca. Te ayudo a dar a conocer todo lo que haces.</p>
+        <div class="ficha__planes">
+          <article class="plan">
+            <h4 class="plan__nombre">Fotos de producto y menú</h4>
+            <p class="plan__precio"><small>desde</small> $110 <small>+ IVA</small></p>
+            <ul class="plan__lista">
+              <li><strong>Corto</strong> (hasta 6 platos o productos): $110 + IVA</li>
+              <li>De 7 a 12: $170 + IVA</li>
+              <li>Más de 12: $170 + $12 por cada uno extra + IVA</li>
+              <li>Fotos editadas listas para tu menú, tu tienda y tus redes</li>
+              <li>Entrega en 5 a 7 días laborables</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20fotos%20de%20producto%20para%20mi%20negocio" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Video publicitario para tu negocio</h4>
+            <p class="plan__precio plan__precio--texto">Se cotiza según tu proyecto</p>
+            <ul class="plan__lista">
+              <li>Videos publicitarios de tu negocio</li>
+              <li>Sin mi imagen: el protagonista es tu marca</li>
+              <li>Listos para publicar en las redes de tu negocio</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20un%20video%20publicitario%20para%20mi%20negocio" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Estrategia en redes</h4>
+            <p class="plan__precio plan__precio--texto">Se cotiza según tu proyecto</p>
+            <ul class="plan__lista">
+              <li>Estrategia para dar a conocer todo lo que hace tu negocio</li>
+              <li>Plan de contenido para tus redes</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20una%20estrategia%20en%20redes%20y%20plan%20de%20contenido" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Diseño de menús y sitios web</h4>
+            <p class="plan__precio plan__precio--texto">Se cotiza según tu proyecto</p>
+            <ul class="plan__lista">
+              <li>Diseño de menús para tu local</li>
+              <li>Sitios web para tu negocio</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20dise%C3%B1o%20de%20men%C3%BA%20o%20sitio%20web" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+          <article class="plan">
+            <h4 class="plan__nombre">Asesoría de contenido y marca personal</h4>
+            <p class="plan__precio plan__precio--texto">Se cotiza según tu proyecto</p>
+            <ul class="plan__lista">
+              <li>Asesoría de contenido para tu negocio</li>
+              <li>Asesoría de marca personal</li>
+            </ul>
+            <a class="ficha__cta plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20una%20asesor%C3%ADa%20de%20contenido%20o%20marca%20personal" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+        </div>
+        <p class="ficha__nota">Precios sin IVA. Fuera de Riobamba, el transporte y los viáticos (alimentación y hospedaje si hace falta) se cubren aparte.</p>
       </div>
 
       <div class="ficha__hoja" data-ficha="talleres" hidden>
@@ -386,6 +460,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./js/entrada.js"></script>
   <script src="./js/main.js"></script>
   <script src="./js/led.js"></script>
   <script src="./js/ficha.js"></script>

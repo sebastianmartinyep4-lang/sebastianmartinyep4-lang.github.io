@@ -1,0 +1,95 @@
+// Página AMON (2026-12-20): galería de retratos y sesiones (de assets/fotos.json) junto a los precios.
+(function () {
+  const galeria = document.getElementById('galeria');
+  const cuenta = document.getElementById('galeriaCuenta');
+  const visor = document.getElementById('visor');
+  const visorImg = document.getElementById('visorImg');
+  let fotos = [];
+
+  // Retratos primero, luego Sesiones
+  fetch('./assets/fotos.json')
+    .then(r => r.json())
+    .then(cats => {
+      ['retratos', 'sesiones'].forEach(id => {
+        const c = cats.find(x => x.id === id);
+        // De Sesiones solo 1 foto con fondo navideño (pedido de AMON)
+        if (c) fotos.push(...(id === 'sesiones' ? c.fotos.slice(0, 1) : c.fotos));
+      });
+      fotos.forEach((f, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'galeria__foto';
+        b.setAttribute('aria-label', `Ver foto ${i + 1} de ${fotos.length}`);
+        const img = document.createElement('img');
+        img.src = f.media || f.src;
+        img.alt = `Retrato hecho por AMON, foto ${i + 1}`;
+        img.loading = i < 2 ? 'eager' : 'lazy';
+        b.appendChild(img);
+        b.addEventListener('click', () => abrir(f));
+        galeria.appendChild(b);
+      });
+      marcar();
+    })
+    .catch(err => console.error('No se pudo leer fotos.json', err));
+
+  // Flechas y contador
+  const paso = () => (galeria.firstElementChild?.offsetWidth || 300) + 12;
+  const actual = () => Math.round(galeria.scrollLeft / paso());
+  function marcar() { if (fotos.length) cuenta.textContent = `${Math.min(actual() + 1, fotos.length)} / ${fotos.length}`; }
+  document.getElementById('galeriaAtras').addEventListener('click', () => galeria.scrollBy({ left: -paso(), behavior: 'smooth' }));
+  document.getElementById('galeriaAdelante').addEventListener('click', () => galeria.scrollBy({ left: paso(), behavior: 'smooth' }));
+  galeria.addEventListener('scroll', marcar, { passive: true });
+  galeria.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') galeria.scrollBy({ left: paso(), behavior: 'smooth' });
+    if (e.key === 'ArrowLeft') galeria.scrollBy({ left: -paso(), behavior: 'smooth' });
+  });
+
+  // Ver más retratos: todas las fotos (assets/retratos.json) en una grilla
+  const todas = document.getElementById('todas');
+  const grilla = document.getElementById('todasGrilla');
+  let todasFotos = null;
+  fetch('./assets/retratos.json').then(r => r.json()).then(l => {
+    todasFotos = l;
+    document.getElementById('verMasN').textContent = `(${l.length})`;
+  }).catch(() => {});
+  document.getElementById('verMas').addEventListener('click', () => {
+    if (todasFotos && !grilla.childElementCount) todasFotos.forEach((f, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Ver foto ${i + 1} de ${todasFotos.length}`);
+      const img = document.createElement('img');
+      img.src = f.media || f.mini || f.src;
+      img.alt = `Retrato hecho por AMON, foto ${i + 1}`;
+      img.loading = 'lazy';
+      b.appendChild(img);
+      b.addEventListener('click', () => abrir(f));
+      grilla.appendChild(b);
+    });
+    todas.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.getElementById('todasCerrar').focus();
+  });
+  function cerrarTodas() { todas.hidden = true; document.documentElement.style.overflow = ''; }
+  document.getElementById('todasCerrar').addEventListener('click', cerrarTodas);
+  document.getElementById('todasReservar').addEventListener('click', e => { e.preventDefault(); cerrarTodas(); document.querySelector('.sesiones__precios').scrollIntoView({ behavior: 'smooth' }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && visor.hidden && !todas.hidden) cerrarTodas(); });
+
+  // Visor: un toque abre la foto grande
+  function abrir(f) { visorImg.src = f.src; visor.hidden = false; document.getElementById('visorCerrar').focus(); }
+  function cerrar() { visor.hidden = true; visorImg.removeAttribute('src'); }
+  document.getElementById('visorCerrar').addEventListener('click', cerrar);
+  visor.addEventListener('click', e => { if (e.target === visor) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !visor.hidden) cerrar(); });
+
+  // Las opciones se llenan de líquido al tocarlas antes de ir a su destino
+  document.querySelectorAll('.opcion').forEach(o => o.addEventListener('click', e => {
+    if (o.classList.contains('opcion--llena')) return;
+    e.preventDefault();
+    o.classList.add('opcion--llena');
+    setTimeout(() => {
+      const href = o.getAttribute('href');
+      if (href.startsWith('#')) { document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => o.classList.remove('opcion--llena'), 900); }
+      else location.href = href;
+    }, 420);
+  }));
+})();

@@ -1,0 +1,60 @@
+/* PANTALLA DE ENTRADA (2026-12-20) · tres caminos: AMON, EVENTOS SOCIALES, SOY UNA MARCA
+   Paleta verde: bosque #11301F, crema #FBF6D3, amarillo #FEC601, óxido #AA390D */
+html.sin-entrada .entrada { display: none; }
+html.entrada-abierta { overflow: hidden; }
+.entrada { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 3svh, 34px); padding: clamp(18px, 4svh, 48px) clamp(16px, 4vw, 56px); overflow: hidden; color: #FBF6D3; background: radial-gradient(ellipse at 50% 35%, #1E4D35 0%, #11301F 60%, #0B2015 100%); touch-action: pan-y; transition: opacity .45s ease, transform .45s ease; }
+.entrada--sale { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.entrada__puntos { position: absolute; inset: 0; pointer-events: none; }
+.entrada__cabeza, .entrada__opciones, .entrada__pie { position: relative; z-index: 1; }
+.entrada__cabeza { display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4svh, 14px); text-align: center; }
+.entrada__logo { width: clamp(70px, 11svh, 112px); filter: drop-shadow(0 4px 14px rgba(0,0,0,.45)); animation: entrada-sube .7s ease both; }
+.entrada__pregunta { font: 800 clamp(26px, 4.4vw, 52px)/1 'Fraunces', Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 72; letter-spacing: -.01em; animation: entrada-sube .7s .08s ease both; }
+.entrada__pregunta em { color: #FEC601; }
+.entrada__ayuda { font: 600 clamp(13px, 1.4vw, 16px)/1.3 var(--texto); opacity: .75; animation: entrada-sube .7s .14s ease both; }
+
+.entrada__opciones { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+.entrada__opciones li { animation: entrada-sube .7s ease both; }
+.entrada__opciones li:nth-child(1) { animation-delay: .2s; }
+.entrada__opciones li:nth-child(2) { animation-delay: .28s; }
+.entrada__opciones li:nth-child(3) { animation-delay: .36s; }
+
+/* Opciones: solo el nombre, botones pequeños y minimalistas con relleno líquido (pedidos de AMON, 2026-12-20).
+   Al pasar el mouse, con el teclado o al tocar (clase .opcion--llena) el color sube como líquido con ola. */
+.entrada__opciones { width: min(780px, 100%); gap: 14px; }
+.opcion { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: 50px; display: grid; place-items: center; padding: 0 14px; border: 1.5px solid var(--c); border-radius: 999px; cursor: pointer; text-align: center; font: inherit; color: #FBF6D3; background: transparent; transition: color .35s ease .1s, transform .2s ease; -webkit-tap-highlight-color: transparent; }
+.opcion::before, .opcion::after { content: ""; position: absolute; z-index: -1; left: 50%; top: calc(100% + 40px); width: 300%; aspect-ratio: 1; margin-left: -150%; border-radius: 45%; background: var(--c); animation: liquido 6s linear infinite; transition: top .8s cubic-bezier(.3,.7,.3,1); }
+.opcion::after { opacity: .4; border-radius: 43%; animation-duration: 9s; animation-direction: reverse; }
+@keyframes liquido { to { transform: rotate(360deg); } }
+.opcion__titulo { font: 800 12px/1 var(--texto); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; }
+.opcion--llena, .opcion:focus-visible { color: var(--tx, #10261A); }
+.opcion--llena::before, .opcion:focus-visible::before { top: -70px; }
+.opcion--llena::after, .opcion:focus-visible::after { top: -80px; }
+@media (any-hover: hover) {
+  .opcion:hover { color: var(--tx, #10261A); }
+  .opcion:hover::before { top: -70px; }
+  .opcion:hover::after { top: -80px; }
+}
+.opcion:active { transform: scale(.98); }
+.opcion:focus-visible { outline: 2px solid #FBF6D3; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .opcion::before, .opcion::after { animation-duration: 40s; } }
+.entrada__pie { font: 600 12px/1.3 var(--texto); opacity: .55; letter-spacing: .04em; text-align: center; }
+
+@keyframes entrada-sube { from { opacity: 0; transform: translateY(18px); } }
+
+/* Celular minimalista: sin subtítulo ni pie, opciones una debajo de otra */
+@media (max-width: 760px) {
+  .entrada { justify-content: center; gap: 28px; padding: 24px 28px; overflow-y: auto; }
+  .entrada__ayuda, .entrada__pie { display: none; }
+  .entrada__logo { width: 56px; }
+  .entrada__pregunta { font-size: 24px; }
+  .entrada__opciones { grid-template-columns: 1fr; gap: 10px; width: min(260px, 100%); }
+  .opcion { height: 44px; }
+  .opcion__titulo { font-size: 11px; }
+}
+
+/* Servicios con la tarjeta 05 "Para marcas": 3 arriba y 2 abajo en pantalla grande (antes eran 4 en fila) */
+@media (min-width: 900px) {
+  .servicios__lista { grid-template-columns: repeat(6, 1fr); }
+  .servicios__lista .servicio { grid-column: span 2; }
+  .servicios__lista .servicio:nth-child(n+4) { grid-column: span 3; }
+}

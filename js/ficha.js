@@ -13,7 +13,7 @@
 
   // Cada ficha tiene su enlace para mandarlo por WhatsApp (ej. .../#sesiones).
   // "videos" y "talleres" ya son secciones de la página, por eso su enlace es distinto.
-  const HASH = { sesiones: 'sesiones', fotografia: 'fotografia', videos: 'videos-marcas', talleres: 'talleres-info' };
+  const HASH = { sesiones: 'sesiones', fotografia: 'fotografia', videos: 'videos-marcas', talleres: 'talleres-info', marca: 'para-marcas' };
   const nombreDeHash = h => Object.keys(HASH).find(n => '#' + HASH[n] === h);
   const base = () => location.pathname + location.search;
   const tarjetaDe = n => document.querySelector(`.servicio[data-ficha="${n}"]`);
