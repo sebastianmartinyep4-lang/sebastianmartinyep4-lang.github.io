@@ -207,6 +207,38 @@
         </ul>
       </div>
     </section>
+    <!-- Formulario corto de cotización (2026-12-20): arma el mensaje y abre WhatsApp. Lógica en js/amon.js -->
+    <section class="cotizar" id="cotizar" aria-labelledby="cotizarTitulo">
+      <p class="sesiones__pre">Cotiza en 1 minuto</p>
+      <h2 class="sesiones__titulo" id="cotizarTitulo">Cuéntame qué quieres</h2>
+      <p class="cotizar__lead">Llena esto y se abre WhatsApp con tu mensaje listo. Te respondo con la cotización.</p>
+      <form class="cotizar__form" id="formCotizar" data-pagina="AMON" novalidate>
+        <label class="campo"><span>Tu nombre</span><input name="nombre" type="text" autocomplete="name" placeholder="Ej. Andrea" required></label>
+        <label class="campo"><span>¿Qué necesitas?</span>
+          <select name="servicio" required>
+            <option value="">Elige un servicio</option>
+            <option>Sesión Mini ($60)</option>
+            <option>Sesión Básico ($100)</option>
+            <option>Sesión Pro ($200)</option>
+            <option>Video con mi imagen ($180)</option>
+            <option>Pack 3 videos ($450)</option>
+            <option>Historias o carrusel (desde $40)</option>
+            <option>Plan Embajador</option>
+          </select></label>
+        <label class="campo"><span>Fecha</span><input name="fecha" type="date"></label>
+        <label class="campo"><span>Presupuesto</span>
+          <select name="presupuesto">
+            <option value="">Elige un rango</option>
+            <option>Menos de $100</option>
+            <option>$100 a $200</option>
+            <option>$200 a $500</option>
+            <option>Más de $500</option>
+          </select></label>
+        <label class="campo campo--ancho"><span>Detalles (opcional)</span><textarea name="detalle" rows="3" placeholder="Lugar, cuántas personas, la idea que tienes…"></textarea></label>
+        <p class="cotizar__error" id="cotizarError" role="alert" hidden>Escribe tu nombre y elige un servicio.</p>
+        <button class="cotizar__enviar" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </section>
   </main>
 
   <footer class="pie">

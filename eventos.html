@@ -35,9 +35,9 @@
             <span class="opcion__nombre">Ver planes</span>
             <span class="etiqueta">Desde $320</span>
           </a>
-          <a class="opcion" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20fotos%20para%20mi%20evento" style="--c: #FEC601">
+          <a class="opcion" href="#cotizar" style="--c: #FEC601">
             <span class="opcion__nombre">Cotizar mi evento</span>
-            <span class="etiqueta">WhatsApp</span>
+            <span class="etiqueta">1 minuto</span>
           </a>
         </div>
       </div>
@@ -112,6 +112,36 @@
       </div>
     </section>
 
+    <!-- Formulario corto de cotización (2026-12-20): arma el mensaje y abre WhatsApp. Lógica en js/amon.js -->
+    <section class="cotizar" id="cotizar" aria-labelledby="cotizarTitulo">
+      <p class="sesiones__pre">Cotiza en 1 minuto</p>
+      <h2 class="sesiones__titulo" id="cotizarTitulo">Cotiza tu evento</h2>
+      <p class="cotizar__lead">Llena esto y se abre WhatsApp con tu mensaje listo. Te respondo con la cotización.</p>
+      <form class="cotizar__form" id="formCotizar" data-pagina="Eventos sociales" novalidate>
+        <label class="campo"><span>Tu nombre</span><input name="nombre" type="text" autocomplete="name" placeholder="Ej. Andrea" required></label>
+        <label class="campo"><span>¿Qué necesitas?</span>
+          <select name="servicio" required>
+            <option value="">Elige un servicio</option>
+            <option>Evento completo, unas 7 horas ($520)</option>
+            <option>Evento completo + pre sesión ($650)</option>
+            <option>Evento corto, 4 horas ($320)</option>
+            <option>Cobertura corta (desde $120)</option>
+            <option>Solo pre sesión ($200)</option>
+          </select></label>
+        <label class="campo"><span>Fecha</span><input name="fecha" type="date"></label>
+        <label class="campo"><span>Presupuesto</span>
+          <select name="presupuesto">
+            <option value="">Elige un rango</option>
+            <option>Hasta $350</option>
+            <option>$350 a $550</option>
+            <option>$550 a $700</option>
+            <option>Más de $700</option>
+          </select></label>
+        <label class="campo campo--ancho"><span>Detalles (opcional)</span><textarea name="detalle" rows="3" placeholder="Lugar, cuántas personas, la idea que tienes…"></textarea></label>
+        <p class="cotizar__error" id="cotizarError" role="alert" hidden>Escribe tu nombre y elige un servicio.</p>
+        <button class="cotizar__enviar" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </section>
   </main>
 
   <footer class="pie">

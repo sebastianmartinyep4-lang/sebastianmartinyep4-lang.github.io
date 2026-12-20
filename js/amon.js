@@ -151,4 +151,32 @@
     bastidor.addEventListener('pointermove', e => mover(e.clientX, e.clientY));
     bastidor.addEventListener('pointerdown', e => mover(e.clientX, e.clientY));
   }
+
+  // Formulario corto de cotización: arma un mensaje ordenado y abre WhatsApp
+  const formCotizar = document.getElementById('formCotizar');
+  if (formCotizar) {
+    const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+    formCotizar.fecha.min = hoy.toISOString().slice(0, 10);
+    formCotizar.addEventListener('input', () => { document.getElementById('cotizarError').hidden = true; });
+    formCotizar.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = formCotizar, error = document.getElementById('cotizarError');
+      const nombre = f.nombre.value.trim(), servicio = f.servicio.value;
+      if (!nombre || !servicio) { error.hidden = false; (nombre ? f.servicio : f.nombre).focus(); return; }
+      error.hidden = true;
+      let fecha = 'Por definir';
+      if (f.fecha.value) {
+        const [a, m, d] = f.fecha.value.split('-').map(Number);
+        fecha = new Date(a, m - 1, d).toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      const lineas = [
+        `Hola AMON, soy ${nombre}. Quiero cotizar (${f.dataset.pagina}):`,
+        `• Servicio: ${servicio}`,
+        `• Fecha: ${fecha}`,
+        `• Presupuesto: ${f.presupuesto.value || 'Por definir'}`
+      ];
+      if (f.detalle.value.trim()) lineas.push(`• Detalles: ${f.detalle.value.trim()}`);
+      window.open('https://wa.me/593999453495?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
+    });
+  }
 })();
