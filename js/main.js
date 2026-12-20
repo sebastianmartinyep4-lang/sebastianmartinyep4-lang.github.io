@@ -248,7 +248,9 @@ function armarGaleria(categorias) {
       fig.querySelector('.ig__media').addEventListener('dblclick', e => { e.stopPropagation(); darLike(); });
       fig.querySelector('.ig__media').addEventListener('click', () => {
         if (movido) return;
-        if (fig.classList.contains('activa')) abrirVisor(f.src); else irA(fotos.indexOf(fig));
+        // Un solo toque abre la foto; si no estaba al centro, el carrusel la centra detrás del visor
+        if (!fig.classList.contains('activa')) irA(fotos.indexOf(fig));
+        abrirVisor(f.src);
       });
       pista.appendChild(fig);
     });
