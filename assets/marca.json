@@ -1,0 +1,27 @@
+[
+ {
+  "src": "./assets/img/alimentos/01-dsc2112.webp",
+  "media": "./assets/img/alimentos/01-dsc2112-media.webp",
+  "mini": "./assets/img/alimentos/01-dsc2112-mini.webp"
+ },
+ {
+  "src": "./assets/img/alimentos/02-dsc2105.webp",
+  "media": "./assets/img/alimentos/02-dsc2105-media.webp",
+  "mini": "./assets/img/alimentos/02-dsc2105-mini.webp"
+ },
+ {
+  "src": "./assets/img/alimentos/03-dsc2171.webp",
+  "media": "./assets/img/alimentos/03-dsc2171-media.webp",
+  "mini": "./assets/img/alimentos/03-dsc2171-mini.webp"
+ },
+ {
+  "src": "./assets/img/alimentos/04-dsc3967.webp",
+  "media": null,
+  "mini": "./assets/img/alimentos/04-dsc3967-mini.webp"
+ },
+ {
+  "src": "./assets/img/alimentos/05-dsc8146.webp",
+  "media": "./assets/img/alimentos/05-dsc8146-media.webp",
+  "mini": "./assets/img/alimentos/05-dsc8146-mini.webp"
+ }
+]

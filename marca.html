@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soy una marca · Producción audiovisual en Riobamba</title>
+  <meta name="description" content="Fotos de producto, videos publicitarios, contenido mensual, menús y sitios web para tu negocio en Riobamba.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebastianmartinyep4-lang.github.io/marca.html">
+  <meta property="og:title" content="Soy una marca · Producción audiovisual en Riobamba">
+  <meta property="og:description" content="Fotos de producto, videos publicitarios, contenido mensual, menús y sitios web para tu negocio en Riobamba.">
+  <meta property="og:image" content="https://sebastianmartinyep4-lang.github.io/assets/img/og-portada.jpg">
+  <meta property="og:locale" content="es_EC">
+  <link rel="icon" href="./assets/marca/logo-revista-verde.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/amon.css">
+</head>
+<body>
+  <!-- PÁGINA PRODUCTO Y MENÚ (2026-12-20): se llega desde la pantalla de entrada. Plantilla: amon.html -->
+  <header class="barra">
+    <a class="barra__logo" href="./" aria-label="Volver al inicio"><img src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW"></a>
+    <a class="barra__link" href="./">← Inicio</a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <img class="portada__foto" src="./assets/img/alimentos/01-dsc2112.webp" alt="Foto de producto hecha por AMON" fetchpriority="high">
+      <div class="portada__texto">
+        <p class="portada__pre">Tlgo. Sebastián Yépez · AMON</p>
+        <h1 class="portada__frase">Producción audiovisual donde el protagonista es <em>tu marca</em>.</h1>
+        <div class="opciones">
+          <a class="opcion" href="#planes" style="--c: #8FA36B">
+            <span class="opcion__nombre">Ver servicios</span>
+            <span class="etiqueta">Desde $35</span>
+          </a>
+          <a class="opcion" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20para%20mi%20marca" style="--c: #FEC601">
+            <span class="opcion__nombre">Cotizar para mi marca</span>
+            <span class="etiqueta">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sesiones sesiones--ancha" id="sesiones" aria-labelledby="sesionesTitulo">
+      <div class="sesiones__galeria">
+        <p class="sesiones__pre">Sin mi imagen · el protagonista es tu negocio</p>
+        <h2 class="sesiones__titulo" id="sesionesTitulo">Para marcas</h2>
+        <div class="galeria" id="galeria" data-cats="alimentos" aria-roledescription="carrusel" tabindex="0"></div>
+        <div class="galeria__controles">
+          <button class="galeria__boton" id="galeriaAtras" type="button" aria-label="Foto anterior">←</button>
+          <span class="galeria__cuenta" id="galeriaCuenta"></span>
+          <button class="galeria__boton" id="galeriaAdelante" type="button" aria-label="Foto siguiente">→</button>
+          <button class="mas" id="verMas" data-lista="./assets/marca.json" type="button">Ver más fotos de producto <span id="verMasN"></span></button>
+        </div>
+      </div>
+
+      <div class="sesiones__precios" id="planes">
+        <div class="planes">
+          <article class="plan">
+            <h3 class="plan__nombre">Fotos de producto y menú</h3>
+            <p class="plan__precio"><small>desde</small> $110</p>
+            <ul class="plan__lista">
+              <li>Hasta 6 platos o productos: $110</li>
+              <li>De 7 a 12: $180</li>
+              <li>Más de 12: $180 + $12 c/u</li>
+              <li>Entrega en 5 a 7 días laborables</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20fotos%20de%20producto%20para%20mi%20negocio" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan plan--pro">
+            <h3 class="plan__nombre">Contenido mensual</h3>
+            <p class="plan__precio">$350 <small>al mes</small></p>
+            <ul class="plan__lista">
+              <li>1 sesión al mes: 10 fotos + 2 reels</li>
+              <li>Calendario de contenido para tus redes</li>
+              <li>Mínimo 3 meses</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20contenido%20mensual%20para%20mi%20marca" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h3 class="plan__nombre">Video publicitario</h3>
+            <p class="plan__precio">Se cotiza</p>
+            <ul class="plan__lista">
+              <li>Videos publicitarios de tu negocio</li>
+              <li>Sin mi imagen: el protagonista es tu marca</li>
+              <li>Listos para las redes de tu negocio</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20un%20video%20publicitario%20para%20mi%20negocio" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+          <article class="plan">
+            <h3 class="plan__nombre">Plan de contenido</h3>
+            <p class="plan__precio">$120 <small>pago único</small></p>
+            <ul class="plan__lista">
+              <li>Estrategia para dar a conocer tu negocio</li>
+              <li>Calendario de contenido de 1 mes</li>
+              <li>Sin producción</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20plan%20de%20contenido" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h3 class="plan__nombre">Diseño de menú</h3>
+            <p class="plan__precio">$180</p>
+            <ul class="plan__lista">
+              <li>Sesión de fotos de tus platos + diseño</li>
+              <li>Solo el diseño, con tus fotos: $70</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20dise%C3%B1o%20de%20men%C3%BA" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h3 class="plan__nombre">Sitio web</h3>
+            <p class="plan__precio">$300</p>
+            <ul class="plan__lista">
+              <li>Sitio de una página para tu negocio</li>
+              <li>El dominio se paga aparte</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20un%20sitio%20web" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h3 class="plan__nombre">Asesoría de contenido y marca personal</h3>
+            <p class="plan__precio">$35 <small>la hora</small></p>
+            <ul class="plan__lista">
+              <li>Contenido para tu negocio</li>
+              <li>Marca personal</li>
+              <li>2 horas por $60</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20una%20asesor%C3%ADa" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+        </div>
+        <p class="nota">Reservas con el 50 %; el otro 50 % antes de la entrega. Precios finales, no se suma IVA. Fuera de Riobamba, el transporte y los viáticos se cubren aparte.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="./">← Volver al inicio</a>
+    <p>© 2026 EL AMON · Riobamba, Ecuador</p>
+  </footer>
+
+  <!-- Todas las fotos de retratos y sesiones (lista en assets/retratos.json) -->
+  <div class="todas" id="todas" role="dialog" aria-modal="true" aria-labelledby="todasTitulo" hidden>
+    <div class="todas__barra">
+      <h2 class="todas__titulo" id="todasTitulo">Producto y menú</h2>
+      <button class="visor__cerrar todas__cerrar" id="todasCerrar" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="todas__grilla" id="todasGrilla"></div>
+    <a class="plan__cta todas__cta" href="#sesiones" id="todasReservar">Cotizar para mi marca</a>
+  </div>
+
+  <div class="visor" id="visor" hidden>
+    <button class="visor__cerrar" id="visorCerrar" type="button" aria-label="Cerrar">×</button>
+    <img id="visorImg" alt="">
+  </div>
+
+  <script src="./js/amon.js"></script>
+</body>
+</html>

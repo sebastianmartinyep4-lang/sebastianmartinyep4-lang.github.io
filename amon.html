@@ -21,8 +21,8 @@
   <!-- PÁGINA AMON (2026-12-20): se llega desde la opción AMON de la pantalla de entrada.
        Sesiones de fotos (Básico / Pro) y video publicitario con la imagen de AMON. -->
   <header class="barra">
-    <a class="barra__logo" href="./?directo" aria-label="Ir al portafolio completo"><img src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW"></a>
-    <a class="barra__link" href="./?directo">Ver todo el portafolio</a>
+    <a class="barra__logo" href="./" aria-label="Volver al inicio"><img src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW"></a>
+    <a class="barra__link" href="./">← Inicio</a>
   </header>
 
   <main>
@@ -46,7 +46,7 @@
             <span class="opcion__nombre">Sesiones de fotos</span>
             <span class="etiqueta">Desde $60</span>
           </a>
-          <a class="opcion" href="./#videos-marcas" style="--c: #AA390D; --tx: #FBF6D3">
+          <a class="opcion" href="#video" style="--c: #AA390D; --tx: #FBF6D3">
             <span class="opcion__nombre">Video publicitario</span>
             <span class="etiqueta">Desde $180</span>
           </a>
@@ -58,12 +58,12 @@
       <div class="sesiones__galeria">
         <p class="sesiones__pre">Retratos · fotos hechas por mí</p>
         <h2 class="sesiones__titulo" id="sesionesTitulo">Sesiones de fotos</h2>
-        <div class="galeria" id="galeria" aria-roledescription="carrusel" tabindex="0"></div>
+        <div class="galeria" id="galeria" data-cats="retratos,sesiones:1" aria-roledescription="carrusel" tabindex="0"></div>
         <div class="galeria__controles">
           <button class="galeria__boton" id="galeriaAtras" type="button" aria-label="Foto anterior">←</button>
           <span class="galeria__cuenta" id="galeriaCuenta"></span>
           <button class="galeria__boton" id="galeriaAdelante" type="button" aria-label="Foto siguiente">→</button>
-          <button class="mas" id="verMas" type="button">Ver más retratos <span id="verMasN"></span></button>
+          <button class="mas" id="verMas" data-lista="./assets/retratos.json" type="button">Ver más retratos <span id="verMasN"></span></button>
         </div>
       </div>
 
@@ -103,10 +103,61 @@
         <p class="nota">Reservas con el 50 %; el otro 50 % antes de la entrega. Precios finales, no se suma IVA. Fuera de Riobamba, el transporte y los viáticos se cubren aparte.</p>
       </div>
     </section>
+
+    <section class="sesiones sesiones--ancha" id="video" aria-labelledby="videoTitulo">
+      <div class="sesiones__galeria">
+        <p class="sesiones__pre">Con mi imagen, en mi TikTok e Instagram</p>
+        <h2 class="sesiones__titulo" id="videoTitulo">Video publicitario</h2>
+        <p class="sesiones__lead">Hago publicidad para tu negocio como AMON: el video sale en mis redes, frente a mi comunidad.</p>
+        <div class="videos">
+          <figure class="video"><video src="./assets/video/cnt.mp4" poster="./assets/video/cnt-portada.jpg" controls playsinline preload="none" title="Lanzamiento 5G de CNT en Riobamba"></video><figcaption>Lanzamiento 5G de <strong>CNT</strong></figcaption></figure>
+          <figure class="video"><video src="./assets/video/security-data.mp4" poster="./assets/video/security-data-portada.jpg" controls playsinline preload="none" title="Reel para Security Data"></video><figcaption>Reel para <strong>Security Data</strong></figcaption></figure>
+          <figure class="video"><video src="./assets/video/alitas.mp4" poster="./assets/video/alitas-portada.jpg" controls playsinline preload="none" title="Reel con Alitas Legendarias"></video><figcaption>Reel con <strong>Alitas Legendarias</strong></figcaption></figure>
+        </div>
+      </div>
+      <div class="sesiones__precios">
+        <div class="planes">
+          <article class="plan">
+            <h3 class="plan__nombre">Video suelto</h3>
+            <p class="plan__precio">$180</p>
+            <ul class="plan__lista">
+              <li>1 video publicitario</li>
+              <li>Publicado en mi TikTok e Instagram</li>
+              <li>Mención a las redes de tu negocio</li>
+              <li>Carrusel de fotos con personas usando tu producto</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20video%20suelto%20de%20%24180" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan plan--pro">
+            <h3 class="plan__nombre">Pack 3 videos</h3>
+            <p class="plan__precio">$480</p>
+            <ul class="plan__lista">
+              <li>3 videos publicitarios ($160 c/u)</li>
+              <li>Publicados en mi TikTok e Instagram</li>
+              <li>Mención a las redes de tu negocio</li>
+              <li>Carrusel de fotos con personas usando tu producto</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20me%20interesa%20el%20pack%20de%203%20videos" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan">
+            <h3 class="plan__nombre">Embajador</h3>
+            <p class="plan__precio">Plan mensual a tu medida</p>
+            <ul class="plan__lista">
+              <li>5 videos al mes</li>
+              <li>Publicados en mi TikTok e Instagram</li>
+              <li>Mención en mis historias de Instagram</li>
+              <li>1 video en colaboración con tu marca</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20el%20plan%20Embajador" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+        </div>
+        <p class="nota">Entrega en 2 a 3 días. Reservas con el 50 %; el otro 50 % antes de la entrega. Precios finales, no se suma IVA.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="pie">
-    <a href="./?directo">Ver todo el portafolio</a>
+    <a href="./">← Volver al inicio</a>
     <p>© 2026 EL AMON · Riobamba, Ecuador</p>
   </footer>
 

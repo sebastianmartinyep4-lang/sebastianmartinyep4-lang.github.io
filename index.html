@@ -21,11 +21,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/estilo.css">
   <link rel="stylesheet" href="./css/entrada.css">
-  <script>// Pantalla de entrada: no sale con enlace a una sección (#...), con ?directo, ni si ya eligió en esta visita. ?entrada la fuerza.
-    (function () { var r = document.documentElement, q = location.search, visto = false;
-      try { visto = !!sessionStorage.getItem('amonEntrada'); } catch (e) {}
-      var saltar = !q.includes('entrada') && (location.hash.length > 1 || q.includes('directo') || visto);
-      r.classList.add(saltar ? 'sin-entrada' : 'entrada-abierta'); })();</script>
+  <script>// Pantalla de entrada: sale SIEMPRE que se abre el sitio (pedido de AMON). Solo se salta con un enlace a una sección (#...) o con ?directo.
+    (function () { var r = document.documentElement, q = location.search;
+      var saltar = !q.includes('entrada') && (location.hash.length > 1 || q.includes('directo'));
+      r.classList.add(saltar ? 'sin-entrada' : 'entrada-abierta');
+      // Al volver con el botón "atrás" el navegador restaura la página sin la entrada: se recarga para que vuelva a salir
+      window.addEventListener('pageshow', function (e) { if (e.persisted && !saltar) location.reload(); }); })();</script>
   <script>document.documentElement.classList.add('verde'); // paleta verde (principal desde 2026-12-08)
     if (location.search.includes('animar')) document.documentElement.classList.add('animar'); // fuerza animaciones aunque el equipo pida reducir movimiento</script>
 </head>

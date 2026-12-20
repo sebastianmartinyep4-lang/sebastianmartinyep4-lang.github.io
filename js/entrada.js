@@ -94,6 +94,7 @@
     const tarjeta = document.querySelector(`.servicio[data-ficha="${nombre}"]`);
     if (!tarjeta) return;
     tarjeta.click();
+    // Al cerrar la ficha se vuelve a la pantalla de entrada (no se queda en la página anterior)
     if (plan) { // en celular los planes van uno debajo del otro: se baja directo al que le interesa
       const p = Array.from(document.querySelectorAll(`.ficha__hoja[data-ficha="${nombre}"] .plan`))
         .find(a => a.querySelector('.plan__nombre')?.textContent.trim() === plan);
@@ -104,13 +105,12 @@
     // AMON: sesiones de fotos o video publicitario con su imagen → página amon.html
     amon: () => { location.href = './amon.html'; },
     // Solo eventos sociales → ficha Fotografía, plan Eventos sociales
-    eventos: () => { elegir('Bodas'); abrirFicha('fotografia', 'Eventos sociales'); },
+    eventos: () => { location.href = './eventos.html'; },
     // Producción audiovisual sin la imagen de AMON, estrategia, menús, webs, asesoría → ficha 05
-    marca: () => { elegir('Alimentos'); abrirFicha('marca'); },
+    marca: () => { location.href = './marca.html'; },
   };
 
   function cerrar(destino) {
-    try { sessionStorage.setItem('amonEntrada', destino); } catch (e) {}
     entrada.classList.add('entrada--sale');
     raiz.classList.remove('entrada-abierta');
     const fin = () => {

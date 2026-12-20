@@ -1,4 +1,4 @@
-// Página AMON (2026-12-20): galería de retratos y sesiones (de assets/fotos.json) junto a los precios.
+// Páginas AMON, Eventos y Marca (2026-12-20): galería (assets/fotos.json, categorías en data-cats) junto a los precios.
 (function () {
   const galeria = document.getElementById('galeria');
   const cuenta = document.getElementById('galeriaCuenta');
@@ -10,10 +10,11 @@
   fetch('./assets/fotos.json')
     .then(r => r.json())
     .then(cats => {
-      ['retratos', 'sesiones'].forEach(id => {
+      // data-cats="retratos,sesiones:1" → categorías en orden; ":N" limita cuántas fotos
+      (galeria.dataset.cats || 'retratos').split(',').forEach(parte => {
+        const [id, n] = parte.trim().split(':');
         const c = cats.find(x => x.id === id);
-        // De Sesiones solo 1 foto con fondo navideño (pedido de AMON)
-        if (c) fotos.push(...(id === 'sesiones' ? c.fotos.slice(0, 1) : c.fotos));
+        if (c) fotos.push(...(n ? c.fotos.slice(0, +n) : c.fotos));
       });
       fotos.forEach((f, i) => {
         const b = document.createElement('button');
@@ -22,7 +23,7 @@
         b.setAttribute('aria-label', `Ver foto ${i + 1} de ${fotos.length}`);
         const img = document.createElement('img');
         img.src = f.media || f.src;
-        img.alt = `Retrato hecho por AMON, foto ${i + 1}`;
+        img.alt = `Foto hecha por AMON, ${i + 1}`;
         img.loading = i < 2 ? 'eager' : 'lazy';
         b.appendChild(img);
         b.addEventListener('click', () => abrir(f));
@@ -48,7 +49,7 @@
   const todas = document.getElementById('todas');
   const grilla = document.getElementById('todasGrilla');
   let todasFotos = null;
-  fetch('./assets/retratos.json').then(r => r.json()).then(l => {
+  fetch(document.getElementById('verMas').dataset.lista || './assets/retratos.json').then(r => r.json()).then(l => {
     todasFotos = l;
     document.getElementById('verMasN').textContent = `(${l.length})`;
   }).catch(() => {});
@@ -59,7 +60,7 @@
       b.setAttribute('aria-label', `Ver foto ${i + 1} de ${todasFotos.length}`);
       const img = document.createElement('img');
       img.src = f.media || f.mini || f.src;
-      img.alt = `Retrato hecho por AMON, foto ${i + 1}`;
+      img.alt = `Foto hecha por AMON, ${i + 1}`;
       img.loading = 'lazy';
       b.appendChild(img);
       b.addEventListener('click', () => abrir(f));

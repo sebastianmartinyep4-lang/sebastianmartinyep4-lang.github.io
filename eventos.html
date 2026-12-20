@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos sociales · AMON, fotógrafo en Riobamba</title>
+  <meta name="description" content="Fotos de bodas, XV años, baby showers y celebraciones en Riobamba. Desde $320.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebastianmartinyep4-lang.github.io/eventos.html">
+  <meta property="og:title" content="Eventos sociales · AMON, fotógrafo en Riobamba">
+  <meta property="og:description" content="Fotos de bodas, XV años, baby showers y celebraciones en Riobamba. Desde $320.">
+  <meta property="og:image" content="https://sebastianmartinyep4-lang.github.io/assets/img/og-portada.jpg">
+  <meta property="og:locale" content="es_EC">
+  <link rel="icon" href="./assets/marca/logo-revista-verde.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/amon.css">
+</head>
+<body>
+  <!-- PÁGINA EVENTOS (2026-12-20): se llega desde la pantalla de entrada. Plantilla: amon.html -->
+  <header class="barra">
+    <a class="barra__logo" href="./" aria-label="Volver al inicio"><img src="./assets/marca/logo-revista-verde.png" alt="AMON SHOW"></a>
+    <a class="barra__link" href="./">← Inicio</a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <img class="portada__foto" src="./assets/img/bodas/01-dsc03980.webp" alt="Boda fotografiada por AMON" fetchpriority="high">
+      <div class="portada__texto">
+        <p class="portada__pre">Tlgo. Sebastián Yépez · AMON</p>
+        <h1 class="portada__frase">Tu evento, en fotos que vas a <em>querer mirar</em> siempre.</h1>
+        <div class="opciones">
+          <a class="opcion" href="#planes" style="--c: #AA390D; --tx: #FBF6D3">
+            <span class="opcion__nombre">Ver planes</span>
+            <span class="etiqueta">Desde $320</span>
+          </a>
+          <a class="opcion" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20fotos%20para%20mi%20evento" style="--c: #FEC601">
+            <span class="opcion__nombre">Cotizar mi evento</span>
+            <span class="etiqueta">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sesiones" id="sesiones" aria-labelledby="sesionesTitulo">
+      <div class="sesiones__galeria">
+        <p class="sesiones__pre">Bodas · XV años · celebraciones</p>
+        <h2 class="sesiones__titulo" id="sesionesTitulo">Eventos sociales</h2>
+        <div class="galeria" id="galeria" data-cats="bodas,xv-anos" aria-roledescription="carrusel" tabindex="0"></div>
+        <div class="galeria__controles">
+          <button class="galeria__boton" id="galeriaAtras" type="button" aria-label="Foto anterior">←</button>
+          <span class="galeria__cuenta" id="galeriaCuenta"></span>
+          <button class="galeria__boton" id="galeriaAdelante" type="button" aria-label="Foto siguiente">→</button>
+          <button class="mas" id="verMas" data-lista="./assets/eventos.json" type="button">Ver más fotos de eventos <span id="verMasN"></span></button>
+        </div>
+      </div>
+
+      <div class="sesiones__precios" id="planes">
+        <div class="planes">
+          <article class="plan">
+            <h3 class="plan__nombre">Evento social</h3>
+            <p class="plan__precio"><small>desde</small> $320</p>
+            <ul class="plan__lista">
+              <li>Bodas, XV años, baby showers y celebraciones</li>
+              <li>4 horas de cobertura</li>
+              <li>Unas 150 fotos editadas en galería digital</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20un%20evento%20social" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+          <article class="plan plan--pro">
+            <h3 class="plan__nombre">Evento completo</h3>
+            <p class="plan__precio">$480</p>
+            <ul class="plan__lista">
+              <li>6 horas de cobertura</li>
+              <li>Unas 300 fotos editadas en galería digital</li>
+              <li>Ideal para bodas y XV años completos</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20un%20evento%20completo" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+          <article class="plan">
+            <h3 class="plan__nombre">Cobertura corta</h3>
+            <p class="plan__precio"><small>desde</small> $120</p>
+            <ul class="plan__lista">
+              <li>Hasta 2 horas</li>
+              <li>Unas 40 fotos editadas</li>
+              <li>Eventos deportivos, certámenes y de empresa</li>
+            </ul>
+            <a class="plan__cta" href="https://wa.me/593999453495?text=Hola%20AMON%2C%20quiero%20cotizar%20una%20cobertura%20corta" target="_blank" rel="noopener">Cotizar</a>
+          </article>
+        </div>
+        <p class="extra"><strong>Suma a tu evento:</strong> hora extra $45 · ampliación A4 con bastidor $45 · cajita con 20 fotos impresas $30 · ¿con video? se cotiza aparte.</p>
+        <p class="nota">Entrega en 3 a 6 días. Reservas con el 50 %; el otro 50 % antes de la entrega. Precios finales, no se suma IVA. Fuera de Riobamba, el transporte y los viáticos se cubren aparte.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="./">← Volver al inicio</a>
+    <p>© 2026 EL AMON · Riobamba, Ecuador</p>
+  </footer>
+
+  <!-- Todas las fotos de retratos y sesiones (lista en assets/retratos.json) -->
+  <div class="todas" id="todas" role="dialog" aria-modal="true" aria-labelledby="todasTitulo" hidden>
+    <div class="todas__barra">
+      <h2 class="todas__titulo" id="todasTitulo">Eventos</h2>
+      <button class="visor__cerrar todas__cerrar" id="todasCerrar" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="todas__grilla" id="todasGrilla"></div>
+    <a class="plan__cta todas__cta" href="#sesiones" id="todasReservar">Cotizar mi evento</a>
+  </div>
+
+  <div class="visor" id="visor" hidden>
+    <button class="visor__cerrar" id="visorCerrar" type="button" aria-label="Cerrar">×</button>
+    <img id="visorImg" alt="">
+  </div>
+
+  <script src="./js/amon.js"></script>
+</body>
+</html>
