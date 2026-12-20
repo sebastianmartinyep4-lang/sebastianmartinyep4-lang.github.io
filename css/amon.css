@@ -164,3 +164,25 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .plan--ancho { grid-column: 1 / -1; }
 .plan--ancho .plan__precio { font-size: clamp(26px, 3vw, 34px); }
 @media (min-width: 801px) { .plan--ancho .plan__lista { display: flex; flex-wrap: wrap; gap: 8px 28px; } }
+
+/* Color por página (pedido de AMON, 2026-12-20): Eventos sociales en rojo, Soy una marca en amarillo; AMON sigue en verde */
+body.tema-eventos { --bosque: #4A1507; --bosque-2: #6B2009; }
+.tema-eventos .barra { background: linear-gradient(180deg, rgba(74,21,7,.92), rgba(74,21,7,0)); }
+.tema-eventos .plan { background: rgba(30,8,3,.55); }
+.tema-eventos .opcion, .tema-eventos .mas, .tema-eventos .plan__cta { background: #1E0702; }
+.tema-eventos .portada__foto { border-color: var(--crema); }
+
+body.tema-marca { --amarillo: #10261A; background-color: #FEC601; color: var(--tinta); background-image: radial-gradient(rgba(16,38,26,.16) 1.2px, transparent 1.4px); }
+.tema-marca em { color: var(--oxido); }
+.tema-marca .barra { background: linear-gradient(180deg, rgba(254,198,1,.95), rgba(254,198,1,0)); }
+.tema-marca .barra__link, .tema-marca .galeria__boton { border-color: rgba(16,38,26,.5); color: var(--tinta); }
+@media (any-hover: hover) { .tema-marca .barra__link:hover, .tema-marca .galeria__boton:hover { background: var(--tinta); color: #FEC601; } }
+.tema-marca .portada__foto { border-color: var(--tinta); }
+.tema-marca .plan, .tema-marca .todas, .tema-marca .visor { --amarillo: #FEC601; }
+.tema-marca .plan { background: var(--tinta); color: var(--crema); border-color: var(--tinta); }
+.tema-marca .plan--pro { border-color: #FEC601; box-shadow: 8px 8px 0 var(--tinta); }
+.tema-marca .todas { color: var(--crema); }
+.tema-marca .mas { --c: #10261A; background: transparent; }
+@media (any-hover: hover) { .tema-marca .mas:hover { color: #FEC601; } }
+.tema-marca .opcion { --c: #10261A; }
+.tema-marca .opcion .etiqueta { background: #FEC601; color: var(--tinta); }
